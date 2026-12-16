@@ -79,12 +79,25 @@
         <button type="button" id="surprise-btn" class="pill-btn pill-btn-sunny" title="Open a random recipe">
           <span>Surprise Me!</span>
         </button>
-        <button type="button" id="add-recipe-nav-btn" class="pill-btn pill-btn-coral" data-nav="add">
+        <button type="button" id="add-recipe-nav-btn" class="pill-btn pill-btn-coral owner-only" data-nav="add">
           <span>+ Add Recipe</span>
         </button>
       </div>
     </div>
   </header>
+
+  <!-- Owner Publishing Toolbar (visible only when Aachal unlocks Owner Mode) -->
+  <div id="owner-bar" class="owner-bar owner-only" role="region" aria-label="Aachal Owner Controls">
+    <span class="owner-status-pill">Owner Edit Mode Active ♡</span>
+    <div class="owner-bar-actions">
+      <button type="button" id="export-data-btn" class="pill-btn pill-btn-sunny" title="Download updated cookbook-data.js for your live website">
+        <span>Download Live Data (cookbook-data.js)</span>
+      </button>
+      <button type="button" id="exit-owner-btn" class="pill-btn pill-btn-coral">
+        <span>Lock / Preview Visitor View</span>
+      </button>
+    </div>
+  </div>
 
   <main class="page-shell">
 
@@ -112,7 +125,7 @@
               <span>Open My Cookbook</span>
               <span class="cta-arrow" aria-hidden="true">→</span>
             </button>
-            <button type="button" id="home-add-btn" class="secondary-text-btn" data-nav="add">
+            <button type="button" id="home-add-btn" class="secondary-text-btn owner-only" data-nav="add">
               + add my recipe
             </button>
           </div>
@@ -201,7 +214,7 @@
           <p id="empty-desc">Tap the heart on any recipe to save your favourites, or add a brand-new recipe of your own.</p>
           <div class="empty-actions">
             <button type="button" class="pill-btn pill-btn-sunny" data-nav="recipes">Browse All Recipes</button>
-            <button type="button" class="pill-btn pill-btn-coral" data-nav="add">+ Add Recipe</button>
+            <button type="button" class="pill-btn pill-btn-coral owner-only" data-nav="add">+ Add Recipe</button>
           </div>
         </div>
       </div>
@@ -223,7 +236,7 @@
           <button type="button" id="detail-surprise-btn" class="pill-btn pill-btn-coral">
             <span>Surprise Me!</span>
           </button>
-          <button type="button" id="detail-delete-btn" class="delete-recipe-btn" hidden>
+          <button type="button" id="detail-delete-btn" class="delete-recipe-btn owner-only" hidden>
             remove recipe
           </button>
         </div>
@@ -240,7 +253,7 @@
 
           <div id="detail-gallery-strip" class="detail-gallery-strip" hidden></div>
 
-          <div class="detail-photo-actions">
+          <div class="detail-photo-actions owner-only">
             <label for="detail-extra-photo-input" class="pill-btn pill-btn-sunny detail-upload-label">
               <span>+ Add More Photos</span>
             </label>
@@ -429,7 +442,7 @@
           <h1 id="gallery-title" class="section-heading-lg">Kitchen Photo Wall ♡</h1>
         </div>
 
-        <div class="gallery-upload-bar">
+        <div class="gallery-upload-bar owner-only">
           <input
             id="wall-caption-input"
             type="text"
@@ -505,8 +518,28 @@
     <div class="footer-inner">
       <p class="footer-handwriting">Made with love &amp; a pinch of magic ♡</p>
       <p class="footer-sub">Aachal’s Recipe Book &middot; Italian &middot; Indian &middot; Baked &amp; Sweet</p>
+      <button type="button" id="owner-login-btn" class="owner-footer-btn">Aachal’s Kitchen Key</button>
     </div>
   </footer>
+    </div>
+  </div>
+
+  <!-- Owner Login Modal -->
+  <div id="owner-modal" class="owner-modal" role="dialog" aria-modal="true" aria-labelledby="owner-modal-title" hidden>
+    <div class="owner-modal-card">
+      <h2 id="owner-modal-title">Aachal’s Kitchen Key ♡</h2>
+      <p class="owner-modal-desc">Enter your passcode to add recipes, upload photos, or export live cookbook data. Visitors always see the read-only cookbook.</p>
+      <form id="owner-passcode-form">
+        <label class="diary-field">
+          <span class="field-label">Owner Passcode</span>
+          <input id="owner-passcode-input" type="password" autocomplete="current-password" placeholder="enter passcode" required />
+        </label>
+        <p id="owner-error-msg" class="form-error-msg" role="alert" hidden></p>
+        <div class="owner-modal-actions">
+          <button type="button" id="owner-cancel-btn" class="back-pill-btn">Cancel</button>
+          <button type="submit" class="primary-cta-btn">Unlock Edit Mode</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -518,7 +551,7 @@
         <p id="lightbox-caption" class="hand-note"></p>
         <div class="lightbox-actions">
           <button type="button" id="lightbox-open-recipe" class="pill-btn pill-btn-sunny" hidden>Open Recipe →</button>
-          <button type="button" id="lightbox-delete-btn" class="delete-recipe-btn" hidden>remove photo</button>
+          <button type="button" id="lightbox-delete-btn" class="delete-recipe-btn owner-only" hidden>remove photo</button>
         </div>
       </div>
     </div>
@@ -526,6 +559,7 @@
 
   <div id="journal-toast" class="journal-toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="cookbook-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

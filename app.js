@@ -9,6 +9,9 @@
     EXTRA_PHOTOS: 'tlrb_extra_photos_v1',
   };
 
+  const SESSION_OWNER_KEY = 'tlrb_owner_session_v1';
+  const OWNER_PASSCODE = 'aachal28';
+
   const CATEGORIES = [
     'All Pages',
     'Italian (All Veg)',
@@ -57,373 +60,9 @@
       </svg>
     `);
 
-  const STARTER_RECIPES = [
-    {
-      id: 'strawberry-shortcake',
-      title: 'Strawberry Shortcake Cloud Cupcakes',
-      category: 'Sweet Treats',
-      prepTime: '25 mins',
-      cookTime: '18 mins',
-      servings: '12 cupcakes',
-      image: 'images/strawberry-shortcake.jpg',
-      shortNote: 'Fluffy vanilla sponge kissed with whipped cream clouds & glossy red berries.',
-      story:
-        'I baked these on a bright Sunday morning with the kitchen window wide open. Warm vanilla filled the whole house, and we ate the first two standing right by the counter before the icing even settled!',
-      photoCaption: 'fresh out of the oven! ♡',
-      ingredients: [
-        '1 ½ cups all-purpose flour, sifted',
-        '1 ½ tsp baking powder & a pinch of salt',
-        '½ cup unsalted butter, softened at room temperature',
-        '¾ cup caster sugar',
-        '2 large eggs, room temperature',
-        '1 tsp pure vanilla bean paste',
-        '½ cup whole milk',
-        '1 ½ cups cold heavy whipping cream + 2 tbsp powdered sugar',
-        '1 pint fresh sweet strawberries, hulled and sliced',
-      ],
-      instructions: [
-        'Preheat your oven to 175°C (350°F) and line a 12-cup muffin tin with pretty pastel paper liners.',
-        'Beat the softened butter and caster sugar together until pale, fluffy, and cloud-like (about 3 minutes).',
-        'Add the eggs one at a time along with the vanilla bean paste, scraping down the bowl gently.',
-        'Alternate folding in the dry ingredients and whole milk until just combined—do not overmix.',
-        'Spoon into liners and bake for 18 minutes until golden and springy. Cool completely on a wire rack.',
-        'Whip the cold cream and powdered sugar to soft peaks, swirl generously on top, and crown with fresh strawberries!',
-      ],
-      sourceUrl: 'https://www.bbcgoodfood.com/recipes/strawberry-shortcake-cupcakes',
-      isStarter: true,
-    },
-    {
-      id: 'honey-butter-toast',
-      title: 'Brown Butter Honey Brioche Toast',
-      category: 'Brunch & Toast',
-      prepTime: '8 mins',
-      cookTime: '6 mins',
-      servings: '2 thick slices',
-      image: 'images/honey-butter-toast.jpg',
-      shortNote: 'Crisp caramelized edges, melting salted butter, and warm wildflower honey.',
-      story:
-        'My favourite slow-morning ritual when all you want is ten quiet minutes with a warm plate, sunshine on the table, and a mug of tea.',
-      photoCaption: 'golden morning toast',
-      ingredients: [
-        '2 extra-thick slices of soft brioche or milk bread',
-        '2 tbsp salted butter, divided',
-        '2 tbsp raw wildflower honey',
-        'A handful of fresh blueberries',
-        'Pinch of flaky sea salt',
-        'Edible daisies or mint leaves (optional, for prettiness)',
-      ],
-      instructions: [
-        'Warm a skillet over medium-low heat and melt 1 tablespoon of butter until it smells nutty and golden.',
-        'Toast the thick brioche slices slowly for 2–3 minutes per side until deeply golden and crisp outside.',
-        'Transfer to a warm plate and top immediately with a generous pat of salted butter so it melts into the crumb.',
-        'Drizzle generously with wildflower honey, scatter blueberries and a tiny pinch of flaky sea salt, and serve warm.',
-      ],
-      sourceUrl: '',
-      isStarter: true,
-    },
-    {
-      id: 'strawberry-matcha',
-      title: 'Iced Strawberry Matcha Latte',
-      category: 'Cozy Drinks',
-      prepTime: '10 mins',
-      cookTime: '0 mins',
-      servings: '1 tall glass',
-      image: 'images/strawberry-matcha.jpg',
-      shortNote: 'Pastel pink strawberry puree layered under creamy milk and velvety matcha.',
-      story:
-        'Whenever afternoon energy dips, making this layered drink feels like painting a tiny pastel postcard in a ribbed glass.',
-      photoCaption: 'three dreamy layers ♡',
-      ingredients: [
-        '4 ripe strawberries, finely diced',
-        '1 tbsp sugar or maple syrup',
-        '1 tsp ceremonial-grade matcha powder',
-        '2 tbsp warm water (about 75°C / 170°F)',
-        '¾ cup cold oat milk or whole milk',
-        'A generous handful of clear ice cubes',
-      ],
-      instructions: [
-        'Muddle the diced strawberries with sugar in the bottom of your glass until juicy and jammy.',
-        'Fill the glass with ice cubes, then pour the cold milk gently over the back of a spoon so the layers stay distinct.',
-        'Sift the matcha into a small bowl, add warm water, and whisk briskly in a W-motion until frothy and smooth.',
-        'Pour the emerald matcha slowly over the milk, watch the clouds swirl, and sip with a straw!',
-      ],
-      sourceUrl: '',
-      isStarter: true,
-    },
-    {
-      id: 'raspberry-tartlets',
-      title: 'Vanilla Bean Raspberry Tartlets',
-      category: 'Baked',
-      isVeg: true,
-      prepTime: '30 mins',
-      cookTime: '15 mins',
-      servings: '6 mini tartlets',
-      image: 'images/raspberry-tartlets.jpg',
-      shortNote: 'Crisp shortcrust shells filled with silky vanilla custard and jewel-red berries.',
-      story:
-        'Made these for a garden tea afternoon—everyone thought they came from a tiny Parisian patisserie, which made me smile all week.',
-      photoCaption: 'dusted with snow sugar',
-      ingredients: [
-        '1 sheet all-butter shortcrust pastry, chilled',
-        '1 cup whole milk',
-        '1 vanilla bean pod (or 1 tsp vanilla bean paste)',
-        '2 large egg yolks',
-        '3 tbsp sugar',
-        '1 ½ tbsp cornstarch',
-        '1 tbsp unsalted butter',
-        '1 ½ cups fresh raspberries & powdered sugar for dusting',
-      ],
-      instructions: [
-        'Press rounds of chilled pastry into 6 mini tartlet tins, prick the bases with a fork, and bake at 180°C (350°F) for 14–15 minutes until golden.',
-        'Simmer the milk and vanilla gently in a saucepan. Whisk egg yolks, sugar, and cornstarch together in a bowl.',
-        'Slowly temper the hot milk into the yolks while whisking, then return to low heat until thick and glossy.',
-        'Remove from heat, stir in butter, and chill the custard completely.',
-        'Spoon custard into cooled shells, arrange raspberries tightly on top, and dust lightly with powdered sugar.',
-      ],
-      sourceUrl: '',
-      isStarter: true,
-    },
-    {
-      id: 'peach-galette',
-      title: 'Rustic Rosemary Peach Galette',
-      category: 'Baked',
-      isVeg: true,
-      prepTime: '25 mins',
-      cookTime: '35 mins',
-      servings: '6 slices',
-      image: 'images/peach-galette.jpg',
-      shortNote: 'Caramelized summer peaches wrapped in flaky, sugar-crusted pastry.',
-      story:
-        'No tart pan needed! Galettes are wonderfully forgiving—the messy folded pleats are what make them look so charming.',
-      photoCaption: 'warm summer afternoons',
-      ingredients: [
-        '1 round homemade or store-bought pie crust, chilled',
-        '3 ripe yellow peaches, thinly sliced',
-        '2 tbsp brown sugar + 1 tbsp coarse turbinado sugar for the crust',
-        '1 tbsp cornstarch',
-        '½ tsp fresh lemon juice & a pinch of cinnamon',
-        '2 tbsp milk or cream (for brushing) & fresh thyme or rosemary sprigs',
-      ],
-      instructions: [
-        'Preheat oven to 195°C (385°F) and line a baking sheet with parchment paper.',
-        'Toss sliced peaches with brown sugar, cornstarch, lemon juice, and cinnamon.',
-        'Roll pastry into a 12-inch circle on parchment, pile peaches in the center leaving a 2-inch border, and pleat edges up and over.',
-        'Brush the crust with cream, sprinkle coarse sugar, and scatter tiny thyme leaves.',
-        'Bake 35 minutes until deeply golden and bubbling. Serve slightly warm with vanilla ice cream!',
-      ],
-      sourceUrl: '',
-      isStarter: true,
-    },
-    {
-      id: 'baked-cinnamon-rolls',
-      title: 'Warm Vanilla Glazed Cinnamon Rolls',
-      category: 'Baked',
-      isVeg: true,
-      prepTime: '30 mins',
-      cookTime: '24 mins',
-      servings: '9 swirls',
-      image: 'images/baked-cinnamon-rolls.jpg',
-      shortNote: 'Pillowy brown-sugar spirals baked golden and drizzled with vanilla glaze.',
-      story:
-        'The kind of cozy bake that wakes up the whole house with cinnamon and butter before anyone even reaches the kitchen.',
-      photoCaption: 'warm swirled cinnamon rolls ♡',
-      ingredients: [
-        '2 ¾ cups all-purpose flour',
-        '¾ cup warm whole milk + 2 ¼ tsp instant yeast',
-        '¼ cup melted unsalted butter + ¼ cup sugar',
-        'Filling: ⅓ cup softened butter, ½ cup brown sugar, 1 ½ tbsp cinnamon',
-        'Glaze: ¾ cup powdered sugar, 2 tbsp milk, ½ tsp vanilla bean paste',
-      ],
-      instructions: [
-        'Mix warm milk, yeast, sugar, melted butter, and flour into a soft, smooth dough and let rise for 1 hour.',
-        'Roll into a rectangle, spread softened butter, and dust evenly with brown sugar and cinnamon.',
-        'Roll tightly into a log, slice into 9 spirals, and tuck into a buttered parchment-lined dish to puff for 25 minutes.',
-        'Bake at 180°C (350°F) for 22–24 minutes until lightly golden, then drizzle warm vanilla glaze over every swirl.',
-      ],
-      sourceUrl: '',
-      isStarter: true,
-    },
-    {
-      id: 'italian-pesto-pasta',
-      title: 'Creamy Basil Pesto Penne (Veg)',
-      category: 'Italian (All Veg)',
-      isVeg: true,
-      prepTime: '15 mins',
-      cookTime: '12 mins',
-      servings: '3 bowls',
-      image: 'images/italian-pesto-pasta.jpg',
-      shortNote: 'Silky garden basil pesto tossed with penne, sweet cherry tomatoes, and pine nuts.',
-      story:
-        'Fresh sweet basil, toasted pine nuts, and blistered tomatoes make this 100% vegetarian pasta taste like sunny Italian afternoons.',
-      photoCaption: 'fresh garden basil & cherry tomatoes',
-      ingredients: [
-        '250g penne rigate pasta',
-        '2 cups packed fresh sweet basil leaves',
-        '3 tbsp toasted pine nuts + 2 cloves garlic',
-        '⅓ cup extra-virgin olive oil + ⅓ cup vegetarian parmesan',
-        '1 cup sweet cherry tomatoes, halved',
-        '2 tbsp cream or pasta cooking water + black pepper',
-      ],
-      instructions: [
-        'Boil penne in generously salted water until al dente, saving ½ cup of starchy pasta water before draining.',
-        'Blend fresh basil, garlic, toasted pine nuts, vegetarian parmesan, and olive oil into a bright emerald pesto.',
-        'Sauté cherry tomatoes in a drizzle of olive oil for 3 minutes until glossy and lightly blistered.',
-        'Toss warm penne off the heat with pesto, a splash of pasta water, and cream until silky; finish with extra pine nuts and basil.',
-      ],
-      sourceUrl: '',
-      isStarter: true,
-    },
-    {
-      id: 'italian-margherita-pizza',
-      title: 'Margherita Flatbread Pizza (Veg)',
-      category: 'Italian (All Veg)',
-      isVeg: true,
-      prepTime: '20 mins',
-      cookTime: '12 mins',
-      servings: '2 flatbreads',
-      image: 'images/italian-margherita-pizza.jpg',
-      shortNote: 'Crisp bubbly crust, bright San Marzano tomatoes, creamy mozzarella, and basil.',
-      story:
-        'Friday pizza nights feel extra special when you stretch the dough by hand and tear fresh basil leaves right out of the oven.',
-      photoCaption: 'bubbly crust & fresh basil',
-      ingredients: [
-        '1 ball homemade or fresh pizza dough',
-        '½ cup crushed San Marzano tomatoes + pinch of sea salt & oregano',
-        '150g fresh mozzarella pearls or slices',
-        'Handful of fresh sweet basil leaves',
-        '1 tbsp extra-virgin olive oil',
-      ],
-      instructions: [
-        'Preheat your oven as hot as it goes (230°C / 450°F) with a baking tray or stone inside.',
-        'Stretch the dough gently on parchment paper into a rustic oval flatbread.',
-        'Spread crushed tomatoes thinly, dot with mozzarella, and drizzle lightly with olive oil.',
-        'Bake 10–12 minutes until blistered and golden, then scatter fresh basil leaves right before slicing.',
-      ],
-      sourceUrl: '',
-      isStarter: true,
-    },
-    {
-      id: 'tomato-focaccia',
-      title: 'Blistered Cherry Tomato Focaccia (Veg)',
-      category: 'Italian (All Veg)',
-      isVeg: true,
-      prepTime: '25 mins',
-      cookTime: '25 mins',
-      servings: '8 squares',
-      image: 'images/tomato-focaccia.jpg',
-      shortNote: 'Pillowy olive-oil crumb dimpled with sweet roasted tomatoes and fresh basil.',
-      story:
-        'Dimpling focaccia dough with your fingertips is honestly the best stress relief in the kitchen—and it smells like an Italian bakery.',
-      photoCaption: 'olive oil & flaky sea salt',
-      ingredients: [
-        '3 ½ cups bread flour',
-        '1 ½ cups lukewarm water',
-        '2 tsp instant yeast & 1 tsp honey',
-        '2 tsp fine sea salt + flaky salt for topping',
-        '4 tbsp extra-virgin olive oil, divided',
-        '1 cup cherry tomatoes, halved',
-        'Fresh basil leaves',
-      ],
-      instructions: [
-        'Whisk lukewarm water, yeast, and honey; stir in flour, salt, and 2 tbsp olive oil to form a soft shaggy dough.',
-        'Let rise covered for 1 ½ hours until puffy, then stretch gently into an oiled baking pan and rest 30 minutes more.',
-        'Drizzle generously with olive oil and press deep dimples across the surface with oiled fingertips.',
-        'Nestle cherry tomatoes and basil into the dimples, sprinkle flaky sea salt, and bake at 215°C (420°F) for 22–25 minutes until crisp and golden.',
-      ],
-      sourceUrl: '',
-      isStarter: true,
-    },
-    {
-      id: 'indian-paneer-masala',
-      title: 'Creamy Paneer Butter Masala',
-      category: 'Indian Dishes',
-      isVeg: true,
-      prepTime: '20 mins',
-      cookTime: '25 mins',
-      servings: '4 servings',
-      image: 'images/indian-paneer-masala.jpg',
-      shortNote: 'Velvety spiced tomato-cashew gravy with soft paneer cubes & warm garlic naan.',
-      story:
-        'My comfort-food champion! Simmering sweet tomatoes with butter, cardamom, and kasuri methi makes the whole kitchen smell magical.',
-      photoCaption: 'warm buttered naan & rich gravy',
-      ingredients: [
-        '250g fresh paneer, cut into soft cubes',
-        '4 ripe red tomatoes, roughly chopped + 10 raw cashews',
-        '2 tbsp salted butter + 1 tbsp oil',
-        '1 tsp ginger-garlic paste & 2 green cardamom pods',
-        '1 tsp Kashmiri red chilli powder + ½ tsp garam masala',
-        '1 tsp crushed kasuri methi (dried fenugreek leaves)',
-        '2 tbsp fresh cream + chopped cilantro & warm garlic naan',
-      ],
-      instructions: [
-        'Sauté tomatoes, cashews, cardamom, and ginger-garlic paste in 1 tbsp butter for 8 minutes until soft; cool slightly and blend silky smooth.',
-        'Melt remaining butter in the pan, stir in Kashmiri chilli powder on low heat, and pour in the strained tomato puree.',
-        'Simmer 8–10 minutes until rich and glossy, then season with salt, garam masala, and crushed kasuri methi.',
-        'Fold in paneer cubes gently for 3 minutes, swirl with cream, scatter fresh cilantro, and serve with warm garlic naan!',
-      ],
-      sourceUrl: '',
-      isStarter: true,
-    },
-    {
-      id: 'indian-samosas',
-      title: 'Crispy Golden Veg Samosas',
-      category: 'Indian Dishes',
-      isVeg: true,
-      prepTime: '35 mins',
-      cookTime: '20 mins',
-      servings: '10 samosas',
-      image: 'images/indian-samosas.jpg',
-      shortNote: 'Flaky ajwain pastry pockets stuffed with spiced potatoes, peas & fresh mint dip.',
-      story:
-        'Rainy evenings practically demand hot crispy samosas dipped into bright green mint-coriander chutney and a cup of chai!',
-      photoCaption: 'crispy & golden with mint chutney',
-      ingredients: [
-        '2 cups all-purpose flour + ½ tsp ajwain (carom seeds) + 4 tbsp ghee or oil',
-        '3 medium potatoes, boiled and coarsely mashed',
-        '½ cup sweet green peas',
-        '1 tsp cumin seeds + 1 tsp crushed coriander seeds + ½ tsp amchur (dry mango powder)',
-        '1 green chilli, finely chopped & fresh coriander leaves',
-        'Mint-coriander & tamarind chutneys for serving',
-      ],
-      instructions: [
-        'Rub ghee into flour, salt, and ajwain until crumbly, then knead with cold water into a firm dough; rest 20 minutes.',
-        'Temper cumin and coriander seeds in a little oil, then toss in peas, mashed potatoes, green chilli, amchur, and fresh coriander.',
-        'Roll dough ovals, cut in half, shape into cones, fill generously with spiced potato mix, and seal edges with water.',
-        'Fry slowly on medium-low heat until crisp, blistered, and golden brown; serve hot with mint and tamarind chutneys.',
-      ],
-      sourceUrl: '',
-      isStarter: true,
-    },
-    {
-      id: 'indian-masala-dosa',
-      title: 'Golden Crispy Masala Dosa',
-      category: 'Indian Dishes',
-      isVeg: true,
-      prepTime: '15 mins',
-      cookTime: '15 mins',
-      servings: '4 dosas',
-      image: 'images/indian-masala-dosa.jpg',
-      shortNote: 'Lacy crisp fermented crepes wrapped around turmeric potato masala & coconut chutney.',
-      story:
-        'Hearing that sizzle as batter swirls across a hot tawa—paired with fresh coconut chutney tempered with mustard seeds and curry leaves—is pure joy.',
-      photoCaption: 'coconut chutney & warm sambar',
-      ingredients: [
-        '2 cups fermented rice-lentil dosa batter',
-        '3 boiled potatoes, lightly mashed',
-        '1 onion thinly sliced + ½ tsp mustard seeds + 8 curry leaves',
-        '½ tsp turmeric powder + 1 green chilli + 1 tbsp oil or ghee',
-        'For chutney: ½ cup fresh grated coconut, 2 tbsp roasted chana dal, green chilli, curry leaf tadka',
-      ],
-      instructions: [
-        'Pop mustard seeds and curry leaves in oil, sauté sliced onions and green chilli, then fold in turmeric and mashed potatoes for the masala filling.',
-        'Blend coconut, roasted chana dal, green chilli, and salt smooth, and top with a sizzling mustard-curry leaf tempering.',
-        'Spread a ladle of dosa batter in thin spirals onto a hot tawa, drizzle ghee around the edges, and cook until crisp and golden.',
-        'Spoon warm potato masala in the center, roll neatly, and serve right away with coconut chutney and sambar.',
-      ],
-      sourceUrl: '',
-      isStarter: true,
-    },
-  ];
+  const PUBLISHED_DATA = window.COOKBOOK_DATA || { recipes: [], wallPhotos: [] };
+  const STARTER_RECIPES = Array.isArray(PUBLISHED_DATA.recipes) ? PUBLISHED_DATA.recipes : [];
+  const PUBLISHED_WALL_PHOTOS = Array.isArray(PUBLISHED_DATA.wallPhotos) ? PUBLISHED_DATA.wallPhotos : [];
 
   // -------------------- STATE --------------------
   const state = {
@@ -435,6 +74,7 @@
     activePhotoIndex: 0,
     galleryFilter: 'all',
     lightboxItem: null,
+    isOwnerMode: false,
     recipes: [],
     favourites: new Set(),
     checkedIngredients: {},
@@ -521,6 +161,15 @@
     formErrorMsg: document.getElementById('form-error-msg'),
     kitchenLoader: document.getElementById('kitchen-loader'),
     loaderStatusText: document.getElementById('loader-status-text'),
+    ownerBar: document.getElementById('owner-bar'),
+    exportDataBtn: document.getElementById('export-data-btn'),
+    exitOwnerBtn: document.getElementById('exit-owner-btn'),
+    ownerLoginBtn: document.getElementById('owner-login-btn'),
+    ownerModal: document.getElementById('owner-modal'),
+    ownerPasscodeForm: document.getElementById('owner-passcode-form'),
+    ownerPasscodeInput: document.getElementById('owner-passcode-input'),
+    ownerErrorMsg: document.getElementById('owner-error-msg'),
+    ownerCancelBtn: document.getElementById('owner-cancel-btn'),
     burstLayer: document.getElementById('burst-layer'),
     toast: document.getElementById('journal-toast'),
   };
@@ -540,7 +189,12 @@
       userRecipes = [];
     }
 
-    state.recipes = [...userRecipes, ...STARTER_RECIPES];
+    const seenRecipeIds = new Set();
+    state.recipes = [...userRecipes, ...STARTER_RECIPES].filter((r) => {
+      if (!r || !r.id || seenRecipeIds.has(r.id)) return false;
+      seenRecipeIds.add(r.id);
+      return true;
+    });
 
     try {
       const rawFavs = localStorage.getItem(STORAGE_KEYS.FAVS);
@@ -584,15 +238,94 @@
 
     try {
       const rawWall = localStorage.getItem(STORAGE_KEYS.WALL);
-      if (rawWall) {
-        const parsedWall = JSON.parse(rawWall);
-        if (Array.isArray(parsedWall)) {
-          state.wallPhotos = parsedWall;
-        }
+      const localWall = rawWall ? JSON.parse(rawWall) : [];
+      const seen = new Set();
+      state.wallPhotos = [...(Array.isArray(localWall) ? localWall : []), ...PUBLISHED_WALL_PHOTOS].filter((p) => {
+        if (!p || !p.id || seen.has(p.id)) return false;
+        seen.add(p.id);
+        return true;
+      });
+    } catch (_) {
+      state.wallPhotos = [...PUBLISHED_WALL_PHOTOS];
+    }
+
+    try {
+      setOwnerMode(sessionStorage.getItem(SESSION_OWNER_KEY) === '1', { silent: true });
+    } catch (_) {
+      setOwnerMode(false, { silent: true });
+    }
+  }
+
+  function setOwnerMode(enabled, options = {}) {
+    state.isOwnerMode = Boolean(enabled);
+    document.body.classList.toggle('is-owner', state.isOwnerMode);
+    try {
+      if (state.isOwnerMode) {
+        sessionStorage.setItem(SESSION_OWNER_KEY, '1');
+      } else {
+        sessionStorage.removeItem(SESSION_OWNER_KEY);
       }
     } catch (_) {
-      state.wallPhotos = [];
+      // ignore sessionStorage error
     }
+    if (dom.ownerLoginBtn) {
+      dom.ownerLoginBtn.textContent = state.isOwnerMode
+        ? 'Owner Mode Active (Lock)'
+        : 'Aachal’s Kitchen Key';
+    }
+    if (!state.isOwnerMode && state.view === 'add') {
+      navigateTo('home');
+    }
+    if (!options.silent) {
+      showToast(state.isOwnerMode ? 'Owner Edit Mode unlocked ♡' : 'Switched to Visitor Read-Only Mode');
+    }
+  }
+
+  function openOwnerModal() {
+    dom.ownerErrorMsg.hidden = true;
+    dom.ownerPasscodeInput.value = '';
+    dom.ownerModal.hidden = false;
+    setTimeout(() => dom.ownerPasscodeInput.focus(), 50);
+  }
+
+  function closeOwnerModal() {
+    dom.ownerModal.hidden = true;
+    dom.ownerErrorMsg.hidden = true;
+  }
+
+  function exportLiveCookbookData() {
+    const mergedRecipes = state.recipes.map((recipe) => {
+      const photos = getRecipePhotos(recipe);
+      const clean = { ...recipe, isStarter: true };
+      if (photos.length > 1) {
+        clean.images = photos;
+        clean.image = photos[0];
+      } else if (photos.length === 1) {
+        clean.image = photos[0];
+        delete clean.images;
+      }
+      return clean;
+    });
+
+    const payload = {
+      recipes: mergedRecipes,
+      wallPhotos: state.wallPhotos,
+    };
+
+    const fileContent =
+      `// Published live recipes & Photo Wall data for Aachal's Recipe Book ♡\n` +
+      `window.COOKBOOK_DATA = ${JSON.stringify(payload, null, 2)};\n`;
+
+    const blob = new Blob([fileContent], { type: 'application/javascript;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'cookbook-data.js';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Downloaded cookbook-data.js — replace this file before deploying live ♡');
   }
 
   function saveExtraPhotos() {
@@ -726,6 +459,11 @@
 
   // -------------------- NAVIGATION --------------------
   function navigateTo(targetView, options = {}) {
+    if (targetView === 'add' && !state.isOwnerMode) {
+      openOwnerModal();
+      return;
+    }
+
     if (targetView === 'recipes' || targetView === 'favourites') {
       state.previousCollectionView = targetView;
     }
@@ -895,8 +633,9 @@
           'Tap the little heart on any Polaroid to save your sweetest go-to recipes right here.';
       } else {
         dom.emptyTitle.textContent = 'No matching pages found ♡';
-        dom.emptyDesc.textContent =
-          'Try clearing your search note, switching category tabs, or write a brand-new recipe!';
+        dom.emptyDesc.textContent = state.isOwnerMode
+          ? 'Try clearing your search note, switching category tabs, or write a brand-new recipe!'
+          : 'Try clearing your search note or switching category tabs.';
       }
       return;
     }
@@ -915,7 +654,7 @@
         ? [recipe.image]
         : [];
     const extras = Array.isArray(state.extraPhotos[recipe.id]) ? state.extraPhotos[recipe.id] : [];
-    return [...base, ...extras];
+    return [...new Set([...base, ...extras])];
   }
 
   function renderRecipeDetail(recipeId) {
@@ -1633,10 +1372,39 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !dom.photoLightbox.hidden) {
-        closeLightbox();
+      if (e.key === 'Escape') {
+        if (!dom.photoLightbox.hidden) closeLightbox();
+        if (!dom.ownerModal.hidden) closeOwnerModal();
       }
     });
+
+    // Owner login & live data export
+    dom.ownerLoginBtn.addEventListener('click', () => {
+      if (state.isOwnerMode) {
+        setOwnerMode(false);
+      } else {
+        openOwnerModal();
+      }
+    });
+
+    dom.ownerCancelBtn.addEventListener('click', closeOwnerModal);
+    dom.ownerModal.addEventListener('click', (e) => {
+      if (e.target === dom.ownerModal) closeOwnerModal();
+    });
+
+    dom.ownerPasscodeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (dom.ownerPasscodeInput.value.trim() === OWNER_PASSCODE) {
+        closeOwnerModal();
+        setOwnerMode(true);
+      } else {
+        dom.ownerErrorMsg.textContent = 'That kitchen key does not match — please try again.';
+        dom.ownerErrorMsg.hidden = false;
+      }
+    });
+
+    dom.exitOwnerBtn.addEventListener('click', () => setOwnerMode(false));
+    dom.exportDataBtn.addEventListener('click', exportLiveCookbookData);
 
     // Multi-photo thumbnail selection & removal on Add Recipe
     dom.uploadThumbsStrip.addEventListener('click', (e) => {
