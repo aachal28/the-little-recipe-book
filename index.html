@@ -36,6 +36,7 @@
       <nav class="site-nav" aria-label="Main navigation">
         <button type="button" class="nav-link is-active" data-nav="home">Home</button>
         <button type="button" class="nav-link" data-nav="recipes">My Recipes</button>
+        <button type="button" class="nav-link" data-nav="shorts">Shorts ▶</button>
         <button type="button" class="nav-link" data-nav="favourites">
           Favourites
           <span id="fav-count-pill" class="fav-count-pill" aria-label="Favourite count">0</span>
@@ -77,7 +78,7 @@
           </p>
 
           <p class="hero-subnote">
-            Fresh all-veg Italian pastas, cosy Indian comfort classics, warm oven bakes, and sweet pastel drinks — collected like sunlit pages in a colourful scrapbook.
+            Never forget which Insta Reel or YouTube Short you watched — save the video link, creator, ingredients &amp; steps, and swipe through your saved recipes just like Shorts!
           </p>
 
           <div class="hero-cta-row">
@@ -85,8 +86,11 @@
               <span>Open My Cookbook</span>
               <span class="cta-arrow" aria-hidden="true">→</span>
             </button>
+            <button type="button" class="pill-btn pill-btn-sunny" data-nav="shorts">
+              <span>Watch Saved Shorts ▶</span>
+            </button>
             <button type="button" id="home-add-btn" class="secondary-text-btn" data-nav="add">
-              + write a new recipe
+              + save a video recipe
             </button>
           </div>
 
@@ -189,11 +193,14 @@
         </button>
 
         <div class="detail-top-actions">
+          <button type="button" id="detail-watch-short-btn" class="pill-btn pill-btn-sunny">
+            <span>View in Shorts ▶</span>
+          </button>
           <button type="button" id="detail-fav-btn" class="fav-pill-btn" aria-pressed="false">
             <span class="fav-heart-icon" aria-hidden="true">♡</span>
             <span id="detail-fav-label">Save to Favourites</span>
           </button>
-          <button type="button" id="detail-surprise-btn" class="pill-btn pill-btn-sunny">
+          <button type="button" id="detail-surprise-btn" class="pill-btn pill-btn-coral">
             <span>Surprise Me!</span>
           </button>
           <button type="button" id="detail-delete-btn" class="delete-recipe-btn" hidden>
@@ -352,8 +359,23 @@
             </label>
 
             <label class="diary-field field-full">
-              <span class="field-label">External Recipe URL <small>(optional)</small></span>
-              <input id="input-url" name="sourceUrl" type="url" placeholder="https://example.com/original-recipe" />
+              <span class="field-label">Video / Reel Link <small>(Instagram Reel, YouTube Short, or Blog URL)</small></span>
+              <input id="input-url" name="sourceUrl" type="url" placeholder="https://www.instagram.com/reel/... or https://youtube.com/shorts/..." />
+            </label>
+
+            <label class="diary-field">
+              <span class="field-label">Platform</span>
+              <select id="input-platform" name="platform">
+                <option value="Instagram Reel">Instagram Reel</option>
+                <option value="YouTube Short">YouTube Short</option>
+                <option value="Homemade">Homemade / Family</option>
+                <option value="Food Blog">Food Blog</option>
+              </select>
+            </label>
+
+            <label class="diary-field">
+              <span class="field-label">Creator / Page Handle <small>(optional)</small></span>
+              <input id="input-creator" name="creator" type="text" placeholder="e.g. @aachalskitchen" />
             </label>
           </div>
 
@@ -368,7 +390,61 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 5: ABOUT ==================== -->
+    <!-- ==================== VIEW 5: SHORTS / REELS PLAYER ==================== -->
+    <section id="view-shorts" class="page-view" aria-labelledby="shorts-heading">
+      <div class="shorts-top-bar">
+        <div>
+          <span class="section-eyebrow">Saved Video &amp; Recipe Feed</span>
+          <h1 id="shorts-heading" class="section-heading">Recipe Shorts ▶</h1>
+        </div>
+        <div id="shorts-filter-pills" class="shorts-filter-pills" role="tablist" aria-label="Filter Shorts feed">
+          <button type="button" class="cat-tab is-active" data-shorts-filter="All" data-cat-hue="white">All Saved</button>
+          <button type="button" class="cat-tab" data-shorts-filter="Favourites" data-cat-hue="pink">Favourites</button>
+          <button type="button" class="cat-tab" data-shorts-filter="Italian (All Veg)" data-cat-hue="green">Italian (All Veg)</button>
+          <button type="button" class="cat-tab" data-shorts-filter="Indian Dishes" data-cat-hue="blue">Indian Dishes</button>
+          <button type="button" class="cat-tab" data-shorts-filter="Baked" data-cat-hue="pink">Baked</button>
+        </div>
+      </div>
+
+      <div class="shorts-stage">
+        <div class="shorts-phone-shell">
+          <!-- Vertical Scroll-Snap Reels Container -->
+          <div id="shorts-feed" class="shorts-feed" tabindex="0" aria-label="Scrollable recipe shorts feed"></div>
+
+          <!-- Slide-up In-Reel Recipe Drawer -->
+          <div id="shorts-recipe-drawer" class="shorts-drawer" hidden>
+            <div class="drawer-header">
+              <div>
+                <span id="drawer-cat" class="category-stamp">Baked</span>
+                <h2 id="drawer-title" class="drawer-title"></h2>
+              </div>
+              <button type="button" id="close-drawer-btn" class="drawer-close-btn" aria-label="Close recipe sheet">✕</button>
+            </div>
+            <div class="drawer-scroll-body">
+              <p id="drawer-note" class="drawer-note"></p>
+              <h3>Ingredients</h3>
+              <ul id="drawer-ingredients" class="drawer-list"></ul>
+              <h3>Quick Steps</h3>
+              <ol id="drawer-steps" class="drawer-steps"></ol>
+            </div>
+            <div class="drawer-footer">
+              <button type="button" id="drawer-open-full-btn" class="primary-cta-btn">Open Full Page →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Navigation Controls beside the Reel -->
+        <div class="shorts-side-controls">
+          <span id="shorts-counter" class="shorts-counter">1 / 12</span>
+          <button type="button" id="shorts-prev-btn" class="shorts-nav-btn" aria-label="Previous recipe short" title="Previous (Up arrow)">↑</button>
+          <button type="button" id="shorts-next-btn" class="shorts-nav-btn" aria-label="Next recipe short" title="Next (Down arrow)">↓</button>
+          <button type="button" class="pill-btn pill-btn-coral" data-nav="add">+ Save Reel</button>
+          <p class="shorts-tip">Scroll, swipe, or use ↑ ↓ keys to flip through saved recipes like Insta Shorts.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: ABOUT ==================== -->
     <section id="view-about" class="page-view" aria-labelledby="about-title">
       <div class="about-layout">
         <div class="about-copy">

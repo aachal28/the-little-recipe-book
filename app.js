@@ -430,6 +430,10 @@
     activeCategory: 'All Pages',
     searchQuery: '',
     currentRecipeId: null,
+    shortsFilter: 'All',
+    shortsList: [],
+    shortsIndex: 0,
+    drawerRecipeId: null,
     recipes: [],
     favourites: new Set(),
     checkedIngredients: {},
@@ -441,6 +445,7 @@
     views: {
       home: document.getElementById('view-home'),
       recipes: document.getElementById('view-recipes'),
+      shorts: document.getElementById('view-shorts'),
       detail: document.getElementById('view-detail'),
       add: document.getElementById('view-add'),
       about: document.getElementById('view-about'),
@@ -465,6 +470,7 @@
     detailFavBtn: document.getElementById('detail-fav-btn'),
     detailFavLabel: document.getElementById('detail-fav-label'),
     detailDeleteBtn: document.getElementById('detail-delete-btn'),
+    detailWatchShortBtn: document.getElementById('detail-watch-short-btn'),
     detailImage: document.getElementById('detail-image'),
     detailPhotoNote: document.getElementById('detail-photo-note'),
     detailPrep: document.getElementById('detail-prep'),
@@ -492,9 +498,24 @@
     inputIngredients: document.getElementById('input-ingredients'),
     inputInstructions: document.getElementById('input-instructions'),
     inputUrl: document.getElementById('input-url'),
+    inputPlatform: document.getElementById('input-platform'),
+    inputCreator: document.getElementById('input-creator'),
     previewTitleText: document.getElementById('preview-title-text'),
     previewNoteText: document.getElementById('preview-note-text'),
     formErrorMsg: document.getElementById('form-error-msg'),
+    shortsFeed: document.getElementById('shorts-feed'),
+    shortsFilterPills: document.getElementById('shorts-filter-pills'),
+    shortsCounter: document.getElementById('shorts-counter'),
+    shortsPrevBtn: document.getElementById('shorts-prev-btn'),
+    shortsNextBtn: document.getElementById('shorts-next-btn'),
+    shortsDrawer: document.getElementById('shorts-recipe-drawer'),
+    drawerCat: document.getElementById('drawer-cat'),
+    drawerTitle: document.getElementById('drawer-title'),
+    drawerNote: document.getElementById('drawer-note'),
+    drawerIngredients: document.getElementById('drawer-ingredients'),
+    drawerSteps: document.getElementById('drawer-steps'),
+    closeDrawerBtn: document.getElementById('close-drawer-btn'),
+    drawerOpenFullBtn: document.getElementById('drawer-open-full-btn'),
     burstLayer: document.getElementById('burst-layer'),
     toast: document.getElementById('journal-toast'),
   };
@@ -587,6 +608,44 @@
     return safeHttpUrl(src) || DEFAULT_ILLUSTRATION;
   }
 
+  function extractYouTubeId(url) {
+    const clean = safeHttpUrl(url);
+    if (!clean) return '';
+    try {
+      const u = new URL(clean);
+      const host = u.hostname.replace(/^www\./, '');
+      if (host === 'youtu.be') {
+        const id = u.pathname.slice(1).split('/')[0];
+        return /^[a-zA-Z0-9_-]{6,20}$/.test(id) ? id : '';
+      }
+      if (host.endsWith('youtube.com')) {
+        if (u.pathname.startsWith('/shorts/')) {
+          const id = u.pathname.split('/')[2] || '';
+          return /^[a-zA-Z0-9_-]{6,20}$/.test(id) ? id : '';
+        }
+        const v = u.searchParams.get('v') || '';
+        return /^[a-zA-Z0-9_-]{6,20}$/.test(v) ? v : '';
+      }
+    } catch (_) {
+      return '';
+    }
+    return '';
+  }
+
+  function detectPlatformFromUrl(url) {
+    const lower = (url || '').toLowerCase();
+    if (lower.includes('instagram.com')) return 'Instagram Reel';
+    if (lower.includes('youtube.com/shorts') || lower.includes('youtu.be') || lower.includes('youtube.com')) {
+      return 'YouTube Short';
+    }
+    return lower ? 'Food Blog' : 'Homemade';
+  }
+
+  function getRecipeSourceLabel(recipe) {
+    const platform = recipe.platform || (recipe.sourceUrl ? detectPlatformFromUrl(recipe.sourceUrl) : 'Homemade');
+    return recipe.creator ? `${platform} · ${recipe.creator}` : platform;
+  }
+
   // -------------------- DELIGHTFUL EFFECTS --------------------
   function spawnHeartBurst(originEl, count = 5) {
     const rect = originEl
@@ -653,6 +712,8 @@
     } else if (targetView === 'recipes' || targetView === 'favourites') {
       renderCategoryTabs();
       renderCollection();
+    } else if (targetView === 'shorts') {
+      renderShortsFeed(options.focusRecipeId);
     } else if (targetView === 'detail' && options.recipeId) {
       renderRecipeDetail(options.recipeId);
     }
@@ -709,6 +770,7 @@
         <p class="scrap-note">${escapeHtml(recipe.shortNote)}</p>
         <div class="scrap-footer-row">
           <span class="read-recipe-link">Read Recipe ♡</span>
+          <span class="video-origin-chip">${escapeHtml(getRecipeSourceLabel(recipe))}</span>
         </div>
       </article>
     `;
@@ -835,12 +897,34 @@
     // Show delete option only for user-created recipes
     dom.detailDeleteBtn.hidden = Boolean(recipe.isStarter);
 
-    // Original recipe source link
+    // Original video / recipe source card
     const cleanUrl = safeHttpUrl(recipe.sourceUrl);
+    const ytId = extractYouTubeId(cleanUrl);
+    const sourceLabel = getRecipeSourceLabel(recipe);
+
     if (cleanUrl) {
-      dom.detailSourceWrap.innerHTML = `Original inspiration: <a href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer">view source recipe ↗</a>`;
+      dom.detailSourceWrap.innerHTML = `
+        <div class="video-source-card">
+          <div class="video-source-meta">
+            <strong>Saved from ${escapeHtml(sourceLabel)}</strong>
+            <span>Tap to jump straight back to the video you watched</span>
+          </div>
+          <div class="detail-top-actions">
+            ${ytId ? `<button type="button" class="pill-btn pill-btn-sunny" data-toggle-detail-yt="${escapeHtml(ytId)}">Play Video ▶</button>` : ''}
+            <a class="pill-btn pill-btn-coral" href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Watch Original Video ↗</a>
+          </div>
+        </div>
+        <div id="detail-yt-slot"></div>
+      `;
     } else {
-      dom.detailSourceWrap.textContent = 'Original recipe from my kitchen notebook ♡';
+      dom.detailSourceWrap.innerHTML = `
+        <div class="video-source-card">
+          <div class="video-source-meta">
+            <strong>Saved in ${escapeHtml(sourceLabel)}</strong>
+            <span>Add a Reel or Shorts link anytime when saving a recipe</span>
+          </div>
+        </div>
+      `;
     }
 
     // Ingredients checklist
@@ -894,9 +978,163 @@
     } else if (state.view === 'recipes' || state.view === 'favourites') {
       renderCategoryTabs();
       renderCollection();
+    } else if (state.view === 'shorts') {
+      renderShortsFeed(recipeId);
     } else if (state.view === 'home') {
       renderHomePeek();
     }
+  }
+
+  // -------------------- SHORTS / REELS PLAYER --------------------
+  function getShortsPool() {
+    if (state.shortsFilter === 'Favourites') {
+      return state.recipes.filter((r) => state.favourites.has(r.id));
+    }
+    if (state.shortsFilter !== 'All') {
+      return state.recipes.filter((r) => r.category === state.shortsFilter);
+    }
+    return state.recipes;
+  }
+
+  function updateShortsFilterPills() {
+    dom.shortsFilterPills.querySelectorAll('[data-shorts-filter]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.shortsFilter === state.shortsFilter);
+    });
+  }
+
+  function updateShortsCounter() {
+    const total = state.shortsList.length;
+    if (!total) {
+      dom.shortsCounter.textContent = '0 / 0';
+      return;
+    }
+    const idx = Math.min(Math.max(state.shortsIndex, 0), total - 1);
+    dom.shortsCounter.textContent = `${idx + 1} / ${total}`;
+  }
+
+  function scrollToShortIndex(idx) {
+    const total = state.shortsList.length;
+    if (!total) return;
+    const clamped = Math.min(Math.max(idx, 0), total - 1);
+    state.shortsIndex = clamped;
+    const h = dom.shortsFeed.clientHeight || 560;
+    dom.shortsFeed.scrollTo({ top: clamped * h, behavior: 'smooth' });
+    updateShortsCounter();
+  }
+
+  function openShortsDrawer(recipeId) {
+    const recipe = state.recipes.find((r) => r.id === recipeId);
+    if (!recipe) return;
+    state.drawerRecipeId = recipeId;
+    dom.drawerCat.textContent = recipe.category;
+    dom.drawerCat.dataset.catHue = getCategoryHue(recipe.category);
+    dom.drawerTitle.textContent = recipe.title;
+    dom.drawerNote.textContent = recipe.story || recipe.shortNote || '';
+    dom.drawerIngredients.innerHTML = (recipe.ingredients || [])
+      .map((item) => `<li>${escapeHtml(item)}</li>`)
+      .join('');
+    dom.drawerSteps.innerHTML = (recipe.instructions || [])
+      .map((step) => `<li>${escapeHtml(step)}</li>`)
+      .join('');
+    dom.shortsDrawer.hidden = false;
+  }
+
+  function closeShortsDrawer() {
+    dom.shortsDrawer.hidden = true;
+    state.drawerRecipeId = null;
+  }
+
+  function renderShortsFeed(focusRecipeId) {
+    closeShortsDrawer();
+    updateShortsFilterPills();
+    state.shortsList = getShortsPool();
+
+    if (state.shortsList.length === 0) {
+      state.shortsIndex = 0;
+      updateShortsCounter();
+      dom.shortsFeed.innerHTML = `
+        <div class="short-slide" style="display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;background:#EAF5FF;color:#2D201B;">
+          <div>
+            <h2 style="font-family:var(--font-display);margin:0 0 8px;">No Shorts in this filter yet</h2>
+            <p style="margin:0 0 16px;font-size:0.9rem;">Switch filters above or save a recipe from an Insta Reel or YouTube Short!</p>
+            <button type="button" class="pill-btn pill-btn-coral" data-nav="add">+ Save Reel</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    dom.shortsFeed.innerHTML = state.shortsList
+      .map((recipe) => {
+        const isFaved = state.favourites.has(recipe.id);
+        const cleanUrl = safeHttpUrl(recipe.sourceUrl);
+        const ytId = extractYouTubeId(cleanUrl);
+        const sourceLabel = getRecipeSourceLabel(recipe);
+
+        return `
+          <article class="short-slide" data-short-id="${escapeHtml(recipe.id)}">
+            <img class="short-media-img" src="${escapeHtml(safeImageSrc(recipe.image))}" alt="${escapeHtml(recipe.title)}" />
+            <div class="short-scrim" aria-hidden="true"></div>
+
+            <div class="short-top-overlay">
+              <span class="short-creator-badge">${escapeHtml(sourceLabel)}</span>
+              <span class="category-stamp" data-cat-hue="${escapeHtml(getCategoryHue(recipe.category))}">${escapeHtml(recipe.category)}</span>
+            </div>
+
+            <div class="short-actions-rail">
+              <button type="button" class="rail-btn ${isFaved ? 'is-faved' : ''}" data-fav-toggle="${escapeHtml(recipe.id)}" aria-label="Save to favourites">
+                <span class="rail-icon-circle">${isFaved ? '♥' : '♡'}</span>
+                <span>${isFaved ? 'Saved' : 'Save'}</span>
+              </button>
+              <button type="button" class="rail-btn" data-open-drawer="${escapeHtml(recipe.id)}" aria-label="Open recipe ingredients and steps">
+                <span class="rail-icon-circle">📖</span>
+                <span>Recipe</span>
+              </button>
+              ${
+                ytId
+                  ? `<button type="button" class="rail-btn" data-play-short-yt="${escapeHtml(ytId)}" aria-label="Play YouTube Short">
+                       <span class="rail-icon-circle">▶</span>
+                       <span>Play</span>
+                     </button>`
+                  : cleanUrl
+                    ? `<a class="rail-btn" href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none" aria-label="Open original video">
+                         <span class="rail-icon-circle">↗</span>
+                         <span>Video</span>
+                       </a>`
+                    : ''
+              }
+            </div>
+
+            <div class="short-bottom-overlay">
+              <h2 class="short-title">${escapeHtml(recipe.title)}</h2>
+              <p class="short-note">${escapeHtml(recipe.shortNote)}</p>
+              <div class="short-bottom-pills">
+                <button type="button" class="short-pill-action short-pill-recipe" data-open-drawer="${escapeHtml(recipe.id)}">
+                  Ingredients &amp; Steps
+                </button>
+                ${
+                  cleanUrl
+                    ? `<a class="short-pill-action short-pill-video" href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer">Open Video ↗</a>`
+                    : `<button type="button" class="short-pill-action short-pill-video" data-recipe-id="${escapeHtml(recipe.id)}">Full Page →</button>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    let startIndex = 0;
+    if (focusRecipeId) {
+      const foundIdx = state.shortsList.findIndex((r) => r.id === focusRecipeId);
+      if (foundIdx >= 0) startIndex = foundIdx;
+    }
+    state.shortsIndex = startIndex;
+    requestAnimationFrame(() => {
+      const h = dom.shortsFeed.clientHeight || 560;
+      dom.shortsFeed.scrollTop = startIndex * h;
+      updateShortsCounter();
+    });
   }
 
   // -------------------- SURPRISE ME --------------------
@@ -994,6 +1232,8 @@
       .filter(Boolean);
     const rawSourceUrl = dom.inputUrl.value.trim();
     const rawPhotoUrl = dom.photoUrlInput.value.trim();
+    const platform = (dom.inputPlatform && dom.inputPlatform.value) || detectPlatformFromUrl(rawSourceUrl);
+    const creator = (dom.inputCreator && dom.inputCreator.value.trim()) || '';
 
     if (!title || !story || !prepTime || ingredients.length === 0 || instructions.length === 0) {
       dom.formErrorMsg.textContent =
@@ -1003,13 +1243,15 @@
     }
 
     if (rawSourceUrl && !safeHttpUrl(rawSourceUrl)) {
-      dom.formErrorMsg.textContent = 'Please enter a valid http:// or https:// URL for the source link.';
+      dom.formErrorMsg.textContent = 'Please enter a valid http:// or https:// URL for the video/recipe link.';
       dom.formErrorMsg.hidden = false;
       return;
     }
 
+    const ytId = extractYouTubeId(rawSourceUrl);
+    const ytThumb = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : '';
     const imageSrc =
-      state.uploadedPhotoDataUrl || safeHttpUrl(rawPhotoUrl) || DEFAULT_ILLUSTRATION;
+      state.uploadedPhotoDataUrl || safeHttpUrl(rawPhotoUrl) || ytThumb || DEFAULT_ILLUSTRATION;
 
     const shortNote =
       story.length > 96 ? `${story.slice(0, 93).trim()}...` : story;
@@ -1018,16 +1260,19 @@
       id: `custom-${Date.now()}`,
       title,
       category,
+      isVeg: category === 'Italian (All Veg)' || category === 'Indian Dishes',
       prepTime,
       cookTime,
       servings,
       image: imageSrc,
       shortNote,
       story,
-      photoCaption: 'taped from my kitchen ♡',
+      photoCaption: creator ? `saved from ${creator}` : 'taped from my kitchen ♡',
       ingredients,
       instructions,
       sourceUrl: safeHttpUrl(rawSourceUrl),
+      platform,
+      creator,
       isStarter: false,
     };
 
@@ -1073,6 +1318,53 @@
       if (favBtn) {
         e.stopPropagation();
         toggleFavourite(favBtn.dataset.favToggle, favBtn);
+        return;
+      }
+
+      const drawerBtn = e.target.closest('[data-open-drawer]');
+      if (drawerBtn) {
+        e.stopPropagation();
+        openShortsDrawer(drawerBtn.dataset.openDrawer);
+        return;
+      }
+
+      const playShortBtn = e.target.closest('[data-play-short-yt]');
+      if (playShortBtn) {
+        e.stopPropagation();
+        const slide = playShortBtn.closest('.short-slide');
+        const ytId = playShortBtn.dataset.playShortYt;
+        if (slide && ytId) {
+          const existing = slide.querySelector('.short-iframe-wrap');
+          if (existing) existing.remove();
+          const wrap = document.createElement('div');
+          wrap.className = 'short-iframe-wrap';
+          wrap.innerHTML = `
+            <button type="button" class="short-close-video-btn">✕ Close Video</button>
+            <iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Recipe Short Video"></iframe>
+          `;
+          wrap.querySelector('.short-close-video-btn').addEventListener('click', () => wrap.remove());
+          slide.appendChild(wrap);
+        }
+        return;
+      }
+
+      const detailYtBtn = e.target.closest('[data-toggle-detail-yt]');
+      if (detailYtBtn) {
+        const slot = document.getElementById('detail-yt-slot');
+        const ytId = detailYtBtn.dataset.toggleDetailYt;
+        if (slot && ytId) {
+          if (slot.innerHTML) {
+            slot.innerHTML = '';
+            detailYtBtn.textContent = 'Play Video ▶';
+          } else {
+            slot.innerHTML = `
+              <div class="video-embed-frame">
+                <iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Recipe Video"></iframe>
+              </div>
+            `;
+            detailYtBtn.textContent = 'Hide Video ✕';
+          }
+        }
         return;
       }
 
@@ -1159,6 +1451,69 @@
     });
 
     dom.detailDeleteBtn.addEventListener('click', handleDeleteCurrentRecipe);
+
+    dom.detailWatchShortBtn.addEventListener('click', () => {
+      state.shortsFilter = 'All';
+      navigateTo('shorts', { focusRecipeId: state.currentRecipeId });
+    });
+
+    // Shorts feed controls
+    dom.shortsFilterPills.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-shorts-filter]');
+      if (!btn) return;
+      state.shortsFilter = btn.dataset.shortsFilter;
+      renderShortsFeed();
+    });
+
+    dom.shortsPrevBtn.addEventListener('click', () => scrollToShortIndex(state.shortsIndex - 1));
+    dom.shortsNextBtn.addEventListener('click', () => scrollToShortIndex(state.shortsIndex + 1));
+
+    dom.shortsFeed.addEventListener('scroll', () => {
+      const h = dom.shortsFeed.clientHeight || 560;
+      const newIdx = Math.round(dom.shortsFeed.scrollTop / h);
+      if (newIdx !== state.shortsIndex) {
+        state.shortsIndex = newIdx;
+        updateShortsCounter();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (state.view !== 'shorts') return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        scrollToShortIndex(state.shortsIndex + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        scrollToShortIndex(state.shortsIndex - 1);
+      } else if (e.key === 'Escape') {
+        closeShortsDrawer();
+      }
+    });
+
+    dom.closeDrawerBtn.addEventListener('click', closeShortsDrawer);
+    dom.drawerOpenFullBtn.addEventListener('click', () => {
+      if (state.drawerRecipeId) {
+        const id = state.drawerRecipeId;
+        closeShortsDrawer();
+        openRecipe(id);
+      }
+    });
+
+    // Auto-detect Reel / YouTube Short & thumbnail when pasting video link
+    dom.inputUrl.addEventListener('input', () => {
+      const val = dom.inputUrl.value.trim();
+      if (!val) return;
+      const detected = detectPlatformFromUrl(val);
+      if (dom.inputPlatform && [...dom.inputPlatform.options].some((o) => o.value === detected)) {
+        dom.inputPlatform.value = detected;
+      }
+      const ytId = extractYouTubeId(val);
+      if (ytId && !state.uploadedPhotoDataUrl && !dom.photoUrlInput.value.trim()) {
+        dom.photoPreviewImg.src = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+        dom.photoPreviewImg.hidden = false;
+        dom.photoPlaceholder.hidden = true;
+      }
+    });
 
     dom.detailIngredients.addEventListener('click', (e) => {
       const row = e.target.closest('.ingredient-row');
