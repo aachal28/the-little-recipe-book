@@ -18,26 +18,23 @@
   ];
 
   const CATEGORY_HUES = {
-    'All Pages': 'rose',
-    'Italian (All Veg)': 'mint',
-    'Indian Dishes': 'saffron',
-    Baked: 'peach',
-    'Sweet Treats': 'rose',
-    'Brunch & Toast': 'sky',
-    'Cozy Drinks': 'lavender',
+    'All Pages': 'white',
+    'Italian (All Veg)': 'green',
+    'Indian Dishes': 'blue',
+    Baked: 'pink',
+    'Sweet Treats': 'pink',
+    'Brunch & Toast': 'blue',
+    'Cozy Drinks': 'green',
   };
 
   function getCategoryHue(category) {
-    return CATEGORY_HUES[category] || 'rose';
+    return CATEGORY_HUES[category] || 'pink';
   }
 
   const TREATMENTS = [
-    'theme-blush',
-    'theme-mint',
-    'theme-sunny',
-    'theme-lavender',
-    'theme-peach',
-    'theme-sky',
+    'theme-pink',
+    'theme-green',
+    'theme-blue',
     'theme-white',
   ];
 
@@ -605,7 +602,7 @@
       el.textContent = glyphs[i % glyphs.length];
       el.style.left = `${cx}px`;
       el.style.top = `${cy}px`;
-      el.style.color = i % 2 === 0 ? '#D95F76' : '#6B4D41';
+      el.style.color = i % 2 === 0 ? '#FF6B8B' : '#7CC2F7';
       const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
       const dist = 28 + Math.random() * 26;
       el.style.setProperty('--bx', `${Math.cos(angle) * dist}px`);
