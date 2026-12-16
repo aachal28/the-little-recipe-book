@@ -5,6 +5,8 @@
     RECIPES: 'tlrb_user_recipes_v1',
     FAVS: 'tlrb_favourites_v1',
     CHECKS: 'tlrb_checked_ingredients_v1',
+    WALL: 'tlrb_gallery_photos_v1',
+    EXTRA_PHOTOS: 'tlrb_extra_photos_v1',
   };
 
   const CATEGORIES = [
@@ -430,10 +432,15 @@
     activeCategory: 'All Pages',
     searchQuery: '',
     currentRecipeId: null,
+    activePhotoIndex: 0,
+    galleryFilter: 'all',
+    lightboxItem: null,
     recipes: [],
     favourites: new Set(),
     checkedIngredients: {},
-    uploadedPhotoDataUrl: '',
+    extraPhotos: {},
+    wallPhotos: [],
+    uploadedPhotos: [],
   };
 
   // -------------------- DOM REFERENCES --------------------
@@ -441,6 +448,7 @@
     views: {
       home: document.getElementById('view-home'),
       recipes: document.getElementById('view-recipes'),
+      gallery: document.getElementById('view-gallery'),
       detail: document.getElementById('view-detail'),
       add: document.getElementById('view-add'),
       about: document.getElementById('view-about'),
@@ -467,6 +475,8 @@
     detailDeleteBtn: document.getElementById('detail-delete-btn'),
     detailImage: document.getElementById('detail-image'),
     detailPhotoNote: document.getElementById('detail-photo-note'),
+    detailGalleryStrip: document.getElementById('detail-gallery-strip'),
+    detailExtraPhotoInput: document.getElementById('detail-extra-photo-input'),
     detailPrep: document.getElementById('detail-prep'),
     detailCook: document.getElementById('detail-cook'),
     detailServings: document.getElementById('detail-servings'),
@@ -483,6 +493,18 @@
     photoPreviewImg: document.getElementById('photo-preview-img'),
     photoPlaceholder: document.getElementById('photo-upload-placeholder'),
     photoUrlInput: document.getElementById('recipe-photo-url'),
+    uploadThumbsStrip: document.getElementById('upload-thumbs-strip'),
+    wallCaptionInput: document.getElementById('wall-caption-input'),
+    wallPhotoInput: document.getElementById('wall-photo-input'),
+    galleryFilterTabs: document.getElementById('gallery-filter-tabs'),
+    photoWallGrid: document.getElementById('photo-wall-grid'),
+    galleryEmpty: document.getElementById('gallery-empty'),
+    photoLightbox: document.getElementById('photo-lightbox'),
+    lightboxCloseBtn: document.getElementById('lightbox-close-btn'),
+    lightboxImg: document.getElementById('lightbox-img'),
+    lightboxCaption: document.getElementById('lightbox-caption'),
+    lightboxOpenRecipe: document.getElementById('lightbox-open-recipe'),
+    lightboxDeleteBtn: document.getElementById('lightbox-delete-btn'),
     inputTitle: document.getElementById('input-title'),
     inputStory: document.getElementById('input-story'),
     inputCategory: document.getElementById('input-category'),
@@ -547,6 +569,38 @@
     } catch (_) {
       state.checkedIngredients = {};
     }
+
+    try {
+      const rawExtra = localStorage.getItem(STORAGE_KEYS.EXTRA_PHOTOS);
+      if (rawExtra) {
+        const parsedExtra = JSON.parse(rawExtra);
+        if (parsedExtra && typeof parsedExtra === 'object') {
+          state.extraPhotos = parsedExtra;
+        }
+      }
+    } catch (_) {
+      state.extraPhotos = {};
+    }
+
+    try {
+      const rawWall = localStorage.getItem(STORAGE_KEYS.WALL);
+      if (rawWall) {
+        const parsedWall = JSON.parse(rawWall);
+        if (Array.isArray(parsedWall)) {
+          state.wallPhotos = parsedWall;
+        }
+      }
+    } catch (_) {
+      state.wallPhotos = [];
+    }
+  }
+
+  function saveExtraPhotos() {
+    localStorage.setItem(STORAGE_KEYS.EXTRA_PHOTOS, JSON.stringify(state.extraPhotos));
+  }
+
+  function saveWallPhotos() {
+    localStorage.setItem(STORAGE_KEYS.WALL, JSON.stringify(state.wallPhotos));
   }
 
   function saveUserRecipes() {
@@ -695,7 +749,10 @@
     } else if (targetView === 'recipes' || targetView === 'favourites') {
       renderCategoryTabs();
       renderCollection();
+    } else if (targetView === 'gallery') {
+      renderPhotoWall();
     } else if (targetView === 'detail' && options.recipeId) {
+      state.activePhotoIndex = 0;
       renderRecipeDetail(options.recipeId);
     }
 
@@ -851,13 +908,44 @@
   }
 
   // -------------------- INDIVIDUAL RECIPE PAGE --------------------
+  function getRecipePhotos(recipe) {
+    const base = Array.isArray(recipe.images) && recipe.images.length
+      ? recipe.images
+      : recipe.image
+        ? [recipe.image]
+        : [];
+    const extras = Array.isArray(state.extraPhotos[recipe.id]) ? state.extraPhotos[recipe.id] : [];
+    return [...base, ...extras];
+  }
+
   function renderRecipeDetail(recipeId) {
     const recipe = state.recipes.find((r) => r.id === recipeId);
     if (!recipe) return;
 
-    dom.detailImage.src = safeImageSrc(recipe.image);
+    const allPhotos = getRecipePhotos(recipe);
+    const activeIdx = Math.min(state.activePhotoIndex || 0, Math.max(allPhotos.length - 1, 0));
+    state.activePhotoIndex = activeIdx;
+    const activePhoto = allPhotos[activeIdx] || recipe.image;
+
+    dom.detailImage.src = safeImageSrc(activePhoto);
     dom.detailImage.alt = recipe.title;
     dom.detailPhotoNote.textContent = recipe.photoCaption || '~ made with love in my kitchen ~';
+
+    if (allPhotos.length > 1) {
+      dom.detailGalleryStrip.hidden = false;
+      dom.detailGalleryStrip.innerHTML = allPhotos
+        .map(
+          (src, idx) => `
+          <button type="button" class="thumb-tile ${idx === activeIdx ? 'is-selected' : ''}" data-detail-photo-idx="${idx}" aria-label="View photo ${idx + 1}">
+            <img src="${escapeHtml(safeImageSrc(src))}" alt="${escapeHtml(recipe.title)} photo ${idx + 1}" />
+          </button>
+        `
+        )
+        .join('');
+    } else {
+      dom.detailGalleryStrip.hidden = true;
+      dom.detailGalleryStrip.innerHTML = '';
+    }
 
     dom.detailPrep.textContent = recipe.prepTime || '15 mins';
     dom.detailCook.textContent = recipe.cookTime || '—';
@@ -1024,7 +1112,7 @@
         const img = new Image();
         img.onerror = () => reject(new Error('Invalid image file.'));
         img.onload = () => {
-          const maxDim = 920;
+          const maxDim = 760;
           let { width, height } = img;
           if (width > maxDim || height > maxDim) {
             if (width >= height) {
@@ -1040,7 +1128,7 @@
           canvas.height = height;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', 0.82));
+          resolve(canvas.toDataURL('image/jpeg', 0.78));
         };
         img.src = reader.result;
       };
@@ -1048,33 +1136,204 @@
     });
   }
 
-  async function handlePhotoSelected(file) {
-    if (!file || !file.type.startsWith('image/')) {
-      showToast('Please choose an image file (JPG, PNG, WebP)');
+  function renderUploadThumbs() {
+    if (!state.uploadedPhotos.length) {
+      dom.uploadThumbsStrip.hidden = true;
+      dom.uploadThumbsStrip.innerHTML = '';
+      if (!safeHttpUrl(dom.photoUrlInput.value)) {
+        dom.photoPreviewImg.src = '';
+        dom.photoPreviewImg.hidden = true;
+        dom.photoPlaceholder.hidden = false;
+      }
       return;
     }
-    try {
-      const dataUrl = await compressImageFile(file);
-      state.uploadedPhotoDataUrl = dataUrl;
-      dom.photoPreviewImg.src = dataUrl;
-      dom.photoPreviewImg.hidden = false;
-      dom.photoPlaceholder.hidden = true;
-      dom.photoUrlInput.value = '';
-    } catch (_) {
-      showToast('Could not load that photo — please try another!');
+
+    dom.photoPreviewImg.src = state.uploadedPhotos[0];
+    dom.photoPreviewImg.hidden = false;
+    dom.photoPlaceholder.hidden = true;
+
+    dom.uploadThumbsStrip.hidden = false;
+    dom.uploadThumbsStrip.innerHTML = state.uploadedPhotos
+      .map(
+        (src, idx) => `
+        <div class="thumb-tile ${idx === 0 ? 'is-selected' : ''}" data-upload-cover-idx="${idx}" title="Click to set as cover photo">
+          <img src="${escapeHtml(src)}" alt="Uploaded photo ${idx + 1}" />
+          <button type="button" class="thumb-remove-btn" data-upload-remove-idx="${idx}" aria-label="Remove photo ${idx + 1}">✕</button>
+        </div>
+      `
+      )
+      .join('');
+  }
+
+  async function handlePhotosSelected(fileList) {
+    const files = [...(fileList || [])].filter((f) => f && f.type.startsWith('image/'));
+    if (!files.length) {
+      showToast('Please choose image files (JPG, PNG, WebP)');
+      return;
     }
+    const added = [];
+    for (const file of files.slice(0, 6)) {
+      try {
+        added.push(await compressImageFile(file));
+      } catch (_) {
+        // skip unreadable image
+      }
+    }
+    if (!added.length) {
+      showToast('Could not load selected photos — please try another!');
+      return;
+    }
+    state.uploadedPhotos = [...state.uploadedPhotos, ...added].slice(0, 6);
+    dom.photoUrlInput.value = '';
+    renderUploadThumbs();
+    showToast(`Added ${added.length} photo${added.length > 1 ? 's' : ''} ♡`);
   }
 
   function resetAddForm() {
     dom.addForm.reset();
-    state.uploadedPhotoDataUrl = '';
-    dom.photoPreviewImg.src = '';
-    dom.photoPreviewImg.hidden = true;
-    dom.photoPlaceholder.hidden = false;
+    state.uploadedPhotos = [];
+    renderUploadThumbs();
     dom.photoUrlInput.value = '';
     dom.previewTitleText.textContent = 'Your Recipe Title';
     dom.previewNoteText.textContent = 'your sweet little note ♡';
     dom.formErrorMsg.hidden = true;
+  }
+
+  // -------------------- PHOTO WALL & LIGHTBOX --------------------
+  function renderPhotoWall() {
+    dom.galleryFilterTabs.querySelectorAll('[data-gallery-filter]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.galleryFilter === state.galleryFilter);
+    });
+
+    const wallItems = state.wallPhotos.map((item) => ({
+      id: item.id,
+      src: item.src,
+      caption: item.caption || 'made in Aachal’s kitchen ♡',
+      tag: 'Wall Photo',
+      isWall: true,
+      recipeId: null,
+    }));
+
+    const recipeItems = [];
+    state.recipes.forEach((r) => {
+      getRecipePhotos(r).forEach((src, idx) => {
+        recipeItems.push({
+          id: `${r.id}-${idx}`,
+          src,
+          caption: r.title,
+          tag: r.category,
+          isWall: false,
+          recipeId: r.id,
+        });
+      });
+    });
+
+    let items = [];
+    if (state.galleryFilter === 'wall') items = wallItems;
+    else if (state.galleryFilter === 'recipes') items = recipeItems;
+    else items = [...wallItems, ...recipeItems];
+
+    if (items.length === 0) {
+      dom.photoWallGrid.innerHTML = '';
+      dom.galleryEmpty.hidden = false;
+      return;
+    }
+
+    dom.galleryEmpty.hidden = true;
+    dom.photoWallGrid.innerHTML = items
+      .map(
+        (item, idx) => `
+        <figure class="wall-polaroid" data-wall-idx="${idx}" tabindex="0" role="button" aria-label="View ${escapeHtml(item.caption)}">
+          <img src="${escapeHtml(safeImageSrc(item.src))}" alt="${escapeHtml(item.caption)}" loading="lazy" />
+          <figcaption class="wall-polaroid-cap">${escapeHtml(item.caption)}</figcaption>
+          <span class="wall-polaroid-tag">${escapeHtml(item.tag)}</span>
+        </figure>
+      `
+      )
+      .join('');
+
+    state.renderedWallItems = items;
+  }
+
+  async function handleWallUpload(fileList) {
+    const files = [...(fileList || [])].filter((f) => f && f.type.startsWith('image/'));
+    if (!files.length) return;
+    const caption = dom.wallCaptionInput.value.trim();
+    const newItems = [];
+    for (const file of files.slice(0, 10)) {
+      try {
+        const src = await compressImageFile(file);
+        newItems.push({
+          id: `wall-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          src,
+          caption: caption || file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '),
+        });
+      } catch (_) {
+        // skip
+      }
+    }
+    if (!newItems.length) return;
+
+    state.wallPhotos = [...newItems, ...state.wallPhotos];
+    try {
+      saveWallPhotos();
+    } catch (_) {
+      state.wallPhotos = state.wallPhotos.slice(newItems.length);
+      showToast('Browser photo storage is full — try removing old wall photos.');
+      return;
+    }
+    dom.wallCaptionInput.value = '';
+    dom.wallPhotoInput.value = '';
+    spawnHeartBurst(dom.photoWallGrid, 7);
+    showToast(`Added ${newItems.length} photo${newItems.length > 1 ? 's' : ''} to your Photo Wall ♡`);
+    renderPhotoWall();
+  }
+
+  async function handleExtraRecipePhotos(fileList) {
+    if (!state.currentRecipeId) return;
+    const files = [...(fileList || [])].filter((f) => f && f.type.startsWith('image/'));
+    if (!files.length) return;
+    const added = [];
+    for (const file of files.slice(0, 5)) {
+      try {
+        added.push(await compressImageFile(file));
+      } catch (_) {
+        // skip
+      }
+    }
+    if (!added.length) return;
+
+    const existing = state.extraPhotos[state.currentRecipeId] || [];
+    state.extraPhotos[state.currentRecipeId] = [...existing, ...added];
+    try {
+      saveExtraPhotos();
+    } catch (_) {
+      state.extraPhotos[state.currentRecipeId] = existing;
+      showToast('Browser photo storage is full — try smaller or fewer photos.');
+      return;
+    }
+    const recipe = state.recipes.find((r) => r.id === state.currentRecipeId);
+    const total = recipe ? getRecipePhotos(recipe).length : 1;
+    state.activePhotoIndex = Math.max(total - added.length, 0);
+    dom.detailExtraPhotoInput.value = '';
+    showToast(`Added ${added.length} photo${added.length > 1 ? 's' : ''} to this recipe ♡`);
+    renderRecipeDetail(state.currentRecipeId);
+  }
+
+  function openLightbox(item) {
+    if (!item) return;
+    state.lightboxItem = item;
+    dom.lightboxImg.src = safeImageSrc(item.src);
+    dom.lightboxImg.alt = item.caption;
+    dom.lightboxCaption.textContent = item.caption;
+    dom.lightboxOpenRecipe.hidden = !item.recipeId;
+    dom.lightboxDeleteBtn.hidden = !item.isWall;
+    dom.photoLightbox.hidden = false;
+  }
+
+  function closeLightbox() {
+    dom.photoLightbox.hidden = true;
+    state.lightboxItem = null;
   }
 
   function handleSaveRecipe(event) {
@@ -1115,8 +1374,10 @@
 
     const ytId = extractYouTubeId(rawSourceUrl);
     const ytThumb = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : '';
-    const imageSrc =
-      state.uploadedPhotoDataUrl || safeHttpUrl(rawPhotoUrl) || ytThumb || DEFAULT_ILLUSTRATION;
+    const images = state.uploadedPhotos.length
+      ? [...state.uploadedPhotos]
+      : [safeHttpUrl(rawPhotoUrl) || ytThumb || DEFAULT_ILLUSTRATION];
+    const imageSrc = images[0];
 
     const shortNote =
       story.length > 96 ? `${story.slice(0, 93).trim()}...` : story;
@@ -1130,6 +1391,7 @@
       cookTime,
       servings,
       image: imageSrc,
+      images,
       shortNote,
       story,
       photoCaption: creator ? `saved from ${creator}` : 'taped from my kitchen ♡',
@@ -1169,9 +1431,11 @@
     state.recipes = state.recipes.filter((r) => r.id !== recipe.id);
     state.favourites.delete(recipe.id);
     delete state.checkedIngredients[recipe.id];
+    delete state.extraPhotos[recipe.id];
     saveUserRecipes();
     saveFavourites();
     saveCheckedIngredients();
+    saveExtraPhotos();
     updateFavBadge();
     showToast('Removed page from your cookbook');
     navigateTo(state.previousCollectionView || 'recipes');
@@ -1250,6 +1514,13 @@
       if (ingRow && state.currentRecipeId) {
         e.preventDefault();
         toggleIngredientCheck(state.currentRecipeId, Number(ingRow.dataset.ingIdx));
+        return;
+      }
+      const wallCard = e.target.closest('[data-wall-idx]');
+      if (wallCard && state.renderedWallItems) {
+        e.preventDefault();
+        const item = state.renderedWallItems[Number(wallCard.dataset.wallIdx)];
+        if (item) openLightbox(item);
       }
     });
 
@@ -1301,10 +1572,90 @@
         dom.inputPlatform.value = detected;
       }
       const ytId = extractYouTubeId(val);
-      if (ytId && !state.uploadedPhotoDataUrl && !dom.photoUrlInput.value.trim()) {
+      if (ytId && !state.uploadedPhotos.length && !dom.photoUrlInput.value.trim()) {
         dom.photoPreviewImg.src = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
         dom.photoPreviewImg.hidden = false;
         dom.photoPlaceholder.hidden = true;
+      }
+    });
+
+    // Detail multi-photo gallery strip & extra photo upload
+    dom.detailGalleryStrip.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-detail-photo-idx]');
+      if (!btn || !state.currentRecipeId) return;
+      state.activePhotoIndex = Number(btn.dataset.detailPhotoIdx);
+      renderRecipeDetail(state.currentRecipeId);
+    });
+
+    dom.detailExtraPhotoInput.addEventListener('change', (e) => {
+      handleExtraRecipePhotos(e.target.files);
+    });
+
+    // Photo Wall controls & Lightbox
+    dom.wallPhotoInput.addEventListener('change', (e) => {
+      handleWallUpload(e.target.files);
+    });
+
+    dom.galleryFilterTabs.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-gallery-filter]');
+      if (!tab) return;
+      state.galleryFilter = tab.dataset.galleryFilter;
+      renderPhotoWall();
+    });
+
+    dom.photoWallGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-wall-idx]');
+      if (!card || !state.renderedWallItems) return;
+      const item = state.renderedWallItems[Number(card.dataset.wallIdx)];
+      if (item) openLightbox(item);
+    });
+
+    dom.lightboxCloseBtn.addEventListener('click', closeLightbox);
+    dom.photoLightbox.addEventListener('click', (e) => {
+      if (e.target === dom.photoLightbox) closeLightbox();
+    });
+
+    dom.lightboxOpenRecipe.addEventListener('click', () => {
+      if (state.lightboxItem && state.lightboxItem.recipeId) {
+        const id = state.lightboxItem.recipeId;
+        closeLightbox();
+        openRecipe(id);
+      }
+    });
+
+    dom.lightboxDeleteBtn.addEventListener('click', () => {
+      if (!state.lightboxItem || !state.lightboxItem.isWall) return;
+      state.wallPhotos = state.wallPhotos.filter((p) => p.id !== state.lightboxItem.id);
+      saveWallPhotos();
+      closeLightbox();
+      showToast('Removed photo from wall');
+      renderPhotoWall();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !dom.photoLightbox.hidden) {
+        closeLightbox();
+      }
+    });
+
+    // Multi-photo thumbnail selection & removal on Add Recipe
+    dom.uploadThumbsStrip.addEventListener('click', (e) => {
+      const rm = e.target.closest('[data-upload-remove-idx]');
+      if (rm) {
+        e.stopPropagation();
+        const idx = Number(rm.dataset.uploadRemoveIdx);
+        state.uploadedPhotos.splice(idx, 1);
+        renderUploadThumbs();
+        return;
+      }
+      const cover = e.target.closest('[data-upload-cover-idx]');
+      if (cover) {
+        const idx = Number(cover.dataset.uploadCoverIdx);
+        if (idx > 0 && idx < state.uploadedPhotos.length) {
+          const [picked] = state.uploadedPhotos.splice(idx, 1);
+          state.uploadedPhotos.unshift(picked);
+          renderUploadThumbs();
+        }
       }
     });
 
@@ -1336,24 +1687,26 @@
     });
 
     dom.photoInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (file) handlePhotoSelected(file);
+      if (e.target.files && e.target.files.length) {
+        handlePhotosSelected(e.target.files);
+      }
     });
 
     dom.photoUrlInput.addEventListener('input', () => {
       const valid = safeHttpUrl(dom.photoUrlInput.value);
       if (valid) {
-        state.uploadedPhotoDataUrl = '';
+        state.uploadedPhotos = [];
+        renderUploadThumbs();
         dom.photoPreviewImg.src = valid;
         dom.photoPreviewImg.hidden = false;
         dom.photoPlaceholder.hidden = true;
-      } else if (!state.uploadedPhotoDataUrl) {
+      } else if (!state.uploadedPhotos.length) {
         dom.photoPreviewImg.hidden = true;
         dom.photoPlaceholder.hidden = false;
       }
     });
 
-    // Drag & drop photo onto Polaroid
+    // Drag & drop photos onto Polaroid
     dom.photoDropzone.addEventListener('dragover', (e) => {
       e.preventDefault();
       dom.photoDropzone.classList.add('is-dragover');
@@ -1364,8 +1717,9 @@
     dom.photoDropzone.addEventListener('drop', (e) => {
       e.preventDefault();
       dom.photoDropzone.classList.remove('is-dragover');
-      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      if (file) handlePhotoSelected(file);
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        handlePhotosSelected(e.dataTransfer.files);
+      }
     });
 
     dom.addForm.addEventListener('submit', handleSaveRecipe);
