@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -15,503 +15,407 @@
 <body>
   <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
 
-  <div class="tabletop-wrapper">
-    <main class="journal-shell" aria-label="Aachal’s Recipe Book">
-      <!-- Coloured notebook tab dividers & layered page edges -->
-      <div class="page-edge page-edge-left" aria-hidden="true"></div>
-      <div class="page-edge page-edge-left-outer" aria-hidden="true"></div>
-      <div class="page-edge page-edge-right" aria-hidden="true"></div>
-      <div class="page-edge page-edge-right-outer" aria-hidden="true"></div>
+  <!-- Fresh Top Ribbon Accent -->
+  <div class="top-gingham-trim" aria-hidden="true"></div>
 
-      <!-- Satin Bookmark Ribbon -->
-      <button
-        id="bookmark-ribbon"
-        class="bookmark-ribbon"
-        type="button"
-        title="Jump to Favourites"
-        aria-label="Bookmark ribbon - view favourites"
-      >
-        <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
-          <path d="M8 14s-5.5-3.6-5.5-7.4C2.5 4.4 4.1 3 5.9 3c1 0 1.8.5 2.1 1.2C8.3 3.5 9.1 3 10.1 3 11.9 3 13.5 4.4 13.5 6.6 13.5 10.4 8 14 8 14Z" />
-        </svg>
-      </button>
+  <!-- Floating Airy Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand-logo" data-nav="home">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
+            <path d="M18 8c-5.2 0-8.4 4-7.6 9.2.8 5.2 4.8 9.6 7.6 10.8 2.8-1.2 6.8-5.6 7.6-10.8.8-5.2-2.4-9.2-7.6-9.2Z" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.8" />
+            <path d="M12 9.2c1.8-2.8 10.2-2.8 12 0-2.2 1.1-3.8 2.2-6 2.2s-3.8-1.1-6-2.2Z" fill="#7ED49B" stroke="#2D201B" stroke-width="1.6" stroke-linejoin="round" />
+            <circle cx="15.2" cy="15.5" r="0.9" fill="#2D201B" />
+            <circle cx="20.8" cy="15.5" r="0.9" fill="#2D201B" />
+            <circle cx="18" cy="19.2" r="0.9" fill="#2D201B" />
+          </svg>
+        </span>
+        <span class="brand-text">Aachal’s Recipe Book <span class="heart-accent">♡</span></span>
+      </a>
 
-      <!-- Compact Editorial Header -->
-      <header class="journal-header">
-        <a href="#home" class="brand-logo" data-nav="home">
-          <span class="logo-emblem" aria-hidden="true">
-            <svg viewBox="0 0 44 44" width="34" height="34" fill="none">
-              <rect x="6" y="7" width="30" height="30" rx="4" fill="#F4B6C2" stroke="#6B4D41" stroke-width="1.8" />
-              <rect x="10" y="7" width="26" height="30" rx="3" fill="#FFF9EF" stroke="#6B4D41" stroke-width="1.8" />
-              <path d="M10 7v30" stroke="#6B4D41" stroke-width="1.8" />
-              <path d="M23 16c-3.2 0-5.2 2.5-4.7 5.8.5 2.8 2.8 5.4 4.7 6.2 1.9-.8 4.2-3.4 4.7-6.2.5-3.3-1.5-5.8-4.7-5.8Z" fill="#E87D93" stroke="#6B4D41" stroke-width="1.4" />
-              <path d="M19.5 16.5c1.4-2 5.6-2 7 0-1.4.6-2.5 1.3-3.5 1.3s-2.1-.7-3.5-1.3Z" fill="#9DC18E" stroke="#6B4D41" stroke-width="1.3" stroke-linejoin="round" />
-              <circle cx="21.8" cy="20.8" r="0.7" fill="#6B4D41" />
-              <circle cx="24.2" cy="21.3" r="0.7" fill="#6B4D41" />
-              <circle cx="23" cy="23.8" r="0.7" fill="#6B4D41" />
-            </svg>
-          </span>
-          <span class="brand-text">Aachal’s Recipe Book <span class="heart-accent">♡</span></span>
-        </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <button type="button" class="nav-link is-active" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-nav="recipes">My Recipes</button>
+        <button type="button" class="nav-link" data-nav="favourites">
+          Favourites
+          <span id="fav-count-pill" class="fav-count-pill" aria-label="Favourite count">0</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="about">About</button>
+      </nav>
 
-        <nav class="journal-nav" aria-label="Main navigation">
-          <button type="button" class="nav-link is-active" data-nav="home">Home</button>
-          <button type="button" class="nav-link" data-nav="recipes">My Recipes</button>
-          <button type="button" class="nav-link" data-nav="favourites">
-            Favourites
-            <span id="fav-count-pill" class="fav-count-pill" aria-label="Favourite count">0</span>
-          </button>
-          <button type="button" class="nav-link" data-nav="about">About</button>
-        </nav>
+      <div class="header-actions">
+        <button type="button" id="bookmark-ribbon" class="bookmark-pill" title="Open Favourites" aria-label="Bookmark favourites">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+            <path d="M3.5 2.5A1.5 1.5 0 0 1 5 1h6a1.5 1.5 0 0 1 1.5 1.5V14l-4.5-2.7L3.5 14V2.5Z" />
+          </svg>
+        </button>
+        <button type="button" id="surprise-btn" class="pill-btn pill-btn-sunny" title="Open a random recipe">
+          <span>Surprise Me!</span>
+        </button>
+        <button type="button" id="add-recipe-nav-btn" class="pill-btn pill-btn-coral" data-nav="add">
+          <span>+ Add Recipe</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-        <div class="header-actions">
-          <button type="button" id="surprise-btn" class="journal-btn journal-btn-butter" title="Open a random recipe">
-            <span>Surprise Me!</span>
-          </button>
-          <button type="button" id="add-recipe-nav-btn" class="journal-btn journal-btn-rose" data-nav="add">
-            <span>+ Add Recipe</span>
-          </button>
+  <main class="page-shell">
+
+    <!-- ==================== VIEW 1: HOMEPAGE ==================== -->
+    <section id="view-home" class="page-view is-active" aria-labelledby="home-title">
+      <div class="fresh-hero">
+        <!-- Left Column: Crisp Editorial Intro & Cuisine Shortcuts -->
+        <div class="hero-copy">
+          <span class="issue-tag">Aachal’s Kitchen Edition &bull; 100% Homemade</span>
+
+          <h1 id="home-title" class="hero-title">
+            Aachal’s <span class="title-highlight">Recipe</span> Book <span class="heart-accent">♡</span>
+          </h1>
+
+          <p class="hero-intro">
+            “A little collection of things made with love, butter &amp; sugar.”
+          </p>
+
+          <p class="hero-subnote">
+            Fresh all-veg Italian pastas, cosy Indian comfort classics, warm oven bakes, and sweet pastel drinks — collected like sunlit pages in a colourful scrapbook.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" id="open-cookbook-btn" class="primary-cta-btn">
+              <span>Open My Cookbook</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" id="home-add-btn" class="secondary-text-btn" data-nav="add">
+              + write a new recipe
+            </button>
+          </div>
+
+          <!-- Quick Colourful Cuisine Jump Chips -->
+          <div class="hero-cuisine-strip" aria-label="Quick category shortcuts">
+            <button type="button" class="cuisine-chip chip-mint" data-jump-category="Italian (All Veg)">Italian (All Veg)</button>
+            <button type="button" class="cuisine-chip chip-sunny" data-jump-category="Indian Dishes">Indian Dishes</button>
+            <button type="button" class="cuisine-chip chip-peach" data-jump-category="Baked">Baked</button>
+            <button type="button" class="cuisine-chip chip-lavender" data-jump-category="Cozy Drinks">Cozy Drinks</button>
+          </div>
         </div>
-      </header>
 
-      <!-- Main Page Body -->
-      <div id="journal-pages" class="journal-pages">
-
-        <!-- ==================== VIEW 1: HOMEPAGE ==================== -->
-        <section id="view-home" class="page-view is-active" aria-labelledby="home-title">
-          <div class="open-spread home-spread">
-            <!-- Left Journal Page -->
-            <div class="spread-page spread-left">
-              <div class="hero-stamp-row">
-                <span class="diary-date-stamp">Volume I &middot; Kitchen Diary</span>
-                <!-- Hand-drawn strawberry ink stamp -->
-                <svg class="inline-botanical-stamp" viewBox="0 0 48 48" width="38" height="38" fill="none" aria-hidden="true">
-                  <path d="M24 12c-6.5 0-10.5 5-9.5 11.5 1 6.5 6 12 9.5 13.5 3.5-1.5 8.5-7 9.5-13.5C34.5 17 30.5 12 24 12Z" fill="#F4B6C2" stroke="#6B4D41" stroke-width="1.6" />
-                  <path d="M16.5 13.5c2.2-3.5 12.8-3.5 15 0-2.7 1.4-4.8 2.8-7.5 2.8s-4.8-1.4-7.5-2.8Z" fill="#B5D3A7" stroke="#6B4D41" stroke-width="1.5" stroke-linejoin="round" />
-                  <circle cx="20.5" cy="21" r="1" fill="#6B4D41" />
-                  <circle cx="27.5" cy="21" r="1" fill="#6B4D41" />
-                  <circle cx="24" cy="25.5" r="1" fill="#6B4D41" />
-                  <circle cx="21" cy="29.5" r="1" fill="#6B4D41" />
-                  <circle cx="27" cy="29.5" r="1" fill="#6B4D41" />
-                </svg>
-              </div>
-
-              <h1 id="home-title" class="hero-title">
-                Aachal’s<br />
-                <span class="hero-title-italic">Recipe Book</span> <span class="title-heart">♡</span>
-              </h1>
-
-              <p class="hero-intro">
-                “A little collection of things made with love, butter &amp; sugar.”
-              </p>
-
-              <!-- Pinned paper scrap note with SVG paperclip -->
-              <div class="handwritten-margin-note">
-                <svg class="note-paperclip" viewBox="0 0 32 64" width="22" height="44" fill="none" aria-hidden="true">
-                  <path d="M10 48V17a7 7 0 0 1 14 0v28a4.5 4.5 0 0 1-9 0V20a2 2 0 0 1 4 0v23" stroke="#8C6D5F" stroke-width="2" stroke-linecap="round" />
-                </svg>
-                <p>
-                  Vegetarian Italian pastas, cosy Indian comfort dishes, warm bakes &amp; quiet Sunday drinks — all tucked onto cream paper.
-                </p>
-              </div>
-
-              <div class="hero-cta-row">
-                <button type="button" id="open-cookbook-btn" class="cookbook-cta-btn">
-                  <span>Open My Cookbook</span>
-                  <span class="cta-arrow" aria-hidden="true">→</span>
-                </button>
-                <button type="button" id="home-add-btn" class="text-doodle-link" data-nav="add">
-                  write a recipe note
-                </button>
-              </div>
-
-              <!-- Subtle ink sketch strip -->
-              <div class="kitchen-doodles-strip" aria-hidden="true">
-                <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
-                  <path d="M12 36L25 23" stroke="#6B4D41" stroke-width="1.6" stroke-linecap="round" />
-                  <ellipse cx="30" cy="18" rx="9" ry="5" transform="rotate(-45 30 18)" stroke="#6B4D41" stroke-width="1.5" fill="#F9E7A8" fill-opacity="0.5" />
-                  <ellipse cx="30" cy="18" rx="5.5" ry="2.8" transform="rotate(-45 30 18)" stroke="#6B4D41" stroke-width="1.2" />
-                </svg>
-                <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
-                  <circle cx="24" cy="12" r="5" fill="#FFF9EF" stroke="#6B4D41" stroke-width="1.5" />
-                  <circle cx="24" cy="36" r="5" fill="#FFF9EF" stroke="#6B4D41" stroke-width="1.5" />
-                  <circle cx="12" cy="24" r="5" fill="#FFF9EF" stroke="#6B4D41" stroke-width="1.5" />
-                  <circle cx="36" cy="24" r="5" fill="#FFF9EF" stroke="#6B4D41" stroke-width="1.5" />
-                  <circle cx="15.5" cy="15.5" r="4.5" fill="#F6D8C5" stroke="#6B4D41" stroke-width="1.5" />
-                  <circle cx="32.5" cy="15.5" r="4.5" fill="#F6D8C5" stroke="#6B4D41" stroke-width="1.5" />
-                  <circle cx="15.5" cy="32.5" r="4.5" fill="#F6D8C5" stroke="#6B4D41" stroke-width="1.5" />
-                  <circle cx="32.5" cy="32.5" r="4.5" fill="#F6D8C5" stroke="#6B4D41" stroke-width="1.5" />
-                  <circle cx="24" cy="24" r="5.5" fill="#FAD586" stroke="#6B4D41" stroke-width="1.5" />
-                </svg>
-                <svg viewBox="0 0 56 40" width="40" height="30" fill="none">
-                  <path d="M28 20C19 9 9 11 11 20c2 9 12 7 17 0Z" fill="#F4B6C2" stroke="#6B4D41" stroke-width="1.5" />
-                  <path d="M28 20c9-11 19-9 17 0-2 9-12 7-17 0Z" fill="#F4B6C2" stroke="#6B4D41" stroke-width="1.5" />
-                  <path d="M26 22l-5 12M30 22l5 12" stroke="#6B4D41" stroke-width="1.5" stroke-linecap="round" />
-                  <circle cx="28" cy="20" r="3.5" fill="#FFF9EF" stroke="#6B4D41" stroke-width="1.5" />
-                </svg>
-              </div>
+        <!-- Right Column: Fresh Sunlit Collage (Hero Arch + Mini Polaroids) -->
+        <div class="hero-visual-collage">
+          <!-- Main Featured Arch Polaroid -->
+          <div class="hero-feature-card" id="hero-polaroid" role="button" tabindex="0" aria-label="Open featured recipe Strawberry Shortcake Cloud Cupcakes">
+            <span class="washi-strip washi-coral" aria-hidden="true"></span>
+            <div class="hero-photo-frame">
+              <img src="images/strawberry-shortcake.jpg" alt="Strawberry shortcake cupcakes with whipped cream and fresh berries" />
             </div>
-
-            <div class="journal-spine" aria-hidden="true"></div>
-
-            <!-- Right Journal Page: Hero Polaroid Showcase -->
-            <div class="spread-page spread-right hero-scrapbook-stage">
-              <div class="hero-tucked-note" aria-hidden="true">
-                <p class="tucked-note-text">Sunday baking<br />extra vanilla!</p>
-              </div>
-
-              <div class="hero-mini-polaroid" data-open-recipe="strawberry-matcha" role="button" tabindex="0" aria-label="View Iced Strawberry Matcha Latte recipe">
-                <span class="washi-tape tape-mint tape-mini-top" aria-hidden="true"></span>
-                <img src="images/strawberry-matcha.jpg" alt="Iced strawberry matcha latte in a ribbed glass" />
-                <span class="polaroid-caption">berry matcha</span>
-              </div>
-
-              <div class="hero-main-polaroid" id="hero-polaroid" role="button" tabindex="0" aria-label="Open featured recipe Strawberry Shortcake Cloud Cupcakes">
-                <span class="washi-tape tape-gingham tape-hero-left" aria-hidden="true"></span>
-                <span class="washi-tape tape-butter tape-hero-right" aria-hidden="true"></span>
-                <div class="polaroid-photo-wrap">
-                  <img src="images/strawberry-shortcake.jpg" alt="Strawberry shortcake cupcakes with whipped cream and fresh strawberries" />
-                </div>
-                <div class="polaroid-bottom">
-                  <span class="polaroid-title">Strawberry Shortcake Cupcakes</span>
-                  <span class="polaroid-sub">fresh from the oven, Sunday morning</span>
-                </div>
-              </div>
-
-              <div class="hero-annotation" aria-hidden="true">
-                <svg viewBox="0 0 74 44" width="60" height="36" fill="none">
-                  <path d="M62 6C44 5 26 15 16 35" stroke="#6B4D41" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3" />
-                  <path d="M12 28l3 8 8-3" stroke="#6B4D41" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span>open this page</span>
-              </div>
+            <div class="hero-card-caption">
+              <span class="caption-tag">Featured Bake</span>
+              <strong>Strawberry Shortcake Cupcakes</strong>
+              <span class="hand-note">fresh from the oven, Sunday morning</span>
             </div>
           </div>
 
-          <!-- Peek Inside Today's Pages -->
-          <section class="home-peek-section" aria-labelledby="peek-heading">
-            <div class="stitched-divider" aria-hidden="true">
-              <span>❦</span>
-            </div>
-            <div class="peek-header">
-              <h2 id="peek-heading" class="section-serif-title-sm">Freshly Taped to Today’s Pages</h2>
-              <button type="button" class="text-doodle-link" data-nav="recipes">view all 12 recipes →</button>
-            </div>
-            <div id="home-peek-collage" class="home-peek-collage"></div>
-          </section>
-        </section>
-
-        <!-- ==================== VIEW 2: MY RECIPES & FAVOURITES ==================== -->
-        <section id="view-recipes" class="page-view" aria-labelledby="collection-title">
-          <div class="collection-header">
-            <div>
-              <p id="collection-kicker" class="diary-date-stamp">Aachal’s Kitchen Diary</p>
-              <h1 id="collection-title" class="section-serif-title">Aachal’s Recipe Scrapbook ♡</h1>
-            </div>
-
-            <div class="collection-controls">
-              <label class="search-note-wrap">
-                <span class="sr-only">Search recipes</span>
-                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-                  <circle cx="8.5" cy="8.5" r="5.5" stroke="#8C6D5F" stroke-width="1.6" />
-                  <path d="M13 13l4 4" stroke="#8C6D5F" stroke-width="1.6" stroke-linecap="round" />
-                </svg>
-                <input
-                  id="recipe-search-input"
-                  type="search"
-                  placeholder="search paneer, pesto, strawberry..."
-                  autocomplete="off"
-                />
-              </label>
-            </div>
+          <!-- Floating Sunny Mini Polaroid 1 -->
+          <div class="hero-float-card float-top-right" data-open-recipe="indian-paneer-masala" role="button" tabindex="0" aria-label="Open Creamy Paneer Butter Masala recipe">
+            <img src="images/indian-paneer-masala.jpg" alt="Creamy Paneer Butter Masala with warm garlic naan" />
+            <span>Paneer Butter Masala</span>
           </div>
 
-          <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Filter recipes by category"></div>
-
-          <div id="scrapbook-collage" class="scrapbook-collage" aria-live="polite"></div>
-
-          <div id="collection-empty" class="empty-diary-note" hidden>
-            <div class="torn-note-card">
-              <span class="washi-tape tape-gingham tape-center-top" aria-hidden="true"></span>
-              <h2 id="empty-title">No pages pinned here yet</h2>
-              <p id="empty-desc">Tap the heart on any recipe to tuck it into your favourites, or write a brand-new recipe note.</p>
-              <div class="empty-actions">
-                <button type="button" class="journal-btn journal-btn-butter" data-nav="recipes">Browse All Recipes</button>
-                <button type="button" class="journal-btn journal-btn-rose" data-nav="add">+ Write a Recipe</button>
-              </div>
-            </div>
+          <!-- Floating Mint Mini Polaroid 2 -->
+          <div class="hero-float-card float-bottom-left" data-open-recipe="italian-pesto-pasta" role="button" tabindex="0" aria-label="Open Creamy Basil Pesto Penne recipe">
+            <img src="images/italian-pesto-pasta.jpg" alt="Creamy basil pesto penne pasta with cherry tomatoes" />
+            <span>Basil Pesto Penne (Veg)</span>
           </div>
-        </section>
-
-        <!-- ==================== VIEW 3: INDIVIDUAL RECIPE PAGE ==================== -->
-        <section id="view-detail" class="page-view" aria-labelledby="detail-title">
-          <div class="detail-top-bar">
-            <button type="button" id="back-to-cookbook-btn" class="back-journal-btn">
-              <span aria-hidden="true">←</span>
-              <span>Back to Cookbook</span>
-            </button>
-
-            <div class="detail-top-actions">
-              <button type="button" id="detail-fav-btn" class="fav-ribbon-btn" aria-pressed="false">
-                <span class="fav-heart-icon" aria-hidden="true">♡</span>
-                <span id="detail-fav-label">Save to Favourites</span>
-              </button>
-              <button type="button" id="detail-surprise-btn" class="journal-btn journal-btn-butter">
-                <span>Surprise Me!</span>
-              </button>
-              <button type="button" id="detail-delete-btn" class="delete-recipe-btn" hidden>
-                remove page
-              </button>
-            </div>
-          </div>
-
-          <article class="open-spread detail-spread">
-            <div class="spread-page spread-left detail-left-page">
-              <div class="detail-photo-scrap">
-                <span class="washi-tape tape-gingham tape-detail-tl" aria-hidden="true"></span>
-                <span class="washi-tape tape-sage tape-detail-br" aria-hidden="true"></span>
-                <div class="detail-polaroid">
-                  <img id="detail-image" src="" alt="" />
-                  <p id="detail-photo-note" class="polaroid-caption">made with love in Aachal’s kitchen</p>
-                </div>
-              </div>
-
-              <div class="recipe-time-stamps">
-                <div class="time-stamp stamp-butter">
-                  <span class="stamp-label">Prep Time</span>
-                  <strong id="detail-prep">—</strong>
-                </div>
-                <div class="time-stamp stamp-peach">
-                  <span class="stamp-label">Cook Time</span>
-                  <strong id="detail-cook">—</strong>
-                </div>
-                <div class="time-stamp stamp-mint">
-                  <span class="stamp-label">Servings</span>
-                  <strong id="detail-servings">—</strong>
-                </div>
-              </div>
-
-              <div class="story-sticky-note">
-                <span class="washi-tape tape-butter tape-center-top" aria-hidden="true"></span>
-                <h2 class="story-heading">Kitchen Note</h2>
-                <p id="detail-story" class="story-body"></p>
-              </div>
-
-              <div id="detail-source-wrap" class="source-link-note"></div>
-            </div>
-
-            <div class="journal-spine" aria-hidden="true"></div>
-
-            <div class="spread-page spread-right detail-right-page">
-              <div class="detail-heading-block">
-                <span id="detail-category" class="category-stamp">Baked</span>
-                <h1 id="detail-title" class="detail-recipe-title"></h1>
-                <div class="squiggle-underline" aria-hidden="true">
-                  <svg viewBox="0 0 180 12" width="150" height="9" fill="none">
-                    <path d="M2 7c15-5 30 5 45 0s30 5 45 0 30 5 45 0 28 3 41 0" stroke="#E88D9F" stroke-width="2.4" stroke-linecap="round" />
-                  </svg>
-                </div>
-              </div>
-
-              <section class="notebook-section" aria-labelledby="ingredients-heading">
-                <div class="notebook-section-header">
-                  <h2 id="ingredients-heading" class="section-serif-title-sm">Ingredients</h2>
-                  <button type="button" id="reset-checks-btn" class="tiny-link-btn">uncheck all</button>
-                </div>
-                <ul id="detail-ingredients" class="ingredients-checklist"></ul>
-              </section>
-
-              <section class="notebook-section" aria-labelledby="steps-heading">
-                <h2 id="steps-heading" class="section-serif-title-sm">Method</h2>
-                <ol id="detail-instructions" class="instructions-list"></ol>
-              </section>
-
-              <p class="page-signoff" aria-hidden="true">happy cooking — Aachal ♡</p>
-            </div>
-          </article>
-        </section>
-
-        <!-- ==================== VIEW 4: ADD MY OWN RECIPE ==================== -->
-        <section id="view-add" class="page-view" aria-labelledby="add-page-title">
-          <div class="detail-top-bar">
-            <button type="button" class="back-journal-btn" data-nav="recipes">
-              <span aria-hidden="true">←</span>
-              <span>Back to Cookbook</span>
-            </button>
-            <span class="diary-date-stamp">New Journal Entry</span>
-          </div>
-
-          <div class="open-spread add-spread">
-            <div class="spread-page spread-left add-preview-page">
-              <h1 id="add-page-title" class="section-serif-title">Add a Recipe</h1>
-              <p class="add-subtitle">Paste a photo, jot down a kitchen memory, and save it to your cookbook.</p>
-
-              <div class="live-polaroid-preview">
-                <span class="washi-tape tape-gingham tape-hero-left" aria-hidden="true"></span>
-                <span class="washi-tape tape-butter tape-hero-right" aria-hidden="true"></span>
-
-                <label for="recipe-photo-input" class="photo-upload-dropzone" id="photo-dropzone">
-                  <img id="photo-preview-img" src="" alt="Recipe preview" hidden />
-                  <div id="photo-upload-placeholder" class="upload-placeholder">
-                    <svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
-                      <rect x="4" y="9" width="28" height="20" rx="4" stroke="#6B4D41" stroke-width="1.6" fill="#FFF9EF" />
-                      <circle cx="18" cy="19" r="5" stroke="#6B4D41" stroke-width="1.6" fill="#F4B6C2" />
-                      <path d="M13 9l2-3h6l2 3" stroke="#6B4D41" stroke-width="1.6" stroke-linejoin="round" />
-                    </svg>
-                    <strong>Upload food photo</strong>
-                    <span>JPG, PNG or WebP</span>
-                  </div>
-                </label>
-                <input id="recipe-photo-input" type="file" accept="image/*" class="sr-only" />
-
-                <div class="polaroid-bottom">
-                  <span id="preview-title-text" class="polaroid-title">Your Recipe Title</span>
-                  <span id="preview-note-text" class="polaroid-sub">your handwritten note</span>
-                </div>
-              </div>
-
-              <div class="quick-photo-helpers">
-                <label class="diary-field">
-                  <span class="field-label">Or paste an image URL (optional)</span>
-                  <input id="recipe-photo-url" type="url" placeholder="https://..." />
-                </label>
-                <p class="helper-hint">Leave blank to use a hand-drawn strawberry stamp illustration.</p>
-              </div>
-            </div>
-
-            <div class="journal-spine" aria-hidden="true"></div>
-
-            <form id="add-recipe-form" class="spread-page spread-right add-form-page" novalidate>
-              <div class="form-grid">
-                <label class="diary-field field-full">
-                  <span class="field-label">Recipe Title *</span>
-                  <input id="input-title" name="title" type="text" required placeholder="e.g. Aloo Paratha with White Butter" />
-                </label>
-
-                <label class="diary-field field-full">
-                  <span class="field-label">Personal Note or Memory *</span>
-                  <textarea id="input-story" name="story" rows="2" required placeholder="e.g. Crispy edges straight off the tawa on winter mornings..."></textarea>
-                </label>
-
-                <label class="diary-field">
-                  <span class="field-label">Category *</span>
-                  <select id="input-category" name="category" required>
-                    <option value="Italian (All Veg)">Italian (All Veg)</option>
-                    <option value="Indian Dishes">Indian Dishes</option>
-                    <option value="Baked">Baked</option>
-                    <option value="Sweet Treats">Sweet Treats</option>
-                    <option value="Brunch & Toast">Brunch &amp; Toast</option>
-                    <option value="Cozy Drinks">Cozy Drinks</option>
-                  </select>
-                </label>
-
-                <label class="diary-field">
-                  <span class="field-label">Prep Time *</span>
-                  <input id="input-prep" name="prepTime" type="text" required placeholder="e.g. 20 mins" />
-                </label>
-
-                <label class="diary-field">
-                  <span class="field-label">Cook Time</span>
-                  <input id="input-cook" name="cookTime" type="text" placeholder="e.g. 25 mins" />
-                </label>
-
-                <label class="diary-field">
-                  <span class="field-label">Servings</span>
-                  <input id="input-servings" name="servings" type="text" placeholder="e.g. 4 servings" />
-                </label>
-
-                <label class="diary-field field-full">
-                  <span class="field-label">Ingredients * <small>(one per line)</small></span>
-                  <textarea id="input-ingredients" name="ingredients" rows="5" required placeholder="2 cups all-purpose flour&#10;1/2 cup butter&#10;1 cup fresh strawberries"></textarea>
-                </label>
-
-                <label class="diary-field field-full">
-                  <span class="field-label">Instructions * <small>(one step per line)</small></span>
-                  <textarea id="input-instructions" name="instructions" rows="5" required placeholder="Preheat the oven to 180°C and line a tray with parchment.&#10;Mix ingredients gently until smooth.&#10;Bake until golden brown!"></textarea>
-                </label>
-
-                <label class="diary-field field-full">
-                  <span class="field-label">External Recipe URL <small>(optional)</small></span>
-                  <input id="input-url" name="sourceUrl" type="url" placeholder="https://example.com/original-recipe" />
-                </label>
-              </div>
-
-              <p id="form-error-msg" class="form-error-msg" role="alert" hidden></p>
-
-              <div class="form-submit-row">
-                <button type="submit" class="cookbook-cta-btn">
-                  <span>Save Recipe ♡</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </section>
-
-        <!-- ==================== VIEW 5: ABOUT ==================== -->
-        <section id="view-about" class="page-view" aria-labelledby="about-title">
-          <div class="open-spread about-spread">
-            <div class="spread-page spread-left about-letter-page">
-              <p class="diary-date-stamp">Foreword</p>
-              <h1 id="about-title" class="section-serif-title">About Aachal’s Cookbook ♡</h1>
-
-              <p class="about-letter">
-                Welcome to <strong>Aachal’s Recipe Book</strong> — a small, colourful corner meant to feel like the well-loved notebook sitting beside your spice rack and mixing bowls.
-              </p>
-              <p class="about-letter">
-                From herby all-vegetarian Italian bowls and spiced Indian favourites to warm Sunday bakes, every page holds a little memory worth keeping.
-              </p>
-
-              <div class="handwritten-margin-note about-note-box">
-                <span class="washi-tape tape-sage tape-top-mini" aria-hidden="true"></span>
-                <p>
-                  Everything you save — your own recipes, photos, hearts, and checked ingredients — stays stored safely in your browser.
-                </p>
-              </div>
-
-              <div class="hero-cta-row">
-                <button type="button" class="cookbook-cta-btn" data-nav="recipes">
-                  <span>Browse the Pages →</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="journal-spine" aria-hidden="true"></div>
-
-            <div class="spread-page spread-right about-collage-page">
-              <div class="about-polaroid-stack">
-                <div class="about-polaroid ap-1">
-                  <span class="washi-tape tape-gingham tape-center-top" aria-hidden="true"></span>
-                  <img src="images/peach-galette.jpg" alt="Rustic homemade peach galette on parchment" />
-                  <span class="polaroid-caption">warm peach afternoons</span>
-                </div>
-                <div class="about-polaroid ap-2">
-                  <span class="washi-tape tape-butter tape-center-top" aria-hidden="true"></span>
-                  <img src="images/honey-butter-toast.jpg" alt="Golden honey butter toast with berries" />
-                  <span class="polaroid-caption">butter &amp; wildflower honey</span>
-                </div>
-              </div>
-
-              <div class="about-checklist-card">
-                <h2 class="section-serif-title-sm">Inside the Notebook</h2>
-                <ul class="rituals-list">
-                  <li>Tap hearts to pin favourites under the pink ribbon</li>
-                  <li>Check off ingredients as you cook</li>
-                  <li>Use “Surprise Me!” when you can’t pick what to make</li>
-                  <li>Add your own kitchen recipes &amp; photos anytime</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
+        </div>
       </div>
 
-      <!-- Handwritten Footer -->
-      <footer class="journal-footer">
-        <p class="footer-handwriting">Made with love &amp; a pinch of magic ♡</p>
-      </footer>
-    </main>
-  </div>
+      <!-- Freshly Taped Today Section -->
+      <section class="home-peek-section" aria-labelledby="peek-heading">
+        <div class="section-bar">
+          <div>
+            <span class="section-eyebrow">Today’s Picks</span>
+            <h2 id="peek-heading" class="section-heading">Freshly Taped to Today’s Pages</h2>
+          </div>
+          <button type="button" class="secondary-text-btn" data-nav="recipes">explore all recipes →</button>
+        </div>
+        <div id="home-peek-collage" class="home-peek-collage"></div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: MY RECIPES & FAVOURITES ==================== -->
+    <section id="view-recipes" class="page-view" aria-labelledby="collection-title">
+      <div class="collection-header">
+        <div>
+          <span id="collection-kicker" class="section-eyebrow">Aachal’s Kitchen Diary</span>
+          <h1 id="collection-title" class="section-heading-lg">Aachal’s Recipe Scrapbook ♡</h1>
+        </div>
+
+        <label class="search-pill">
+          <span class="sr-only">Search recipes</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" stroke="#6B534B" stroke-width="1.7" />
+            <path d="M13 13l4 4" stroke="#6B534B" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <input
+            id="recipe-search-input"
+            type="search"
+            placeholder="search paneer, pesto, cinnamon, matcha..."
+            autocomplete="off"
+          />
+        </label>
+      </div>
+
+      <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Filter recipes by category"></div>
+
+      <div id="scrapbook-collage" class="scrapbook-collage" aria-live="polite"></div>
+
+      <div id="collection-empty" class="empty-state-box" hidden>
+        <div class="empty-card">
+          <h2 id="empty-title">No recipes pinned here yet</h2>
+          <p id="empty-desc">Tap the heart on any recipe to save your favourites, or add a brand-new recipe of your own.</p>
+          <div class="empty-actions">
+            <button type="button" class="pill-btn pill-btn-sunny" data-nav="recipes">Browse All Recipes</button>
+            <button type="button" class="pill-btn pill-btn-coral" data-nav="add">+ Add Recipe</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: INDIVIDUAL RECIPE PAGE ==================== -->
+    <section id="view-detail" class="page-view" aria-labelledby="detail-title">
+      <div class="detail-top-bar">
+        <button type="button" id="back-to-cookbook-btn" class="back-pill-btn">
+          <span aria-hidden="true">←</span>
+          <span>Back to Cookbook</span>
+        </button>
+
+        <div class="detail-top-actions">
+          <button type="button" id="detail-fav-btn" class="fav-pill-btn" aria-pressed="false">
+            <span class="fav-heart-icon" aria-hidden="true">♡</span>
+            <span id="detail-fav-label">Save to Favourites</span>
+          </button>
+          <button type="button" id="detail-surprise-btn" class="pill-btn pill-btn-sunny">
+            <span>Surprise Me!</span>
+          </button>
+          <button type="button" id="detail-delete-btn" class="delete-recipe-btn" hidden>
+            remove recipe
+          </button>
+        </div>
+      </div>
+
+      <article class="detail-layout">
+        <!-- Left Column: Framed Food Photo, Stats & Story -->
+        <div class="detail-media-col">
+          <div class="detail-polaroid">
+            <span class="washi-strip washi-mint" aria-hidden="true"></span>
+            <img id="detail-image" src="" alt="" />
+            <p id="detail-photo-note" class="hand-note">made with love in Aachal’s kitchen</p>
+          </div>
+
+          <div class="detail-stats-row">
+            <div class="stat-tile tile-sunny">
+              <span>Prep Time</span>
+              <strong id="detail-prep">—</strong>
+            </div>
+            <div class="stat-tile tile-peach">
+              <span>Cook Time</span>
+              <strong id="detail-cook">—</strong>
+            </div>
+            <div class="stat-tile tile-mint">
+              <span>Servings</span>
+              <strong id="detail-servings">—</strong>
+            </div>
+          </div>
+
+          <div class="story-callout">
+            <h2>Kitchen Memory</h2>
+            <p id="detail-story"></p>
+          </div>
+
+          <div id="detail-source-wrap" class="source-link-note"></div>
+        </div>
+
+        <!-- Right Column: Title, Checklist & Method -->
+        <div class="detail-recipe-col">
+          <div class="detail-title-wrap">
+            <span id="detail-category" class="category-stamp">Baked</span>
+            <h1 id="detail-title" class="detail-recipe-title"></h1>
+          </div>
+
+          <section class="recipe-panel panel-ingredients" aria-labelledby="ingredients-heading">
+            <div class="panel-header">
+              <h2 id="ingredients-heading">Ingredients Checklist</h2>
+              <button type="button" id="reset-checks-btn" class="tiny-link-btn">uncheck all</button>
+            </div>
+            <ul id="detail-ingredients" class="ingredients-checklist"></ul>
+          </section>
+
+          <section class="recipe-panel panel-method" aria-labelledby="steps-heading">
+            <h2 id="steps-heading">Step-by-Step Method</h2>
+            <ol id="detail-instructions" class="instructions-list"></ol>
+          </section>
+
+          <p class="page-signoff" aria-hidden="true">happy cooking — Aachal ♡</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== VIEW 4: ADD MY OWN RECIPE ==================== -->
+    <section id="view-add" class="page-view" aria-labelledby="add-page-title">
+      <div class="detail-top-bar">
+        <button type="button" class="back-pill-btn" data-nav="recipes">
+          <span aria-hidden="true">←</span>
+          <span>Back to Cookbook</span>
+        </button>
+        <span class="section-eyebrow">New Cookbook Entry</span>
+      </div>
+
+      <div class="add-layout">
+        <div class="add-preview-col">
+          <h1 id="add-page-title" class="section-heading-lg">Add Your Own Recipe</h1>
+          <p class="add-subtitle">Upload a food photo, add your kitchen story, and save it straight to your cookbook.</p>
+
+          <div class="live-polaroid-preview">
+            <label for="recipe-photo-input" class="photo-upload-dropzone" id="photo-dropzone">
+              <img id="photo-preview-img" src="" alt="Recipe preview" hidden />
+              <div id="photo-upload-placeholder" class="upload-placeholder">
+                <svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
+                  <rect x="4" y="9" width="28" height="20" rx="4" stroke="#2D201B" stroke-width="1.7" fill="#FFFDF8" />
+                  <circle cx="18" cy="19" r="5" stroke="#2D201B" stroke-width="1.7" fill="#FF9BB2" />
+                  <path d="M13 9l2-3h6l2 3" stroke="#2D201B" stroke-width="1.7" stroke-linejoin="round" />
+                </svg>
+                <strong>Tap to upload food photo</strong>
+                <span>JPG, PNG or WebP</span>
+              </div>
+            </label>
+            <input id="recipe-photo-input" type="file" accept="image/*" class="sr-only" />
+
+            <div class="preview-caption">
+              <strong id="preview-title-text">Your Recipe Title</strong>
+              <span id="preview-note-text" class="hand-note">your handwritten note</span>
+            </div>
+          </div>
+
+          <label class="diary-field">
+            <span class="field-label">Or paste an image URL (optional)</span>
+            <input id="recipe-photo-url" type="url" placeholder="https://..." />
+          </label>
+          <p class="helper-hint">Leave blank to use a custom strawberry stamp illustration.</p>
+        </div>
+
+        <form id="add-recipe-form" class="add-form-card" novalidate>
+          <div class="form-grid">
+            <label class="diary-field field-full">
+              <span class="field-label">Recipe Title *</span>
+              <input id="input-title" name="title" type="text" required placeholder="e.g. Aloo Paratha with White Butter" />
+            </label>
+
+            <label class="diary-field field-full">
+              <span class="field-label">Short Description or Personal Memory *</span>
+              <textarea id="input-story" name="story" rows="2" required placeholder="e.g. Crispy edges straight off the tawa on winter mornings..."></textarea>
+            </label>
+
+            <label class="diary-field">
+              <span class="field-label">Category *</span>
+              <select id="input-category" name="category" required>
+                <option value="Italian (All Veg)">Italian (All Veg)</option>
+                <option value="Indian Dishes">Indian Dishes</option>
+                <option value="Baked">Baked</option>
+                <option value="Sweet Treats">Sweet Treats</option>
+                <option value="Brunch & Toast">Brunch &amp; Toast</option>
+                <option value="Cozy Drinks">Cozy Drinks</option>
+              </select>
+            </label>
+
+            <label class="diary-field">
+              <span class="field-label">Prep Time *</span>
+              <input id="input-prep" name="prepTime" type="text" required placeholder="e.g. 20 mins" />
+            </label>
+
+            <label class="diary-field">
+              <span class="field-label">Cook Time</span>
+              <input id="input-cook" name="cookTime" type="text" placeholder="e.g. 25 mins" />
+            </label>
+
+            <label class="diary-field">
+              <span class="field-label">Servings</span>
+              <input id="input-servings" name="servings" type="text" placeholder="e.g. 4 servings" />
+            </label>
+
+            <label class="diary-field field-full">
+              <span class="field-label">Ingredients * <small>(one per line)</small></span>
+              <textarea id="input-ingredients" name="ingredients" rows="5" required placeholder="2 cups all-purpose flour&#10;1/2 cup butter&#10;1 cup fresh strawberries"></textarea>
+            </label>
+
+            <label class="diary-field field-full">
+              <span class="field-label">Instructions * <small>(one step per line)</small></span>
+              <textarea id="input-instructions" name="instructions" rows="5" required placeholder="Preheat the oven to 180°C and line a tray with parchment.&#10;Mix ingredients gently until smooth.&#10;Bake until golden brown!"></textarea>
+            </label>
+
+            <label class="diary-field field-full">
+              <span class="field-label">External Recipe URL <small>(optional)</small></span>
+              <input id="input-url" name="sourceUrl" type="url" placeholder="https://example.com/original-recipe" />
+            </label>
+          </div>
+
+          <p id="form-error-msg" class="form-error-msg" role="alert" hidden></p>
+
+          <div class="form-submit-row">
+            <button type="submit" class="primary-cta-btn">
+              <span>Save Recipe ♡</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: ABOUT ==================== -->
+    <section id="view-about" class="page-view" aria-labelledby="about-title">
+      <div class="about-layout">
+        <div class="about-copy">
+          <span class="section-eyebrow">About the Cookbook</span>
+          <h1 id="about-title" class="section-heading-lg">About Aachal’s Recipe Book ♡</h1>
+
+          <p class="about-lead">
+            Welcome to <strong>Aachal’s Recipe Book</strong> — a sunlit, colourful digital cookbook filled with food worth cooking slowly and sharing happily.
+          </p>
+          <p class="about-body">
+            From all-vegetarian Italian pastas and crispy wood-fired flatbreads to rich Indian comfort food and warm weekend bakes, every dish is saved like a bright Polaroid keepsake.
+          </p>
+
+          <div class="story-callout about-callout">
+            <h2>Saved Right Here</h2>
+            <p>Every new recipe you add, your uploaded photos, favourite hearts, and checked ingredients persist right in your browser.</p>
+          </div>
+
+          <button type="button" class="primary-cta-btn" data-nav="recipes">
+            <span>Browse All Recipes →</span>
+          </button>
+        </div>
+
+        <div class="about-visual">
+          <div class="about-photo-duo">
+            <div class="about-polaroid ap-1">
+              <img src="images/peach-galette.jpg" alt="Rustic homemade peach galette on parchment" />
+              <span class="hand-note">warm peach afternoons</span>
+            </div>
+            <div class="about-polaroid ap-2">
+              <img src="images/indian-masala-dosa.jpg" alt="Golden crispy masala dosa with chutneys" />
+              <span class="hand-note">crispy golden mornings</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-handwriting">Made with love &amp; a pinch of magic ♡</p>
+      <p class="footer-sub">Aachal’s Recipe Book &middot; Italian (All Veg) &middot; Indian &middot; Baked &amp; Sweet</p>
+    </div>
+  </footer>
 
   <div id="journal-toast" class="journal-toast" role="status" aria-live="polite" hidden></div>
 

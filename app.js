@@ -32,21 +32,13 @@
   }
 
   const TREATMENTS = [
-    'layout-polaroid',
-    'layout-mint-postcard',
-    'layout-saffron-slip',
-    'layout-index-card',
-    'layout-torn-peach',
-    'layout-lavender-note',
-  ];
-  const TAPE_STYLES = [
-    'tape-gingham',
-    'tape-mint',
-    'tape-butter',
-    'tape-lavender',
-    'tape-peach',
-    'tape-sky',
-    'tape-sage',
+    'theme-blush',
+    'theme-mint',
+    'theme-sunny',
+    'theme-lavender',
+    'theme-peach',
+    'theme-sky',
+    'theme-white',
   ];
 
   const DEFAULT_ILLUSTRATION =
@@ -684,17 +676,8 @@
 
   // -------------------- SCRAPBOOK RENDERING --------------------
   function buildScrapCardMarkup(recipe, index) {
-    const treatment = TREATMENTS[index % TREATMENTS.length];
-    const tapeClass = TAPE_STYLES[index % TAPE_STYLES.length];
+    const theme = TREATMENTS[index % TREATMENTS.length];
     const isFaved = state.favourites.has(recipe.id);
-
-    const tapeHtml =
-      treatment === 'layout-index-card'
-        ? ''
-        : index % 2 === 0
-          ? `<span class="washi-tape ${tapeClass} scrap-tape-top" aria-hidden="true"></span>`
-          : `<span class="washi-tape ${tapeClass} scrap-tape-tl" aria-hidden="true"></span>
-             <span class="washi-tape ${TAPE_STYLES[(index + 1) % TAPE_STYLES.length]} scrap-tape-tr" aria-hidden="true"></span>`;
 
     const metaRowHtml = `
       <div class="scrap-meta-row">
@@ -721,27 +704,12 @@
       </div>
     `;
 
-    if (treatment === 'layout-index-card') {
-      return `
-        <article class="scrap-item ${treatment}" data-recipe-id="${escapeHtml(recipe.id)}" tabindex="0" role="button" aria-label="Read recipe ${escapeHtml(recipe.title)}">
-          ${metaRowHtml}
-          <h2 class="scrap-title">${escapeHtml(recipe.title)}</h2>
-          ${photoHtml}
-          <p class="scrap-note">“${escapeHtml(recipe.shortNote)}”</p>
-          <div class="scrap-footer-row">
-            <span class="read-recipe-link">Read Recipe ♡</span>
-          </div>
-        </article>
-      `;
-    }
-
     return `
-      <article class="scrap-item ${treatment}" data-recipe-id="${escapeHtml(recipe.id)}" tabindex="0" role="button" aria-label="Read recipe ${escapeHtml(recipe.title)}">
-        ${tapeHtml}
+      <article class="scrap-item ${theme}" data-recipe-id="${escapeHtml(recipe.id)}" tabindex="0" role="button" aria-label="Read recipe ${escapeHtml(recipe.title)}">
         ${photoHtml}
         ${metaRowHtml}
         <h2 class="scrap-title">${escapeHtml(recipe.title)}</h2>
-        <p class="scrap-note">“${escapeHtml(recipe.shortNote)}”</p>
+        <p class="scrap-note">${escapeHtml(recipe.shortNote)}</p>
         <div class="scrap-footer-row">
           <span class="read-recipe-link">Read Recipe ♡</span>
         </div>
@@ -761,6 +729,16 @@
   }
 
   function renderCategoryTabs() {
+    const isFavView = state.view === 'favourites';
+    const basePool = isFavView
+      ? state.recipes.filter((r) => state.favourites.has(r.id))
+      : state.recipes;
+
+    const counts = { 'All Pages': basePool.length };
+    basePool.forEach((r) => {
+      counts[r.category] = (counts[r.category] || 0) + 1;
+    });
+
     const usedCategories = new Set(state.recipes.map((r) => r.category));
     const list = CATEGORIES.filter((c) => c === 'All Pages' || usedCategories.has(c));
 
@@ -775,7 +753,7 @@
           data-category="${escapeHtml(cat)}"
           data-cat-hue="${escapeHtml(getCategoryHue(cat))}"
         >
-          ${escapeHtml(cat)}
+          ${escapeHtml(cat)} (${counts[cat] || 0})
         </button>
       `
       )
@@ -917,6 +895,7 @@
     if (state.view === 'detail' && state.currentRecipeId === recipeId) {
       renderRecipeDetail(recipeId);
     } else if (state.view === 'recipes' || state.view === 'favourites') {
+      renderCategoryTabs();
       renderCollection();
     } else if (state.view === 'home') {
       renderHomePeek();
@@ -1112,9 +1091,19 @@
         return;
       }
 
+      const jumpCat = e.target.closest('[data-jump-category]');
+      if (jumpCat) {
+        state.activeCategory = jumpCat.dataset.jumpCategory;
+        navigateTo('recipes');
+        return;
+      }
+
       const navBtn = e.target.closest('[data-nav]');
       if (navBtn) {
         e.preventDefault();
+        if (navBtn.dataset.nav === 'recipes') {
+          state.activeCategory = state.activeCategory || 'All Pages';
+        }
         navigateTo(navBtn.dataset.nav);
       }
     });
