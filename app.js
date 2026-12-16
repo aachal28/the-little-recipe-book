@@ -9,9 +9,6 @@
     EXTRA_PHOTOS: 'tlrb_extra_photos_v1',
   };
 
-  const SESSION_OWNER_KEY = 'tlrb_owner_session_v1';
-  const OWNER_PASSCODE = 'aachal28';
-
   const CATEGORIES = [
     'All Pages',
     'Italian (All Veg)',
@@ -166,11 +163,6 @@
     exportDataBtn: document.getElementById('export-data-btn'),
     exitOwnerBtn: document.getElementById('exit-owner-btn'),
     ownerLoginBtn: document.getElementById('owner-login-btn'),
-    ownerModal: document.getElementById('owner-modal'),
-    ownerPasscodeForm: document.getElementById('owner-passcode-form'),
-    ownerPasscodeInput: document.getElementById('owner-passcode-input'),
-    ownerErrorMsg: document.getElementById('owner-error-msg'),
-    ownerCancelBtn: document.getElementById('owner-cancel-btn'),
     burstLayer: document.getElementById('burst-layer'),
     toast: document.getElementById('journal-toast'),
   };
@@ -250,48 +242,35 @@
       state.wallPhotos = [...PUBLISHED_WALL_PHOTOS];
     }
 
-    try {
-      setOwnerMode(sessionStorage.getItem(SESSION_OWNER_KEY) === '1', { silent: true });
-    } catch (_) {
-      setOwnerMode(false, { silent: true });
-    }
+    setOwnerMode(isLocalEnvironment(), { silent: true });
+  }
+
+  function isLocalEnvironment() {
+    const proto = window.location.protocol;
+    const host = (window.location.hostname || '').toLowerCase();
+    return (
+      proto === 'file:' ||
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '::1' ||
+      host === '[::1]'
+    );
   }
 
   function setOwnerMode(enabled, options = {}) {
-    state.isOwnerMode = Boolean(enabled);
+    const local = isLocalEnvironment();
+    state.isOwnerMode = local && Boolean(enabled);
     document.body.classList.toggle('is-owner', state.isOwnerMode);
-    try {
-      if (state.isOwnerMode) {
-        sessionStorage.setItem(SESSION_OWNER_KEY, '1');
-      } else {
-        sessionStorage.removeItem(SESSION_OWNER_KEY);
-      }
-    } catch (_) {
-      // ignore sessionStorage error
-    }
     if (dom.ownerLoginBtn) {
-      dom.ownerLoginBtn.textContent = state.isOwnerMode
-        ? 'Owner Mode Active (Lock)'
-        : 'Aachal’s Kitchen Key';
+      dom.ownerLoginBtn.hidden = !local || state.isOwnerMode;
+      dom.ownerLoginBtn.textContent = 'Open Local Edit Mode';
     }
     if (!state.isOwnerMode && state.view === 'add') {
       navigateTo('home');
     }
-    if (!options.silent) {
-      showToast(state.isOwnerMode ? 'Owner Edit Mode unlocked ♡' : 'Switched to Visitor Read-Only Mode');
+    if (!options.silent && local) {
+      showToast(state.isOwnerMode ? 'Local Edit Mode active ♡' : 'Previewing Live Visitor View');
     }
-  }
-
-  function openOwnerModal() {
-    dom.ownerErrorMsg.hidden = true;
-    dom.ownerPasscodeInput.value = '';
-    dom.ownerModal.hidden = false;
-    setTimeout(() => dom.ownerPasscodeInput.focus(), 50);
-  }
-
-  function closeOwnerModal() {
-    dom.ownerModal.hidden = true;
-    dom.ownerErrorMsg.hidden = true;
   }
 
   function exportLiveCookbookData() {
@@ -461,7 +440,6 @@
   // -------------------- NAVIGATION --------------------
   function navigateTo(targetView, options = {}) {
     if (targetView === 'add' && !state.isOwnerMode) {
-      openOwnerModal();
       return;
     }
 
@@ -1402,35 +1380,14 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (!dom.photoLightbox.hidden) closeLightbox();
-        if (!dom.ownerModal.hidden) closeOwnerModal();
+      if (e.key === 'Escape' && !dom.photoLightbox.hidden) {
+        closeLightbox();
       }
     });
 
-    // Owner login & live data export
+    // Local-only edit toggle & live data export
     dom.ownerLoginBtn.addEventListener('click', () => {
-      if (state.isOwnerMode) {
-        setOwnerMode(false);
-      } else {
-        openOwnerModal();
-      }
-    });
-
-    dom.ownerCancelBtn.addEventListener('click', closeOwnerModal);
-    dom.ownerModal.addEventListener('click', (e) => {
-      if (e.target === dom.ownerModal) closeOwnerModal();
-    });
-
-    dom.ownerPasscodeForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (dom.ownerPasscodeInput.value.trim() === OWNER_PASSCODE) {
-        closeOwnerModal();
-        setOwnerMode(true);
-      } else {
-        dom.ownerErrorMsg.textContent = 'That kitchen key does not match — please try again.';
-        dom.ownerErrorMsg.hidden = false;
-      }
+      if (isLocalEnvironment()) setOwnerMode(true);
     });
 
     dom.exitOwnerBtn.addEventListener('click', () => setOwnerMode(false));
