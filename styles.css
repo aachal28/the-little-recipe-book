@@ -37,22 +37,31 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 15.5px;
   line-height: 1.6;
-  /* Dreamy pastel watercolor aesthetic kitchen backdrop */
   background-color: #FFF4F8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Blurred dreamy pastel aesthetic kitchen backdrop */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -24px;
+  z-index: -1;
   background-image:
-    linear-gradient(rgba(255, 252, 253, 0.14), rgba(255, 252, 253, 0.14)),
+    linear-gradient(rgba(255, 252, 253, 0.18), rgba(255, 252, 253, 0.18)),
     url('images/kitchen-backdrop.jpg');
   background-position: center center;
   background-size: cover;
-  background-attachment: fixed;
   background-repeat: no-repeat;
-  -webkit-font-smoothing: antialiased;
+  filter: blur(9px);
+  pointer-events: none;
 }
 
 .sr-only {
