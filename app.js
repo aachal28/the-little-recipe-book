@@ -32,13 +32,12 @@
   }
 
   const TREATMENTS = [
-    'treatment-polaroid',
-    'treatment-mint',
-    'treatment-butter-cutout',
-    'treatment-lavender',
-    'treatment-torn',
-    'treatment-sky',
-    'treatment-lined',
+    'layout-polaroid',
+    'layout-mint-postcard',
+    'layout-saffron-slip',
+    'layout-index-card',
+    'layout-torn-peach',
+    'layout-lavender-note',
   ];
   const TAPE_STYLES = [
     'tape-gingham',
@@ -49,7 +48,6 @@
     'tape-sky',
     'tape-sage',
   ];
-  const DOODLE_MARKS = ['🍓', '🌿', '✿', '♡', '✦', '🥐', '🍯'];
 
   const DEFAULT_ILLUSTRATION =
     'data:image/svg+xml;utf8,' +
@@ -114,7 +112,7 @@
       shortNote: 'Crisp caramelized edges, melting salted butter, and warm wildflower honey.',
       story:
         'My favourite slow-morning ritual when all you want is ten quiet minutes with a warm plate, sunshine on the table, and a mug of tea.',
-      photoCaption: 'golden morning toast ✿',
+      photoCaption: 'golden morning toast',
       ingredients: [
         '2 extra-thick slices of soft brioche or milk bread',
         '2 tbsp salted butter, divided',
@@ -173,7 +171,7 @@
       shortNote: 'Crisp shortcrust shells filled with silky vanilla custard and jewel-red berries.',
       story:
         'Made these for a garden tea afternoon—everyone thought they came from a tiny Parisian patisserie, which made me smile all week.',
-      photoCaption: 'dusted with snow sugar ✦',
+      photoCaption: 'dusted with snow sugar',
       ingredients: [
         '1 sheet all-butter shortcrust pastry, chilled',
         '1 cup whole milk',
@@ -206,7 +204,7 @@
       shortNote: 'Caramelized summer peaches wrapped in flaky, sugar-crusted pastry.',
       story:
         'No tart pan needed! Galettes are wonderfully forgiving—the messy folded pleats are what make them look so charming.',
-      photoCaption: 'warm summer afternoons 🍑',
+      photoCaption: 'warm summer afternoons',
       ingredients: [
         '1 round homemade or store-bought pie crust, chilled',
         '3 ripe yellow peaches, thinly sliced',
@@ -237,7 +235,7 @@
       shortNote: 'Pillowy brown-sugar spirals baked golden and drizzled with vanilla glaze.',
       story:
         'The kind of cozy bake that wakes up the whole house with cinnamon and butter before anyone even reaches the kitchen.',
-      photoCaption: 'warm swirled cinnamon heaven 🥐',
+      photoCaption: 'warm swirled cinnamon rolls ♡',
       ingredients: [
         '2 ¾ cups all-purpose flour',
         '¾ cup warm whole milk + 2 ¼ tsp instant yeast',
@@ -266,7 +264,7 @@
       shortNote: 'Silky garden basil pesto tossed with penne, sweet cherry tomatoes, and pine nuts.',
       story:
         'Fresh sweet basil, toasted pine nuts, and blistered tomatoes make this 100% vegetarian pasta taste like sunny Italian afternoons.',
-      photoCaption: 'fresh garden basil & cherry tomatoes 🌿',
+      photoCaption: 'fresh garden basil & cherry tomatoes',
       ingredients: [
         '250g penne rigate pasta',
         '2 cups packed fresh sweet basil leaves',
@@ -296,7 +294,7 @@
       shortNote: 'Crisp bubbly crust, bright San Marzano tomatoes, creamy mozzarella, and basil.',
       story:
         'Friday pizza nights feel extra special when you stretch the dough by hand and tear fresh basil leaves right out of the oven.',
-      photoCaption: 'bubbly crust & fresh basil 🍅',
+      photoCaption: 'bubbly crust & fresh basil',
       ingredients: [
         '1 ball homemade or fresh pizza dough',
         '½ cup crushed San Marzano tomatoes + pinch of sea salt & oregano',
@@ -325,7 +323,7 @@
       shortNote: 'Pillowy olive-oil crumb dimpled with sweet roasted tomatoes and fresh basil.',
       story:
         'Dimpling focaccia dough with your fingertips is honestly the best stress relief in the kitchen—and it smells like an Italian bakery.',
-      photoCaption: 'olive oil & flaky sea salt 🌿',
+      photoCaption: 'olive oil & flaky sea salt',
       ingredients: [
         '3 ½ cups bread flour',
         '1 ½ cups lukewarm water',
@@ -356,7 +354,7 @@
       shortNote: 'Velvety spiced tomato-cashew gravy with soft paneer cubes & warm garlic naan.',
       story:
         'My comfort-food champion! Simmering sweet tomatoes with butter, cardamom, and kasuri methi makes the whole kitchen smell magical.',
-      photoCaption: 'warm buttered naan & rich gravy 🍛',
+      photoCaption: 'warm buttered naan & rich gravy',
       ingredients: [
         '250g fresh paneer, cut into soft cubes',
         '4 ripe red tomatoes, roughly chopped + 10 raw cashews',
@@ -387,7 +385,7 @@
       shortNote: 'Flaky ajwain pastry pockets stuffed with spiced potatoes, peas & fresh mint dip.',
       story:
         'Rainy evenings practically demand hot crispy samosas dipped into bright green mint-coriander chutney and a cup of chai!',
-      photoCaption: 'crispy & golden with mint chutney ✨',
+      photoCaption: 'crispy & golden with mint chutney',
       ingredients: [
         '2 cups all-purpose flour + ½ tsp ajwain (carom seeds) + 4 tbsp ghee or oil',
         '3 medium potatoes, boiled and coarsely mashed',
@@ -417,7 +415,7 @@
       shortNote: 'Lacy crisp fermented crepes wrapped around turmeric potato masala & coconut chutney.',
       story:
         'Hearing that sizzle as batter swirls across a hot tawa—paired with fresh coconut chutney tempered with mustard seeds and curry leaves—is pure joy.',
-      photoCaption: 'coconut chutney & warm sambar ✿',
+      photoCaption: 'coconut chutney & warm sambar',
       ingredients: [
         '2 cups fermented rice-lentil dosa batter',
         '3 boiled potatoes, lightly mashed',
@@ -508,7 +506,6 @@
     previewTitleText: document.getElementById('preview-title-text'),
     previewNoteText: document.getElementById('preview-note-text'),
     formErrorMsg: document.getElementById('form-error-msg'),
-    ambientSparkles: document.getElementById('ambient-sparkles'),
     burstLayer: document.getElementById('burst-layer'),
     toast: document.getElementById('journal-toast'),
   };
@@ -602,30 +599,13 @@
   }
 
   // -------------------- DELIGHTFUL EFFECTS --------------------
-  function initAmbientSparkles() {
-    const glyphs = ['♡', '🌸', '✦', '✿', '🍓', '✨'];
-    const colors = ['#E07A96', '#E5956B', '#9B7EC8', '#5E9B74', '#D4A13E', '#6EA6D8'];
-    for (let i = 0; i < 16; i += 1) {
-      const el = document.createElement('span');
-      el.className = 'ambient-particle';
-      el.textContent = glyphs[i % glyphs.length];
-      el.style.color = colors[i % colors.length];
-      el.style.left = `${(i * 6.5 + 3) % 96}%`;
-      el.style.setProperty('--dur', `${12 + (i % 6) * 2.3}s`);
-      el.style.setProperty('--delay', `${-(i * 1.6)}s`);
-      el.style.setProperty('--drift', `${(i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 8)}px`);
-      el.style.fontSize = `${12 + (i % 3) * 3}px`;
-      dom.ambientSparkles.appendChild(el);
-    }
-  }
-
-  function spawnHeartBurst(originEl, count = 6) {
+  function spawnHeartBurst(originEl, count = 5) {
     const rect = originEl
       ? originEl.getBoundingClientRect()
       : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    const glyphs = ['♡', '♥', '🍓', '✦'];
+    const glyphs = ['♡', '♥'];
 
     for (let i = 0; i < count; i += 1) {
       const el = document.createElement('span');
@@ -633,14 +613,14 @@
       el.textContent = glyphs[i % glyphs.length];
       el.style.left = `${cx}px`;
       el.style.top = `${cy}px`;
-      el.style.color = i % 2 === 0 ? '#DF8CA0' : '#705347';
+      el.style.color = i % 2 === 0 ? '#D95F76' : '#6B4D41';
       const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
-      const dist = 34 + Math.random() * 34;
+      const dist = 28 + Math.random() * 26;
       el.style.setProperty('--bx', `${Math.cos(angle) * dist}px`);
-      el.style.setProperty('--by', `${Math.sin(angle) * dist - 18}px`);
-      el.style.setProperty('--br', `${Math.round((Math.random() - 0.5) * 40)}deg`);
+      el.style.setProperty('--by', `${Math.sin(angle) * dist - 14}px`);
+      el.style.setProperty('--br', `${Math.round((Math.random() - 0.5) * 30)}deg`);
       dom.burstLayer.appendChild(el);
-      setTimeout(() => el.remove(), 920);
+      setTimeout(() => el.remove(), 800);
     }
   }
 
@@ -706,42 +686,64 @@
   function buildScrapCardMarkup(recipe, index) {
     const treatment = TREATMENTS[index % TREATMENTS.length];
     const tapeClass = TAPE_STYLES[index % TAPE_STYLES.length];
-    const doodle = DOODLE_MARKS[index % DOODLE_MARKS.length];
     const isFaved = state.favourites.has(recipe.id);
 
     const tapeHtml =
-      index % 2 === 0
-        ? `<span class="washi-tape ${tapeClass} scrap-tape-top" aria-hidden="true"></span>`
-        : `<span class="washi-tape ${tapeClass} scrap-tape-tl" aria-hidden="true"></span>
-           <span class="washi-tape ${TAPE_STYLES[(index + 1) % TAPE_STYLES.length]} scrap-tape-tr" aria-hidden="true"></span>`;
+      treatment === 'layout-index-card'
+        ? ''
+        : index % 2 === 0
+          ? `<span class="washi-tape ${tapeClass} scrap-tape-top" aria-hidden="true"></span>`
+          : `<span class="washi-tape ${tapeClass} scrap-tape-tl" aria-hidden="true"></span>
+             <span class="washi-tape ${TAPE_STYLES[(index + 1) % TAPE_STYLES.length]} scrap-tape-tr" aria-hidden="true"></span>`;
+
+    const metaRowHtml = `
+      <div class="scrap-meta-row">
+        <div class="stamp-group">
+          <span class="category-stamp" data-cat-hue="${escapeHtml(getCategoryHue(recipe.category))}">${escapeHtml(recipe.category)}</span>
+          ${recipe.isVeg ? '<span class="veg-badge"><span class="veg-dot" aria-hidden="true"></span>Veg</span>' : ''}
+        </div>
+        <span class="prep-pill">${escapeHtml(recipe.prepTime)}</span>
+      </div>
+    `;
+
+    const photoHtml = `
+      <div class="scrap-photo-box">
+        <img src="${escapeHtml(safeImageSrc(recipe.image))}" alt="${escapeHtml(recipe.title)}" loading="lazy" />
+        <button
+          type="button"
+          class="scrap-fav-btn ${isFaved ? 'is-faved' : ''}"
+          data-fav-toggle="${escapeHtml(recipe.id)}"
+          aria-label="${isFaved ? 'Remove from favourites' : 'Save to favourites'}"
+          aria-pressed="${isFaved}"
+        >
+          ${isFaved ? '♥' : '♡'}
+        </button>
+      </div>
+    `;
+
+    if (treatment === 'layout-index-card') {
+      return `
+        <article class="scrap-item ${treatment}" data-recipe-id="${escapeHtml(recipe.id)}" tabindex="0" role="button" aria-label="Read recipe ${escapeHtml(recipe.title)}">
+          ${metaRowHtml}
+          <h2 class="scrap-title">${escapeHtml(recipe.title)}</h2>
+          ${photoHtml}
+          <p class="scrap-note">“${escapeHtml(recipe.shortNote)}”</p>
+          <div class="scrap-footer-row">
+            <span class="read-recipe-link">Read Recipe ♡</span>
+          </div>
+        </article>
+      `;
+    }
 
     return `
       <article class="scrap-item ${treatment}" data-recipe-id="${escapeHtml(recipe.id)}" tabindex="0" role="button" aria-label="Read recipe ${escapeHtml(recipe.title)}">
         ${tapeHtml}
-        <div class="scrap-photo-box">
-          <img src="${escapeHtml(safeImageSrc(recipe.image))}" alt="${escapeHtml(recipe.title)}" loading="lazy" />
-          <button
-            type="button"
-            class="scrap-fav-btn ${isFaved ? 'is-faved' : ''}"
-            data-fav-toggle="${escapeHtml(recipe.id)}"
-            aria-label="${isFaved ? 'Remove from favourites' : 'Save to favourites'}"
-            aria-pressed="${isFaved}"
-          >
-            ${isFaved ? '♥' : '♡'}
-          </button>
-        </div>
-        <div class="scrap-meta-row">
-          <div class="stamp-group">
-            <span class="category-stamp" data-cat-hue="${escapeHtml(getCategoryHue(recipe.category))}">${escapeHtml(recipe.category)}</span>
-            ${recipe.isVeg ? '<span class="veg-badge">🌿 Veg</span>' : ''}
-          </div>
-          <span class="prep-pill">⏱ ${escapeHtml(recipe.prepTime)}</span>
-        </div>
+        ${photoHtml}
+        ${metaRowHtml}
         <h2 class="scrap-title">${escapeHtml(recipe.title)}</h2>
         <p class="scrap-note">“${escapeHtml(recipe.shortNote)}”</p>
         <div class="scrap-footer-row">
           <span class="read-recipe-link">Read Recipe ♡</span>
-          <span class="scrap-doodle-mark" aria-hidden="true">${doodle}</span>
         </div>
       </article>
     `;
@@ -783,8 +785,8 @@
   function renderCollection() {
     const isFavView = state.view === 'favourites';
     dom.collectionKicker.textContent = isFavView
-      ? '~ tucked under your pink ribbon ~'
-      : '~ inside my kitchen diary ~';
+      ? 'Tucked Under the Ribbon'
+      : 'Aachal’s Kitchen Diary';
     dom.collectionTitle.textContent = isFavView
       ? 'Aachal’s Favourite Recipes ♡'
       : 'Aachal’s Recipe Scrapbook ♡';
@@ -930,7 +932,7 @@
     }
     const chosen = pool[Math.floor(Math.random() * pool.length)];
     spawnHeartBurst(triggerEl, 8);
-    showToast(`Opening a surprise: ${chosen.title} ✨`);
+    showToast(`Opening a surprise: ${chosen.title}`);
     openRecipe(chosen.id);
   }
 
@@ -1067,7 +1069,7 @@
     const submitBtn = dom.addForm.querySelector('button[type="submit"]');
     spawnHeartBurst(submitBtn, 9);
     bounceRibbon();
-    showToast(`Saved “${title}” to your cookbook! 🍓`);
+    showToast(`Saved “${title}” to your cookbook ♡`);
     resetAddForm();
     openRecipe(newRecipe.id);
   }
@@ -1238,7 +1240,6 @@
   // -------------------- INIT --------------------
   function init() {
     loadState();
-    initAmbientSparkles();
     updateFavBadge();
     renderHomePeek();
     renderCategoryTabs();
