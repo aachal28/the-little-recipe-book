@@ -11,14 +11,23 @@
 
 :root {
   --strawberry: #F4B6C2;
-  --strawberry-deep: #DF8CA0;
+  --strawberry-deep: #E07A96;
   --butter: #F9E7A8;
   --butter-soft: #FCF3D1;
+  --saffron: #FAD586;
+  --saffron-soft: #FEF1CE;
   --cream: #FFF9EF;
   --cream-warm: #FDF2E2;
   --peach: #F6D8C5;
+  --coral-soft: #FAD3C4;
   --sage: #C9D8BD;
   --sage-soft: #E5EEDD;
+  --mint: #BCE3CA;
+  --mint-soft: #E5F6EC;
+  --lavender: #DCCCF6;
+  --lavender-soft: #F1EAFC;
+  --sky: #C8E3FA;
+  --sky-soft: #E8F4FD;
   --cocoa: #705347;
   --cocoa-light: #96776A;
   --cocoa-faint: rgba(112, 83, 71, 0.14);
@@ -49,11 +58,11 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
-  /* Pink gingham tablecloth backdrop */
+  /* Joyful pastel strawberry + buttercream gingham tablecloth backdrop */
   background-color: var(--cream);
   background-image:
-    linear-gradient(90deg, rgba(244, 182, 194, 0.28) 50%, transparent 50%),
-    linear-gradient(rgba(244, 182, 194, 0.28) 50%, transparent 50%);
+    linear-gradient(90deg, rgba(244, 182, 194, 0.34) 50%, rgba(249, 231, 168, 0.14) 50%),
+    linear-gradient(rgba(244, 182, 194, 0.32) 50%, rgba(200, 227, 250, 0.12) 50%);
   background-size: 46px 46px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -184,14 +193,34 @@ img {
 
 .page-edge-left {
   left: -9px;
+  background: var(--mint-soft);
   border-radius: 16px 0 0 16px;
   box-shadow: -4px 4px 12px rgba(112, 83, 71, 0.08);
 }
 
+.page-edge-left-outer {
+  left: -17px;
+  top: 24px;
+  bottom: 24px;
+  background: var(--lavender-soft);
+  border-radius: 16px 0 0 16px;
+  z-index: -2;
+}
+
 .page-edge-right {
   right: -9px;
+  background: var(--butter-soft);
   border-radius: 0 16px 16px 0;
   box-shadow: 4px 4px 12px rgba(112, 83, 71, 0.08);
+}
+
+.page-edge-right-outer {
+  right: -17px;
+  top: 24px;
+  bottom: 24px;
+  background: var(--sky-soft);
+  border-radius: 0 16px 16px 0;
+  z-index: -2;
 }
 
 /* Satin Bookmark Ribbon */
@@ -278,6 +307,29 @@ img {
     90deg,
     rgba(244, 182, 194, 0.35) 0 3px,
     transparent 3px 9px
+  );
+}
+
+.tape-lavender {
+  background-color: rgba(220, 204, 246, 0.84);
+  background-image: radial-gradient(rgba(255, 249, 239, 0.85) 2px, transparent 2px);
+  background-size: 9px 9px;
+}
+
+.tape-sky {
+  background-color: rgba(200, 227, 250, 0.85);
+  background-image:
+    linear-gradient(90deg, rgba(255, 249, 239, 0.48) 50%, transparent 50%),
+    linear-gradient(rgba(255, 249, 239, 0.48) 50%, transparent 50%);
+  background-size: 11px 11px;
+}
+
+.tape-mint {
+  background-color: rgba(188, 227, 202, 0.85);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 249, 239, 0.45) 0 4px,
+    transparent 4px 8px
   );
 }
 
@@ -919,26 +971,40 @@ img {
 
 .cat-tab {
   background: var(--cream-warm);
-  border: 1.5px solid rgba(112, 83, 71, 0.2);
+  border: 1.5px solid rgba(112, 83, 71, 0.22);
   border-radius: 10px 14px 4px 12px;
   padding: 6px 14px;
   font-family: var(--font-hand);
-  font-size: 1.22rem;
+  font-size: 1.24rem;
   font-weight: 600;
-  transition: transform 180ms ease, background-color 180ms ease;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
+
+.cat-tab[data-cat-hue="rose"] { background: #FDE5EB; }
+.cat-tab[data-cat-hue="mint"] { background: var(--mint-soft); }
+.cat-tab[data-cat-hue="saffron"] { background: var(--saffron-soft); }
+.cat-tab[data-cat-hue="peach"] { background: var(--coral-soft); }
+.cat-tab[data-cat-hue="lavender"] { background: var(--lavender-soft); }
+.cat-tab[data-cat-hue="sky"] { background: var(--sky-soft); }
 
 .cat-tab:hover {
   transform: translateY(-2px) rotate(-1deg);
-  background: var(--butter-soft);
+  box-shadow: 0 4px 10px rgba(112, 83, 71, 0.12);
 }
 
 .cat-tab.is-active {
-  background: var(--strawberry);
   border-color: var(--cocoa);
   font-weight: 700;
-  transform: rotate(-1.5deg);
+  transform: rotate(-1.5deg) scale(1.04);
+  box-shadow: 3px 3px 0 rgba(112, 83, 71, 0.22);
 }
+
+.cat-tab.is-active[data-cat-hue="rose"] { background: var(--strawberry); }
+.cat-tab.is-active[data-cat-hue="mint"] { background: var(--mint); }
+.cat-tab.is-active[data-cat-hue="saffron"] { background: var(--saffron); }
+.cat-tab.is-active[data-cat-hue="peach"] { background: var(--peach); }
+.cat-tab.is-active[data-cat-hue="lavender"] { background: var(--lavender); }
+.cat-tab.is-active[data-cat-hue="sky"] { background: var(--sky); }
 
 /* Organic Staggered Scrapbook Collage — NOT a uniform 3-col grid */
 .scrapbook-collage {
@@ -1028,9 +1094,9 @@ img {
 
 /* Visual Treatment 4: Butter Stamp Scallop Card */
 .treatment-butter-cutout {
-  background: var(--butter-soft);
+  background: var(--saffron-soft);
   padding: 16px 16px 18px;
-  border: 2px dashed rgba(112, 83, 71, 0.24);
+  border: 2px dashed rgba(112, 83, 71, 0.26);
   border-radius: 16px 6px 18px 8px;
   box-shadow: var(--shadow-polaroid);
   transform: rotate(2deg);
@@ -1038,6 +1104,50 @@ img {
 
 .treatment-butter-cutout:hover {
   transform: rotate(-1.1deg) translateY(-5px);
+}
+
+/* Visual Treatment 5: Lavender Polka-Dot Scrapbook Card */
+.treatment-lavender {
+  background-color: var(--lavender-soft);
+  background-image: radial-gradient(rgba(199, 175, 232, 0.45) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  padding: 16px 16px 18px;
+  border: 1.5px solid rgba(112, 83, 71, 0.16);
+  border-radius: 14px 14px 6px 14px;
+  box-shadow: var(--shadow-polaroid);
+  transform: rotate(-1.6deg);
+}
+
+.treatment-lavender:hover {
+  transform: rotate(1.3deg) translateY(-5px);
+}
+
+/* Visual Treatment 6: Fresh Mint Kitchen Card */
+.treatment-mint {
+  background-color: var(--mint-soft);
+  padding: 16px 16px 18px;
+  border: 1.5px solid rgba(112, 83, 71, 0.18);
+  border-radius: 8px 18px 10px 16px;
+  box-shadow: var(--shadow-polaroid);
+  transform: rotate(1.4deg);
+}
+
+.treatment-mint:hover {
+  transform: rotate(-1.2deg) translateY(-5px);
+}
+
+/* Visual Treatment 7: Sky Blue Postcard */
+.treatment-sky {
+  background-color: var(--sky-soft);
+  padding: 16px 16px 18px;
+  border: 2px dotted rgba(112, 83, 71, 0.28);
+  border-radius: 10px;
+  box-shadow: var(--shadow-polaroid);
+  transform: rotate(-1.3deg);
+}
+
+.treatment-sky:hover {
+  transform: rotate(1.5deg) translateY(-5px);
 }
 
 /* Scrapbook Photo Wrap */
@@ -1116,6 +1226,32 @@ img {
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--cocoa);
+}
+
+.category-stamp[data-cat-hue="rose"] { background: #F8CED8; }
+.category-stamp[data-cat-hue="mint"] { background: var(--mint); }
+.category-stamp[data-cat-hue="saffron"] { background: var(--saffron); }
+.category-stamp[data-cat-hue="peach"] { background: var(--coral-soft); }
+.category-stamp[data-cat-hue="lavender"] { background: var(--lavender); }
+.category-stamp[data-cat-hue="sky"] { background: var(--sky); }
+
+.stamp-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.veg-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #DFF3E4;
+  border: 1px solid rgba(71, 118, 86, 0.3);
+  color: #365E42;
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .prep-pill {

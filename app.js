@@ -7,11 +7,49 @@
     CHECKS: 'tlrb_checked_ingredients_v1',
   };
 
-  const CATEGORIES = ['All Pages', 'Sweet Treats', 'Brunch & Toast', 'Cozy Drinks', 'Little Bites', 'Savory'];
+  const CATEGORIES = [
+    'All Pages',
+    'Italian (All Veg)',
+    'Indian Dishes',
+    'Baked',
+    'Sweet Treats',
+    'Brunch & Toast',
+    'Cozy Drinks',
+  ];
 
-  const TREATMENTS = ['treatment-polaroid', 'treatment-torn', 'treatment-lined', 'treatment-butter-cutout'];
-  const TAPE_STYLES = ['tape-gingham', 'tape-butter', 'tape-sage', 'tape-peach'];
-  const DOODLE_MARKS = ['🍓', '✿', '♡', '✦', '🥐', '🍯'];
+  const CATEGORY_HUES = {
+    'All Pages': 'rose',
+    'Italian (All Veg)': 'mint',
+    'Indian Dishes': 'saffron',
+    Baked: 'peach',
+    'Sweet Treats': 'rose',
+    'Brunch & Toast': 'sky',
+    'Cozy Drinks': 'lavender',
+  };
+
+  function getCategoryHue(category) {
+    return CATEGORY_HUES[category] || 'rose';
+  }
+
+  const TREATMENTS = [
+    'treatment-polaroid',
+    'treatment-mint',
+    'treatment-butter-cutout',
+    'treatment-lavender',
+    'treatment-torn',
+    'treatment-sky',
+    'treatment-lined',
+  ];
+  const TAPE_STYLES = [
+    'tape-gingham',
+    'tape-mint',
+    'tape-butter',
+    'tape-lavender',
+    'tape-peach',
+    'tape-sky',
+    'tape-sage',
+  ];
+  const DOODLE_MARKS = ['🍓', '🌿', '✿', '♡', '✦', '🥐', '🍯'];
 
   const DEFAULT_ILLUSTRATION =
     'data:image/svg+xml;utf8,' +
@@ -126,7 +164,8 @@
     {
       id: 'raspberry-tartlets',
       title: 'Vanilla Bean Raspberry Tartlets',
-      category: 'Sweet Treats',
+      category: 'Baked',
+      isVeg: true,
       prepTime: '30 mins',
       cookTime: '15 mins',
       servings: '6 mini tartlets',
@@ -158,7 +197,8 @@
     {
       id: 'peach-galette',
       title: 'Rustic Rosemary Peach Galette',
-      category: 'Sweet Treats',
+      category: 'Baked',
+      isVeg: true,
       prepTime: '25 mins',
       cookTime: '35 mins',
       servings: '6 slices',
@@ -173,22 +213,111 @@
         '2 tbsp brown sugar + 1 tbsp coarse turbinado sugar for the crust',
         '1 tbsp cornstarch',
         '½ tsp fresh lemon juice & a pinch of cinnamon',
-        '1 egg, beaten (for brushing) & fresh thyme or rosemary sprigs',
+        '2 tbsp milk or cream (for brushing) & fresh thyme or rosemary sprigs',
       ],
       instructions: [
         'Preheat oven to 195°C (385°F) and line a baking sheet with parchment paper.',
         'Toss sliced peaches with brown sugar, cornstarch, lemon juice, and cinnamon.',
         'Roll pastry into a 12-inch circle on parchment, pile peaches in the center leaving a 2-inch border, and pleat edges up and over.',
-        'Brush the crust with beaten egg, sprinkle coarse sugar, and scatter tiny thyme leaves.',
+        'Brush the crust with cream, sprinkle coarse sugar, and scatter tiny thyme leaves.',
         'Bake 35 minutes until deeply golden and bubbling. Serve slightly warm with vanilla ice cream!',
       ],
       sourceUrl: '',
       isStarter: true,
     },
     {
+      id: 'baked-cinnamon-rolls',
+      title: 'Warm Vanilla Glazed Cinnamon Rolls',
+      category: 'Baked',
+      isVeg: true,
+      prepTime: '30 mins',
+      cookTime: '24 mins',
+      servings: '9 swirls',
+      image: 'images/baked-cinnamon-rolls.jpg',
+      shortNote: 'Pillowy brown-sugar spirals baked golden and drizzled with vanilla glaze.',
+      story:
+        'The kind of cozy bake that wakes up the whole house with cinnamon and butter before anyone even reaches the kitchen.',
+      photoCaption: 'warm swirled cinnamon heaven 🥐',
+      ingredients: [
+        '2 ¾ cups all-purpose flour',
+        '¾ cup warm whole milk + 2 ¼ tsp instant yeast',
+        '¼ cup melted unsalted butter + ¼ cup sugar',
+        'Filling: ⅓ cup softened butter, ½ cup brown sugar, 1 ½ tbsp cinnamon',
+        'Glaze: ¾ cup powdered sugar, 2 tbsp milk, ½ tsp vanilla bean paste',
+      ],
+      instructions: [
+        'Mix warm milk, yeast, sugar, melted butter, and flour into a soft, smooth dough and let rise for 1 hour.',
+        'Roll into a rectangle, spread softened butter, and dust evenly with brown sugar and cinnamon.',
+        'Roll tightly into a log, slice into 9 spirals, and tuck into a buttered parchment-lined dish to puff for 25 minutes.',
+        'Bake at 180°C (350°F) for 22–24 minutes until lightly golden, then drizzle warm vanilla glaze over every swirl.',
+      ],
+      sourceUrl: '',
+      isStarter: true,
+    },
+    {
+      id: 'italian-pesto-pasta',
+      title: 'Creamy Basil Pesto Penne (Veg)',
+      category: 'Italian (All Veg)',
+      isVeg: true,
+      prepTime: '15 mins',
+      cookTime: '12 mins',
+      servings: '3 bowls',
+      image: 'images/italian-pesto-pasta.jpg',
+      shortNote: 'Silky garden basil pesto tossed with penne, sweet cherry tomatoes, and pine nuts.',
+      story:
+        'Fresh sweet basil, toasted pine nuts, and blistered tomatoes make this 100% vegetarian pasta taste like sunny Italian afternoons.',
+      photoCaption: 'fresh garden basil & cherry tomatoes 🌿',
+      ingredients: [
+        '250g penne rigate pasta',
+        '2 cups packed fresh sweet basil leaves',
+        '3 tbsp toasted pine nuts + 2 cloves garlic',
+        '⅓ cup extra-virgin olive oil + ⅓ cup vegetarian parmesan',
+        '1 cup sweet cherry tomatoes, halved',
+        '2 tbsp cream or pasta cooking water + black pepper',
+      ],
+      instructions: [
+        'Boil penne in generously salted water until al dente, saving ½ cup of starchy pasta water before draining.',
+        'Blend fresh basil, garlic, toasted pine nuts, vegetarian parmesan, and olive oil into a bright emerald pesto.',
+        'Sauté cherry tomatoes in a drizzle of olive oil for 3 minutes until glossy and lightly blistered.',
+        'Toss warm penne off the heat with pesto, a splash of pasta water, and cream until silky; finish with extra pine nuts and basil.',
+      ],
+      sourceUrl: '',
+      isStarter: true,
+    },
+    {
+      id: 'italian-margherita-pizza',
+      title: 'Margherita Flatbread Pizza (Veg)',
+      category: 'Italian (All Veg)',
+      isVeg: true,
+      prepTime: '20 mins',
+      cookTime: '12 mins',
+      servings: '2 flatbreads',
+      image: 'images/italian-margherita-pizza.jpg',
+      shortNote: 'Crisp bubbly crust, bright San Marzano tomatoes, creamy mozzarella, and basil.',
+      story:
+        'Friday pizza nights feel extra special when you stretch the dough by hand and tear fresh basil leaves right out of the oven.',
+      photoCaption: 'bubbly crust & fresh basil 🍅',
+      ingredients: [
+        '1 ball homemade or fresh pizza dough',
+        '½ cup crushed San Marzano tomatoes + pinch of sea salt & oregano',
+        '150g fresh mozzarella pearls or slices',
+        'Handful of fresh sweet basil leaves',
+        '1 tbsp extra-virgin olive oil',
+      ],
+      instructions: [
+        'Preheat your oven as hot as it goes (230°C / 450°F) with a baking tray or stone inside.',
+        'Stretch the dough gently on parchment paper into a rustic oval flatbread.',
+        'Spread crushed tomatoes thinly, dot with mozzarella, and drizzle lightly with olive oil.',
+        'Bake 10–12 minutes until blistered and golden, then scatter fresh basil leaves right before slicing.',
+      ],
+      sourceUrl: '',
+      isStarter: true,
+    },
+    {
       id: 'tomato-focaccia',
-      title: 'Blistered Cherry Tomato Focaccia',
-      category: 'Savory',
+      title: 'Blistered Cherry Tomato Focaccia (Veg)',
+      category: 'Italian (All Veg)',
+      isVeg: true,
       prepTime: '25 mins',
       cookTime: '25 mins',
       servings: '8 squares',
@@ -211,6 +340,96 @@
         'Let rise covered for 1 ½ hours until puffy, then stretch gently into an oiled baking pan and rest 30 minutes more.',
         'Drizzle generously with olive oil and press deep dimples across the surface with oiled fingertips.',
         'Nestle cherry tomatoes and basil into the dimples, sprinkle flaky sea salt, and bake at 215°C (420°F) for 22–25 minutes until crisp and golden.',
+      ],
+      sourceUrl: '',
+      isStarter: true,
+    },
+    {
+      id: 'indian-paneer-masala',
+      title: 'Creamy Paneer Butter Masala',
+      category: 'Indian Dishes',
+      isVeg: true,
+      prepTime: '20 mins',
+      cookTime: '25 mins',
+      servings: '4 servings',
+      image: 'images/indian-paneer-masala.jpg',
+      shortNote: 'Velvety spiced tomato-cashew gravy with soft paneer cubes & warm garlic naan.',
+      story:
+        'My comfort-food champion! Simmering sweet tomatoes with butter, cardamom, and kasuri methi makes the whole kitchen smell magical.',
+      photoCaption: 'warm buttered naan & rich gravy 🍛',
+      ingredients: [
+        '250g fresh paneer, cut into soft cubes',
+        '4 ripe red tomatoes, roughly chopped + 10 raw cashews',
+        '2 tbsp salted butter + 1 tbsp oil',
+        '1 tsp ginger-garlic paste & 2 green cardamom pods',
+        '1 tsp Kashmiri red chilli powder + ½ tsp garam masala',
+        '1 tsp crushed kasuri methi (dried fenugreek leaves)',
+        '2 tbsp fresh cream + chopped cilantro & warm garlic naan',
+      ],
+      instructions: [
+        'Sauté tomatoes, cashews, cardamom, and ginger-garlic paste in 1 tbsp butter for 8 minutes until soft; cool slightly and blend silky smooth.',
+        'Melt remaining butter in the pan, stir in Kashmiri chilli powder on low heat, and pour in the strained tomato puree.',
+        'Simmer 8–10 minutes until rich and glossy, then season with salt, garam masala, and crushed kasuri methi.',
+        'Fold in paneer cubes gently for 3 minutes, swirl with cream, scatter fresh cilantro, and serve with warm garlic naan!',
+      ],
+      sourceUrl: '',
+      isStarter: true,
+    },
+    {
+      id: 'indian-samosas',
+      title: 'Crispy Golden Veg Samosas',
+      category: 'Indian Dishes',
+      isVeg: true,
+      prepTime: '35 mins',
+      cookTime: '20 mins',
+      servings: '10 samosas',
+      image: 'images/indian-samosas.jpg',
+      shortNote: 'Flaky ajwain pastry pockets stuffed with spiced potatoes, peas & fresh mint dip.',
+      story:
+        'Rainy evenings practically demand hot crispy samosas dipped into bright green mint-coriander chutney and a cup of chai!',
+      photoCaption: 'crispy & golden with mint chutney ✨',
+      ingredients: [
+        '2 cups all-purpose flour + ½ tsp ajwain (carom seeds) + 4 tbsp ghee or oil',
+        '3 medium potatoes, boiled and coarsely mashed',
+        '½ cup sweet green peas',
+        '1 tsp cumin seeds + 1 tsp crushed coriander seeds + ½ tsp amchur (dry mango powder)',
+        '1 green chilli, finely chopped & fresh coriander leaves',
+        'Mint-coriander & tamarind chutneys for serving',
+      ],
+      instructions: [
+        'Rub ghee into flour, salt, and ajwain until crumbly, then knead with cold water into a firm dough; rest 20 minutes.',
+        'Temper cumin and coriander seeds in a little oil, then toss in peas, mashed potatoes, green chilli, amchur, and fresh coriander.',
+        'Roll dough ovals, cut in half, shape into cones, fill generously with spiced potato mix, and seal edges with water.',
+        'Fry slowly on medium-low heat until crisp, blistered, and golden brown; serve hot with mint and tamarind chutneys.',
+      ],
+      sourceUrl: '',
+      isStarter: true,
+    },
+    {
+      id: 'indian-masala-dosa',
+      title: 'Golden Crispy Masala Dosa',
+      category: 'Indian Dishes',
+      isVeg: true,
+      prepTime: '15 mins',
+      cookTime: '15 mins',
+      servings: '4 dosas',
+      image: 'images/indian-masala-dosa.jpg',
+      shortNote: 'Lacy crisp fermented crepes wrapped around turmeric potato masala & coconut chutney.',
+      story:
+        'Hearing that sizzle as batter swirls across a hot tawa—paired with fresh coconut chutney tempered with mustard seeds and curry leaves—is pure joy.',
+      photoCaption: 'coconut chutney & warm sambar ✿',
+      ingredients: [
+        '2 cups fermented rice-lentil dosa batter',
+        '3 boiled potatoes, lightly mashed',
+        '1 onion thinly sliced + ½ tsp mustard seeds + 8 curry leaves',
+        '½ tsp turmeric powder + 1 green chilli + 1 tbsp oil or ghee',
+        'For chutney: ½ cup fresh grated coconut, 2 tbsp roasted chana dal, green chilli, curry leaf tadka',
+      ],
+      instructions: [
+        'Pop mustard seeds and curry leaves in oil, sauté sliced onions and green chilli, then fold in turmeric and mashed potatoes for the masala filling.',
+        'Blend coconut, roasted chana dal, green chilli, and salt smooth, and top with a sizzling mustard-curry leaf tempering.',
+        'Spread a ladle of dosa batter in thin spirals onto a hot tawa, drizzle ghee around the edges, and cook until crisp and golden.',
+        'Spoon warm potato masala in the center, roll neatly, and serve right away with coconut chutney and sambar.',
       ],
       sourceUrl: '',
       isStarter: true,
@@ -510,7 +729,10 @@
           </button>
         </div>
         <div class="scrap-meta-row">
-          <span class="category-stamp">${escapeHtml(recipe.category)}</span>
+          <div class="stamp-group">
+            <span class="category-stamp" data-cat-hue="${escapeHtml(getCategoryHue(recipe.category))}">${escapeHtml(recipe.category)}</span>
+            ${recipe.isVeg ? '<span class="veg-badge">🌿 Veg</span>' : ''}
+          </div>
           <span class="prep-pill">⏱ ${escapeHtml(recipe.prepTime)}</span>
         </div>
         <h2 class="scrap-title">${escapeHtml(recipe.title)}</h2>
@@ -524,7 +746,11 @@
   }
 
   function renderHomePeek() {
-    const peekRecipes = state.recipes.slice(1, 4);
+    const featuredIds = ['italian-pesto-pasta', 'indian-paneer-masala', 'baked-cinnamon-rolls'];
+    const picked = featuredIds
+      .map((id) => state.recipes.find((r) => r.id === id))
+      .filter(Boolean);
+    const peekRecipes = picked.length === 3 ? picked : state.recipes.slice(1, 4);
     dom.homePeekCollage.innerHTML = peekRecipes
       .map((recipe, idx) => buildScrapCardMarkup(recipe, idx + 1))
       .join('');
@@ -543,6 +769,7 @@
           class="cat-tab ${state.activeCategory === cat ? 'is-active' : ''}"
           aria-selected="${state.activeCategory === cat}"
           data-category="${escapeHtml(cat)}"
+          data-cat-hue="${escapeHtml(getCategoryHue(cat))}"
         >
           ${escapeHtml(cat)}
         </button>
@@ -616,6 +843,7 @@
 
     dom.detailStory.textContent = recipe.story || recipe.shortNote || '';
     dom.detailCategory.textContent = recipe.category;
+    dom.detailCategory.dataset.catHue = getCategoryHue(recipe.category);
     dom.detailTitle.textContent = recipe.title;
 
     // Favourite button state
