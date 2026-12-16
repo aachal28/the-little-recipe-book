@@ -1,0 +1,1019 @@
+(() => {
+  'use strict';
+
+  const STORAGE_KEYS = {
+    RECIPES: 'tlrb_user_recipes_v1',
+    FAVS: 'tlrb_favourites_v1',
+    CHECKS: 'tlrb_checked_ingredients_v1',
+  };
+
+  const CATEGORIES = ['All Pages', 'Sweet Treats', 'Brunch & Toast', 'Cozy Drinks', 'Little Bites', 'Savory'];
+
+  const TREATMENTS = ['treatment-polaroid', 'treatment-torn', 'treatment-lined', 'treatment-butter-cutout'];
+  const TAPE_STYLES = ['tape-gingham', 'tape-butter', 'tape-sage', 'tape-peach'];
+  const DOODLE_MARKS = ['🍓', '✿', '♡', '✦', '🥐', '🍯'];
+
+  const DEFAULT_ILLUSTRATION =
+    'data:image/svg+xml;utf8,' +
+    encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+        <rect width="600" height="450" fill="#FFF9EF"/>
+        <rect x="28" y="28" width="544" height="394" rx="22" fill="#FCF3D1" stroke="#F4B6C2" stroke-width="6" stroke-dasharray="12 10"/>
+        <path d="M300 118c-52 0-84 40-75 94 9 54 49 98 75 110 26-12 66-56 75-110 9-54-23-94-75-94Z" fill="#F4B6C2" stroke="#705347" stroke-width="6"/>
+        <path d="M236 128c22-30 106-30 128 0-22 12-42 22-64 22s-42-10-64-22Z" fill="#C9D8BD" stroke="#705347" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="272" cy="186" r="5" fill="#705347"/>
+        <circle cx="328" cy="186" r="5" fill="#705347"/>
+        <circle cx="300" cy="222" r="5" fill="#705347"/>
+        <circle cx="278" cy="256" r="5" fill="#705347"/>
+        <circle cx="322" cy="256" r="5" fill="#705347"/>
+        <text x="300" y="376" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#705347">made with love ♡</text>
+      </svg>
+    `);
+
+  const STARTER_RECIPES = [
+    {
+      id: 'strawberry-shortcake',
+      title: 'Strawberry Shortcake Cloud Cupcakes',
+      category: 'Sweet Treats',
+      prepTime: '25 mins',
+      cookTime: '18 mins',
+      servings: '12 cupcakes',
+      image: 'images/strawberry-shortcake.jpg',
+      shortNote: 'Fluffy vanilla sponge kissed with whipped cream clouds & glossy red berries.',
+      story:
+        'I baked these on a bright Sunday morning with the kitchen window wide open. Warm vanilla filled the whole house, and we ate the first two standing right by the counter before the icing even settled!',
+      photoCaption: 'fresh out of the oven! ♡',
+      ingredients: [
+        '1 ½ cups all-purpose flour, sifted',
+        '1 ½ tsp baking powder & a pinch of salt',
+        '½ cup unsalted butter, softened at room temperature',
+        '¾ cup caster sugar',
+        '2 large eggs, room temperature',
+        '1 tsp pure vanilla bean paste',
+        '½ cup whole milk',
+        '1 ½ cups cold heavy whipping cream + 2 tbsp powdered sugar',
+        '1 pint fresh sweet strawberries, hulled and sliced',
+      ],
+      instructions: [
+        'Preheat your oven to 175°C (350°F) and line a 12-cup muffin tin with pretty pastel paper liners.',
+        'Beat the softened butter and caster sugar together until pale, fluffy, and cloud-like (about 3 minutes).',
+        'Add the eggs one at a time along with the vanilla bean paste, scraping down the bowl gently.',
+        'Alternate folding in the dry ingredients and whole milk until just combined—do not overmix.',
+        'Spoon into liners and bake for 18 minutes until golden and springy. Cool completely on a wire rack.',
+        'Whip the cold cream and powdered sugar to soft peaks, swirl generously on top, and crown with fresh strawberries!',
+      ],
+      sourceUrl: 'https://www.bbcgoodfood.com/recipes/strawberry-shortcake-cupcakes',
+      isStarter: true,
+    },
+    {
+      id: 'honey-butter-toast',
+      title: 'Brown Butter Honey Brioche Toast',
+      category: 'Brunch & Toast',
+      prepTime: '8 mins',
+      cookTime: '6 mins',
+      servings: '2 thick slices',
+      image: 'images/honey-butter-toast.jpg',
+      shortNote: 'Crisp caramelized edges, melting salted butter, and warm wildflower honey.',
+      story:
+        'My favourite slow-morning ritual when all you want is ten quiet minutes with a warm plate, sunshine on the table, and a mug of tea.',
+      photoCaption: 'golden morning toast ✿',
+      ingredients: [
+        '2 extra-thick slices of soft brioche or milk bread',
+        '2 tbsp salted butter, divided',
+        '2 tbsp raw wildflower honey',
+        'A handful of fresh blueberries',
+        'Pinch of flaky sea salt',
+        'Edible daisies or mint leaves (optional, for prettiness)',
+      ],
+      instructions: [
+        'Warm a skillet over medium-low heat and melt 1 tablespoon of butter until it smells nutty and golden.',
+        'Toast the thick brioche slices slowly for 2–3 minutes per side until deeply golden and crisp outside.',
+        'Transfer to a warm plate and top immediately with a generous pat of salted butter so it melts into the crumb.',
+        'Drizzle generously with wildflower honey, scatter blueberries and a tiny pinch of flaky sea salt, and serve warm.',
+      ],
+      sourceUrl: '',
+      isStarter: true,
+    },
+    {
+      id: 'strawberry-matcha',
+      title: 'Iced Strawberry Matcha Latte',
+      category: 'Cozy Drinks',
+      prepTime: '10 mins',
+      cookTime: '0 mins',
+      servings: '1 tall glass',
+      image: 'images/strawberry-matcha.jpg',
+      shortNote: 'Pastel pink strawberry puree layered under creamy milk and velvety matcha.',
+      story:
+        'Whenever afternoon energy dips, making this layered drink feels like painting a tiny pastel postcard in a ribbed glass.',
+      photoCaption: 'three dreamy layers ♡',
+      ingredients: [
+        '4 ripe strawberries, finely diced',
+        '1 tbsp sugar or maple syrup',
+        '1 tsp ceremonial-grade matcha powder',
+        '2 tbsp warm water (about 75°C / 170°F)',
+        '¾ cup cold oat milk or whole milk',
+        'A generous handful of clear ice cubes',
+      ],
+      instructions: [
+        'Muddle the diced strawberries with sugar in the bottom of your glass until juicy and jammy.',
+        'Fill the glass with ice cubes, then pour the cold milk gently over the back of a spoon so the layers stay distinct.',
+        'Sift the matcha into a small bowl, add warm water, and whisk briskly in a W-motion until frothy and smooth.',
+        'Pour the emerald matcha slowly over the milk, watch the clouds swirl, and sip with a straw!',
+      ],
+      sourceUrl: '',
+      isStarter: true,
+    },
+    {
+      id: 'raspberry-tartlets',
+      title: 'Vanilla Bean Raspberry Tartlets',
+      category: 'Sweet Treats',
+      prepTime: '30 mins',
+      cookTime: '15 mins',
+      servings: '6 mini tartlets',
+      image: 'images/raspberry-tartlets.jpg',
+      shortNote: 'Crisp shortcrust shells filled with silky vanilla custard and jewel-red berries.',
+      story:
+        'Made these for a garden tea afternoon—everyone thought they came from a tiny Parisian patisserie, which made me smile all week.',
+      photoCaption: 'dusted with snow sugar ✦',
+      ingredients: [
+        '1 sheet all-butter shortcrust pastry, chilled',
+        '1 cup whole milk',
+        '1 vanilla bean pod (or 1 tsp vanilla bean paste)',
+        '2 large egg yolks',
+        '3 tbsp sugar',
+        '1 ½ tbsp cornstarch',
+        '1 tbsp unsalted butter',
+        '1 ½ cups fresh raspberries & powdered sugar for dusting',
+      ],
+      instructions: [
+        'Press rounds of chilled pastry into 6 mini tartlet tins, prick the bases with a fork, and bake at 180°C (350°F) for 14–15 minutes until golden.',
+        'Simmer the milk and vanilla gently in a saucepan. Whisk egg yolks, sugar, and cornstarch together in a bowl.',
+        'Slowly temper the hot milk into the yolks while whisking, then return to low heat until thick and glossy.',
+        'Remove from heat, stir in butter, and chill the custard completely.',
+        'Spoon custard into cooled shells, arrange raspberries tightly on top, and dust lightly with powdered sugar.',
+      ],
+      sourceUrl: '',
+      isStarter: true,
+    },
+    {
+      id: 'peach-galette',
+      title: 'Rustic Rosemary Peach Galette',
+      category: 'Sweet Treats',
+      prepTime: '25 mins',
+      cookTime: '35 mins',
+      servings: '6 slices',
+      image: 'images/peach-galette.jpg',
+      shortNote: 'Caramelized summer peaches wrapped in flaky, sugar-crusted pastry.',
+      story:
+        'No tart pan needed! Galettes are wonderfully forgiving—the messy folded pleats are what make them look so charming.',
+      photoCaption: 'warm summer afternoons 🍑',
+      ingredients: [
+        '1 round homemade or store-bought pie crust, chilled',
+        '3 ripe yellow peaches, thinly sliced',
+        '2 tbsp brown sugar + 1 tbsp coarse turbinado sugar for the crust',
+        '1 tbsp cornstarch',
+        '½ tsp fresh lemon juice & a pinch of cinnamon',
+        '1 egg, beaten (for brushing) & fresh thyme or rosemary sprigs',
+      ],
+      instructions: [
+        'Preheat oven to 195°C (385°F) and line a baking sheet with parchment paper.',
+        'Toss sliced peaches with brown sugar, cornstarch, lemon juice, and cinnamon.',
+        'Roll pastry into a 12-inch circle on parchment, pile peaches in the center leaving a 2-inch border, and pleat edges up and over.',
+        'Brush the crust with beaten egg, sprinkle coarse sugar, and scatter tiny thyme leaves.',
+        'Bake 35 minutes until deeply golden and bubbling. Serve slightly warm with vanilla ice cream!',
+      ],
+      sourceUrl: '',
+      isStarter: true,
+    },
+    {
+      id: 'tomato-focaccia',
+      title: 'Blistered Cherry Tomato Focaccia',
+      category: 'Savory',
+      prepTime: '25 mins',
+      cookTime: '25 mins',
+      servings: '8 squares',
+      image: 'images/tomato-focaccia.jpg',
+      shortNote: 'Pillowy olive-oil crumb dimpled with sweet roasted tomatoes and fresh basil.',
+      story:
+        'Dimpling focaccia dough with your fingertips is honestly the best stress relief in the kitchen—and it smells like an Italian bakery.',
+      photoCaption: 'olive oil & flaky sea salt 🌿',
+      ingredients: [
+        '3 ½ cups bread flour',
+        '1 ½ cups lukewarm water',
+        '2 tsp instant yeast & 1 tsp honey',
+        '2 tsp fine sea salt + flaky salt for topping',
+        '4 tbsp extra-virgin olive oil, divided',
+        '1 cup cherry tomatoes, halved',
+        'Fresh basil leaves',
+      ],
+      instructions: [
+        'Whisk lukewarm water, yeast, and honey; stir in flour, salt, and 2 tbsp olive oil to form a soft shaggy dough.',
+        'Let rise covered for 1 ½ hours until puffy, then stretch gently into an oiled baking pan and rest 30 minutes more.',
+        'Drizzle generously with olive oil and press deep dimples across the surface with oiled fingertips.',
+        'Nestle cherry tomatoes and basil into the dimples, sprinkle flaky sea salt, and bake at 215°C (420°F) for 22–25 minutes until crisp and golden.',
+      ],
+      sourceUrl: '',
+      isStarter: true,
+    },
+  ];
+
+  // -------------------- STATE --------------------
+  const state = {
+    view: 'home',
+    previousCollectionView: 'recipes',
+    activeCategory: 'All Pages',
+    searchQuery: '',
+    currentRecipeId: null,
+    recipes: [],
+    favourites: new Set(),
+    checkedIngredients: {},
+    uploadedPhotoDataUrl: '',
+  };
+
+  // -------------------- DOM REFERENCES --------------------
+  const dom = {
+    views: {
+      home: document.getElementById('view-home'),
+      recipes: document.getElementById('view-recipes'),
+      detail: document.getElementById('view-detail'),
+      add: document.getElementById('view-add'),
+      about: document.getElementById('view-about'),
+    },
+    navLinks: document.querySelectorAll('.nav-link'),
+    favCountPill: document.getElementById('fav-count-pill'),
+    bookmarkRibbon: document.getElementById('bookmark-ribbon'),
+    surpriseBtn: document.getElementById('surprise-btn'),
+    detailSurpriseBtn: document.getElementById('detail-surprise-btn'),
+    openCookbookBtn: document.getElementById('open-cookbook-btn'),
+    heroPolaroid: document.getElementById('hero-polaroid'),
+    homePeekCollage: document.getElementById('home-peek-collage'),
+    collectionKicker: document.getElementById('collection-kicker'),
+    collectionTitle: document.getElementById('collection-title'),
+    categoryTabs: document.getElementById('category-tabs'),
+    searchInput: document.getElementById('recipe-search-input'),
+    scrapbookCollage: document.getElementById('scrapbook-collage'),
+    collectionEmpty: document.getElementById('collection-empty'),
+    emptyTitle: document.getElementById('empty-title'),
+    emptyDesc: document.getElementById('empty-desc'),
+    backToCookbookBtn: document.getElementById('back-to-cookbook-btn'),
+    detailFavBtn: document.getElementById('detail-fav-btn'),
+    detailFavLabel: document.getElementById('detail-fav-label'),
+    detailDeleteBtn: document.getElementById('detail-delete-btn'),
+    detailImage: document.getElementById('detail-image'),
+    detailPhotoNote: document.getElementById('detail-photo-note'),
+    detailPrep: document.getElementById('detail-prep'),
+    detailCook: document.getElementById('detail-cook'),
+    detailServings: document.getElementById('detail-servings'),
+    detailStory: document.getElementById('detail-story'),
+    detailSourceWrap: document.getElementById('detail-source-wrap'),
+    detailCategory: document.getElementById('detail-category'),
+    detailTitle: document.getElementById('detail-title'),
+    detailIngredients: document.getElementById('detail-ingredients'),
+    detailInstructions: document.getElementById('detail-instructions'),
+    resetChecksBtn: document.getElementById('reset-checks-btn'),
+    addForm: document.getElementById('add-recipe-form'),
+    photoInput: document.getElementById('recipe-photo-input'),
+    photoDropzone: document.getElementById('photo-dropzone'),
+    photoPreviewImg: document.getElementById('photo-preview-img'),
+    photoPlaceholder: document.getElementById('photo-upload-placeholder'),
+    photoUrlInput: document.getElementById('recipe-photo-url'),
+    inputTitle: document.getElementById('input-title'),
+    inputStory: document.getElementById('input-story'),
+    inputCategory: document.getElementById('input-category'),
+    inputPrep: document.getElementById('input-prep'),
+    inputCook: document.getElementById('input-cook'),
+    inputServings: document.getElementById('input-servings'),
+    inputIngredients: document.getElementById('input-ingredients'),
+    inputInstructions: document.getElementById('input-instructions'),
+    inputUrl: document.getElementById('input-url'),
+    previewTitleText: document.getElementById('preview-title-text'),
+    previewNoteText: document.getElementById('preview-note-text'),
+    formErrorMsg: document.getElementById('form-error-msg'),
+    ambientSparkles: document.getElementById('ambient-sparkles'),
+    burstLayer: document.getElementById('burst-layer'),
+    toast: document.getElementById('journal-toast'),
+  };
+
+  let toastTimer = null;
+
+  // -------------------- STORAGE HELPERS --------------------
+  function loadState() {
+    let userRecipes = [];
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.RECIPES);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) userRecipes = parsed;
+      }
+    } catch (_) {
+      userRecipes = [];
+    }
+
+    state.recipes = [...userRecipes, ...STARTER_RECIPES];
+
+    try {
+      const rawFavs = localStorage.getItem(STORAGE_KEYS.FAVS);
+      if (rawFavs) {
+        const parsedFavs = JSON.parse(rawFavs);
+        if (Array.isArray(parsedFavs)) {
+          state.favourites = new Set(parsedFavs);
+        }
+      } else {
+        // Pre-tuck two cozy favourites on first visit
+        state.favourites = new Set(['strawberry-shortcake', 'strawberry-matcha']);
+        saveFavourites();
+      }
+    } catch (_) {
+      state.favourites = new Set(['strawberry-shortcake']);
+    }
+
+    try {
+      const rawChecks = localStorage.getItem(STORAGE_KEYS.CHECKS);
+      if (rawChecks) {
+        const parsedChecks = JSON.parse(rawChecks);
+        if (parsedChecks && typeof parsedChecks === 'object') {
+          state.checkedIngredients = parsedChecks;
+        }
+      }
+    } catch (_) {
+      state.checkedIngredients = {};
+    }
+  }
+
+  function saveUserRecipes() {
+    const customOnly = state.recipes.filter((r) => !r.isStarter);
+    localStorage.setItem(STORAGE_KEYS.RECIPES, JSON.stringify(customOnly));
+  }
+
+  function saveFavourites() {
+    localStorage.setItem(STORAGE_KEYS.FAVS, JSON.stringify([...state.favourites]));
+  }
+
+  function saveCheckedIngredients() {
+    localStorage.setItem(STORAGE_KEYS.CHECKS, JSON.stringify(state.checkedIngredients));
+  }
+
+  // -------------------- SAFETY / FORMAT HELPERS --------------------
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeHttpUrl(url) {
+    if (!url) return '';
+    try {
+      const parsed = new URL(url.trim());
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.href;
+      }
+    } catch (_) {
+      return '';
+    }
+    return '';
+  }
+
+  function safeImageSrc(src) {
+    if (!src) return DEFAULT_ILLUSTRATION;
+    if (src.startsWith('data:image/') || src.startsWith('images/')) return src;
+    return safeHttpUrl(src) || DEFAULT_ILLUSTRATION;
+  }
+
+  // -------------------- DELIGHTFUL EFFECTS --------------------
+  function initAmbientSparkles() {
+    const glyphs = ['♡', '✦', '✿', '·'];
+    for (let i = 0; i < 14; i += 1) {
+      const el = document.createElement('span');
+      el.className = 'ambient-particle';
+      el.textContent = glyphs[i % glyphs.length];
+      el.style.left = `${(i * 7.3 + 4) % 96}%`;
+      el.style.setProperty('--dur', `${13 + (i % 6) * 2.4}s`);
+      el.style.setProperty('--delay', `${-(i * 1.7)}s`);
+      el.style.setProperty('--drift', `${(i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 8)}px`);
+      el.style.fontSize = `${11 + (i % 3) * 3}px`;
+      dom.ambientSparkles.appendChild(el);
+    }
+  }
+
+  function spawnHeartBurst(originEl, count = 6) {
+    const rect = originEl
+      ? originEl.getBoundingClientRect()
+      : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const glyphs = ['♡', '♥', '🍓', '✦'];
+
+    for (let i = 0; i < count; i += 1) {
+      const el = document.createElement('span');
+      el.className = 'burst-heart';
+      el.textContent = glyphs[i % glyphs.length];
+      el.style.left = `${cx}px`;
+      el.style.top = `${cy}px`;
+      el.style.color = i % 2 === 0 ? '#DF8CA0' : '#705347';
+      const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+      const dist = 34 + Math.random() * 34;
+      el.style.setProperty('--bx', `${Math.cos(angle) * dist}px`);
+      el.style.setProperty('--by', `${Math.sin(angle) * dist - 18}px`);
+      el.style.setProperty('--br', `${Math.round((Math.random() - 0.5) * 40)}deg`);
+      dom.burstLayer.appendChild(el);
+      setTimeout(() => el.remove(), 920);
+    }
+  }
+
+  function bounceRibbon() {
+    dom.bookmarkRibbon.classList.remove('is-bouncing');
+    void dom.bookmarkRibbon.offsetWidth;
+    dom.bookmarkRibbon.classList.add('is-bouncing');
+  }
+
+  function showToast(message) {
+    dom.toast.textContent = message;
+    dom.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      dom.toast.hidden = true;
+    }, 2600);
+  }
+
+  // -------------------- NAVIGATION --------------------
+  function navigateTo(targetView, options = {}) {
+    if (targetView === 'recipes' || targetView === 'favourites') {
+      state.previousCollectionView = targetView;
+    }
+
+    state.view = targetView;
+
+    // Update visible view panel (recipes & favourites share #view-recipes)
+    Object.entries(dom.views).forEach(([key, section]) => {
+      const shouldShow =
+        key === targetView || (key === 'recipes' && targetView === 'favourites');
+      section.classList.toggle('is-active', shouldShow);
+    });
+
+    // Update nav active tab
+    dom.navLinks.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.nav === targetView);
+    });
+
+    if (targetView === 'home') {
+      renderHomePeek();
+    } else if (targetView === 'recipes' || targetView === 'favourites') {
+      renderCategoryTabs();
+      renderCollection();
+    } else if (targetView === 'detail' && options.recipeId) {
+      renderRecipeDetail(options.recipeId);
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openRecipe(recipeId) {
+    const found = state.recipes.find((r) => r.id === recipeId);
+    if (!found) return;
+    state.currentRecipeId = recipeId;
+    navigateTo('detail', { recipeId });
+  }
+
+  function updateFavBadge() {
+    dom.favCountPill.textContent = String(state.favourites.size);
+  }
+
+  // -------------------- SCRAPBOOK RENDERING --------------------
+  function buildScrapCardMarkup(recipe, index) {
+    const treatment = TREATMENTS[index % TREATMENTS.length];
+    const tapeClass = TAPE_STYLES[index % TAPE_STYLES.length];
+    const doodle = DOODLE_MARKS[index % DOODLE_MARKS.length];
+    const isFaved = state.favourites.has(recipe.id);
+
+    const tapeHtml =
+      index % 2 === 0
+        ? `<span class="washi-tape ${tapeClass} scrap-tape-top" aria-hidden="true"></span>`
+        : `<span class="washi-tape ${tapeClass} scrap-tape-tl" aria-hidden="true"></span>
+           <span class="washi-tape ${TAPE_STYLES[(index + 1) % TAPE_STYLES.length]} scrap-tape-tr" aria-hidden="true"></span>`;
+
+    return `
+      <article class="scrap-item ${treatment}" data-recipe-id="${escapeHtml(recipe.id)}" tabindex="0" role="button" aria-label="Read recipe ${escapeHtml(recipe.title)}">
+        ${tapeHtml}
+        <div class="scrap-photo-box">
+          <img src="${escapeHtml(safeImageSrc(recipe.image))}" alt="${escapeHtml(recipe.title)}" loading="lazy" />
+          <button
+            type="button"
+            class="scrap-fav-btn ${isFaved ? 'is-faved' : ''}"
+            data-fav-toggle="${escapeHtml(recipe.id)}"
+            aria-label="${isFaved ? 'Remove from favourites' : 'Save to favourites'}"
+            aria-pressed="${isFaved}"
+          >
+            ${isFaved ? '♥' : '♡'}
+          </button>
+        </div>
+        <div class="scrap-meta-row">
+          <span class="category-stamp">${escapeHtml(recipe.category)}</span>
+          <span class="prep-pill">⏱ ${escapeHtml(recipe.prepTime)}</span>
+        </div>
+        <h2 class="scrap-title">${escapeHtml(recipe.title)}</h2>
+        <p class="scrap-note">“${escapeHtml(recipe.shortNote)}”</p>
+        <div class="scrap-footer-row">
+          <span class="read-recipe-link">Read Recipe ♡</span>
+          <span class="scrap-doodle-mark" aria-hidden="true">${doodle}</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderHomePeek() {
+    const peekRecipes = state.recipes.slice(1, 4);
+    dom.homePeekCollage.innerHTML = peekRecipes
+      .map((recipe, idx) => buildScrapCardMarkup(recipe, idx + 1))
+      .join('');
+  }
+
+  function renderCategoryTabs() {
+    const usedCategories = new Set(state.recipes.map((r) => r.category));
+    const list = CATEGORIES.filter((c) => c === 'All Pages' || usedCategories.has(c));
+
+    dom.categoryTabs.innerHTML = list
+      .map(
+        (cat) => `
+        <button
+          type="button"
+          role="tab"
+          class="cat-tab ${state.activeCategory === cat ? 'is-active' : ''}"
+          aria-selected="${state.activeCategory === cat}"
+          data-category="${escapeHtml(cat)}"
+        >
+          ${escapeHtml(cat)}
+        </button>
+      `
+      )
+      .join('');
+  }
+
+  function renderCollection() {
+    const isFavView = state.view === 'favourites';
+    dom.collectionKicker.textContent = isFavView
+      ? '~ tucked under your pink ribbon ~'
+      : '~ inside my kitchen diary ~';
+    dom.collectionTitle.textContent = isFavView
+      ? 'My Favourite Recipes ♡'
+      : 'My Recipe Scrapbook ♡';
+
+    const query = state.searchQuery.trim().toLowerCase();
+
+    const filtered = state.recipes.filter((recipe) => {
+      if (isFavView && !state.favourites.has(recipe.id)) return false;
+      if (state.activeCategory !== 'All Pages' && recipe.category !== state.activeCategory) {
+        return false;
+      }
+      if (!query) return true;
+      const haystack = [
+        recipe.title,
+        recipe.category,
+        recipe.shortNote,
+        recipe.story,
+        ...(recipe.ingredients || []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(query);
+    });
+
+    if (filtered.length === 0) {
+      dom.scrapbookCollage.innerHTML = '';
+      dom.collectionEmpty.hidden = false;
+      if (isFavView && state.favourites.size === 0) {
+        dom.emptyTitle.textContent = 'No favourite recipes pinned yet!';
+        dom.emptyDesc.textContent =
+          'Tap the little heart on any Polaroid to save your sweetest go-to recipes right here.';
+      } else {
+        dom.emptyTitle.textContent = 'No matching pages found ♡';
+        dom.emptyDesc.textContent =
+          'Try clearing your search note, switching category tabs, or write a brand-new recipe!';
+      }
+      return;
+    }
+
+    dom.collectionEmpty.hidden = true;
+    dom.scrapbookCollage.innerHTML = filtered
+      .map((recipe, idx) => buildScrapCardMarkup(recipe, idx))
+      .join('');
+  }
+
+  // -------------------- INDIVIDUAL RECIPE PAGE --------------------
+  function renderRecipeDetail(recipeId) {
+    const recipe = state.recipes.find((r) => r.id === recipeId);
+    if (!recipe) return;
+
+    dom.detailImage.src = safeImageSrc(recipe.image);
+    dom.detailImage.alt = recipe.title;
+    dom.detailPhotoNote.textContent = recipe.photoCaption || '~ made with love in my kitchen ~';
+
+    dom.detailPrep.textContent = recipe.prepTime || '15 mins';
+    dom.detailCook.textContent = recipe.cookTime || '—';
+    dom.detailServings.textContent = recipe.servings || '2–4 servings';
+
+    dom.detailStory.textContent = recipe.story || recipe.shortNote || '';
+    dom.detailCategory.textContent = recipe.category;
+    dom.detailTitle.textContent = recipe.title;
+
+    // Favourite button state
+    const isFaved = state.favourites.has(recipe.id);
+    dom.detailFavBtn.classList.toggle('is-faved', isFaved);
+    dom.detailFavBtn.setAttribute('aria-pressed', String(isFaved));
+    dom.detailFavBtn.querySelector('.fav-heart-icon').textContent = isFaved ? '♥' : '♡';
+    dom.detailFavLabel.textContent = isFaved ? 'Favourited!' : 'Save to Favourites';
+
+    // Show delete option only for user-created recipes
+    dom.detailDeleteBtn.hidden = Boolean(recipe.isStarter);
+
+    // Original recipe source link
+    const cleanUrl = safeHttpUrl(recipe.sourceUrl);
+    if (cleanUrl) {
+      dom.detailSourceWrap.innerHTML = `Original inspiration: <a href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer">view source recipe ↗</a>`;
+    } else {
+      dom.detailSourceWrap.textContent = 'Original recipe from my kitchen notebook ♡';
+    }
+
+    // Ingredients checklist
+    const checkedSet = new Set(state.checkedIngredients[recipe.id] || []);
+    dom.detailIngredients.innerHTML = (recipe.ingredients || [])
+      .map((item, idx) => {
+        const checked = checkedSet.has(idx);
+        return `
+          <li class="ingredient-row ${checked ? 'is-checked' : ''}" data-ing-idx="${idx}" role="checkbox" aria-checked="${checked}" tabindex="0">
+            <span class="ingredient-check-box" aria-hidden="true">${checked ? '✓' : ''}</span>
+            <span class="ingredient-text">${escapeHtml(item)}</span>
+          </li>
+        `;
+      })
+      .join('');
+
+    // Instructions
+    dom.detailInstructions.innerHTML = (recipe.instructions || [])
+      .map((step) => `<li class="instruction-step"><span>${escapeHtml(step)}</span></li>`)
+      .join('');
+  }
+
+  function toggleIngredientCheck(recipeId, idx) {
+    const list = new Set(state.checkedIngredients[recipeId] || []);
+    if (list.has(idx)) {
+      list.delete(idx);
+    } else {
+      list.add(idx);
+    }
+    state.checkedIngredients[recipeId] = [...list];
+    saveCheckedIngredients();
+    renderRecipeDetail(recipeId);
+  }
+
+  function toggleFavourite(recipeId, triggerEl) {
+    if (state.favourites.has(recipeId)) {
+      state.favourites.delete(recipeId);
+      showToast('Tucked out of favourites');
+    } else {
+      state.favourites.add(recipeId);
+      spawnHeartBurst(triggerEl, 7);
+      bounceRibbon();
+      showToast('Pinned to your favourites! ♡');
+    }
+
+    saveFavourites();
+    updateFavBadge();
+
+    if (state.view === 'detail' && state.currentRecipeId === recipeId) {
+      renderRecipeDetail(recipeId);
+    } else if (state.view === 'recipes' || state.view === 'favourites') {
+      renderCollection();
+    } else if (state.view === 'home') {
+      renderHomePeek();
+    }
+  }
+
+  // -------------------- SURPRISE ME --------------------
+  function triggerSurpriseMe(triggerEl) {
+    if (!state.recipes.length) return;
+    let pool = state.recipes;
+    if (state.view === 'detail' && state.recipes.length > 1) {
+      pool = state.recipes.filter((r) => r.id !== state.currentRecipeId);
+    }
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    spawnHeartBurst(triggerEl, 8);
+    showToast(`Opening a surprise: ${chosen.title} ✨`);
+    openRecipe(chosen.id);
+  }
+
+  // -------------------- ADD RECIPE & PHOTO UPLOAD --------------------
+  function compressImageFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Could not read image file.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Invalid image file.'));
+        img.onload = () => {
+          const maxDim = 920;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handlePhotoSelected(file) {
+    if (!file || !file.type.startsWith('image/')) {
+      showToast('Please choose an image file (JPG, PNG, WebP)');
+      return;
+    }
+    try {
+      const dataUrl = await compressImageFile(file);
+      state.uploadedPhotoDataUrl = dataUrl;
+      dom.photoPreviewImg.src = dataUrl;
+      dom.photoPreviewImg.hidden = false;
+      dom.photoPlaceholder.hidden = true;
+      dom.photoUrlInput.value = '';
+    } catch (_) {
+      showToast('Could not load that photo — please try another!');
+    }
+  }
+
+  function resetAddForm() {
+    dom.addForm.reset();
+    state.uploadedPhotoDataUrl = '';
+    dom.photoPreviewImg.src = '';
+    dom.photoPreviewImg.hidden = true;
+    dom.photoPlaceholder.hidden = false;
+    dom.photoUrlInput.value = '';
+    dom.previewTitleText.textContent = 'Your Recipe Title';
+    dom.previewNoteText.textContent = 'your sweet little note ♡';
+    dom.formErrorMsg.hidden = true;
+  }
+
+  function handleSaveRecipe(event) {
+    event.preventDefault();
+    dom.formErrorMsg.hidden = true;
+
+    const title = dom.inputTitle.value.trim();
+    const story = dom.inputStory.value.trim();
+    const category = dom.inputCategory.value.trim() || 'Sweet Treats';
+    const prepTime = dom.inputPrep.value.trim();
+    const cookTime = dom.inputCook.value.trim() || '—';
+    const servings = dom.inputServings.value.trim() || '2–4 servings';
+    const ingredients = dom.inputIngredients.value
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const instructions = dom.inputInstructions.value
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const rawSourceUrl = dom.inputUrl.value.trim();
+    const rawPhotoUrl = dom.photoUrlInput.value.trim();
+
+    if (!title || !story || !prepTime || ingredients.length === 0 || instructions.length === 0) {
+      dom.formErrorMsg.textContent =
+        'Please fill in the title, memory note, prep time, at least one ingredient, and one step ♡';
+      dom.formErrorMsg.hidden = false;
+      return;
+    }
+
+    if (rawSourceUrl && !safeHttpUrl(rawSourceUrl)) {
+      dom.formErrorMsg.textContent = 'Please enter a valid http:// or https:// URL for the source link.';
+      dom.formErrorMsg.hidden = false;
+      return;
+    }
+
+    const imageSrc =
+      state.uploadedPhotoDataUrl || safeHttpUrl(rawPhotoUrl) || DEFAULT_ILLUSTRATION;
+
+    const shortNote =
+      story.length > 96 ? `${story.slice(0, 93).trim()}...` : story;
+
+    const newRecipe = {
+      id: `custom-${Date.now()}`,
+      title,
+      category,
+      prepTime,
+      cookTime,
+      servings,
+      image: imageSrc,
+      shortNote,
+      story,
+      photoCaption: 'taped from my kitchen ♡',
+      ingredients,
+      instructions,
+      sourceUrl: safeHttpUrl(rawSourceUrl),
+      isStarter: false,
+    };
+
+    state.recipes.unshift(newRecipe);
+    try {
+      saveUserRecipes();
+    } catch (_) {
+      state.recipes.shift();
+      dom.formErrorMsg.textContent =
+        'Your cookbook storage is full—try using a smaller photo or removing an old custom page.';
+      dom.formErrorMsg.hidden = false;
+      return;
+    }
+
+    const submitBtn = dom.addForm.querySelector('button[type="submit"]');
+    spawnHeartBurst(submitBtn, 9);
+    bounceRibbon();
+    showToast(`Saved “${title}” to your cookbook! 🍓`);
+    resetAddForm();
+    openRecipe(newRecipe.id);
+  }
+
+  function handleDeleteCurrentRecipe() {
+    const recipe = state.recipes.find((r) => r.id === state.currentRecipeId);
+    if (!recipe || recipe.isStarter) return;
+
+    state.recipes = state.recipes.filter((r) => r.id !== recipe.id);
+    state.favourites.delete(recipe.id);
+    delete state.checkedIngredients[recipe.id];
+    saveUserRecipes();
+    saveFavourites();
+    saveCheckedIngredients();
+    updateFavBadge();
+    showToast('Removed page from your cookbook');
+    navigateTo(state.previousCollectionView || 'recipes');
+  }
+
+  // -------------------- EVENT BINDING --------------------
+  function bindEvents() {
+    // Global nav triggers
+    document.addEventListener('click', (e) => {
+      const favBtn = e.target.closest('[data-fav-toggle]');
+      if (favBtn) {
+        e.stopPropagation();
+        toggleFavourite(favBtn.dataset.favToggle, favBtn);
+        return;
+      }
+
+      const recipeCard = e.target.closest('[data-recipe-id]');
+      if (recipeCard) {
+        openRecipe(recipeCard.dataset.recipeId);
+        return;
+      }
+
+      const miniRecipe = e.target.closest('[data-open-recipe]');
+      if (miniRecipe) {
+        openRecipe(miniRecipe.dataset.openRecipe);
+        return;
+      }
+
+      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) {
+        e.preventDefault();
+        navigateTo(navBtn.dataset.nav);
+      }
+    });
+
+    // Keyboard support for scrapbook cards
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('[data-recipe-id], [data-open-recipe], #hero-polaroid');
+      if (card && !e.target.closest('button')) {
+        e.preventDefault();
+        const id = card.dataset.recipeId || card.dataset.openRecipe || 'strawberry-shortcake';
+        openRecipe(id);
+      }
+      const ingRow = e.target.closest('.ingredient-row');
+      if (ingRow && state.currentRecipeId) {
+        e.preventDefault();
+        toggleIngredientCheck(state.currentRecipeId, Number(ingRow.dataset.ingIdx));
+      }
+    });
+
+    dom.openCookbookBtn.addEventListener('click', () => navigateTo('recipes'));
+    dom.heroPolaroid.addEventListener('click', () => openRecipe('strawberry-shortcake'));
+
+    dom.bookmarkRibbon.addEventListener('click', () => {
+      bounceRibbon();
+      navigateTo('favourites');
+    });
+
+    dom.surpriseBtn.addEventListener('click', () => triggerSurpriseMe(dom.surpriseBtn));
+    dom.detailSurpriseBtn.addEventListener('click', () => triggerSurpriseMe(dom.detailSurpriseBtn));
+
+    // Category tabs
+    dom.categoryTabs.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-category]');
+      if (!tab) return;
+      state.activeCategory = tab.dataset.category;
+      renderCategoryTabs();
+      renderCollection();
+    });
+
+    // Search input
+    dom.searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderCollection();
+    });
+
+    // Detail actions
+    dom.backToCookbookBtn.addEventListener('click', () => {
+      navigateTo(state.previousCollectionView || 'recipes');
+    });
+
+    dom.detailFavBtn.addEventListener('click', () => {
+      if (state.currentRecipeId) {
+        toggleFavourite(state.currentRecipeId, dom.detailFavBtn);
+      }
+    });
+
+    dom.detailDeleteBtn.addEventListener('click', handleDeleteCurrentRecipe);
+
+    dom.detailIngredients.addEventListener('click', (e) => {
+      const row = e.target.closest('.ingredient-row');
+      if (!row || !state.currentRecipeId) return;
+      toggleIngredientCheck(state.currentRecipeId, Number(row.dataset.ingIdx));
+    });
+
+    dom.resetChecksBtn.addEventListener('click', () => {
+      if (!state.currentRecipeId) return;
+      state.checkedIngredients[state.currentRecipeId] = [];
+      saveCheckedIngredients();
+      renderRecipeDetail(state.currentRecipeId);
+    });
+
+    // Add Recipe form & live Polaroid preview
+    dom.inputTitle.addEventListener('input', () => {
+      dom.previewTitleText.textContent = dom.inputTitle.value.trim() || 'Your Recipe Title';
+    });
+
+    dom.inputStory.addEventListener('input', () => {
+      const val = dom.inputStory.value.trim();
+      dom.previewNoteText.textContent = val
+        ? val.length > 48
+          ? `${val.slice(0, 45).trim()}...`
+          : val
+        : 'your sweet little note ♡';
+    });
+
+    dom.photoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) handlePhotoSelected(file);
+    });
+
+    dom.photoUrlInput.addEventListener('input', () => {
+      const valid = safeHttpUrl(dom.photoUrlInput.value);
+      if (valid) {
+        state.uploadedPhotoDataUrl = '';
+        dom.photoPreviewImg.src = valid;
+        dom.photoPreviewImg.hidden = false;
+        dom.photoPlaceholder.hidden = true;
+      } else if (!state.uploadedPhotoDataUrl) {
+        dom.photoPreviewImg.hidden = true;
+        dom.photoPlaceholder.hidden = false;
+      }
+    });
+
+    // Drag & drop photo onto Polaroid
+    dom.photoDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dom.photoDropzone.classList.add('is-dragover');
+    });
+    dom.photoDropzone.addEventListener('dragleave', () => {
+      dom.photoDropzone.classList.remove('is-dragover');
+    });
+    dom.photoDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dom.photoDropzone.classList.remove('is-dragover');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handlePhotoSelected(file);
+    });
+
+    dom.addForm.addEventListener('submit', handleSaveRecipe);
+  }
+
+  // -------------------- INIT --------------------
+  function init() {
+    loadState();
+    initAmbientSparkles();
+    updateFavBadge();
+    renderHomePeek();
+    renderCategoryTabs();
+    bindEvents();
+  }
+
+  init();
+})();
