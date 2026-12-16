@@ -603,16 +603,18 @@
 
   // -------------------- DELIGHTFUL EFFECTS --------------------
   function initAmbientSparkles() {
-    const glyphs = ['♡', '✦', '✿', '·'];
-    for (let i = 0; i < 14; i += 1) {
+    const glyphs = ['♡', '🌸', '✦', '✿', '🍓', '✨'];
+    const colors = ['#E07A96', '#E5956B', '#9B7EC8', '#5E9B74', '#D4A13E', '#6EA6D8'];
+    for (let i = 0; i < 16; i += 1) {
       const el = document.createElement('span');
       el.className = 'ambient-particle';
       el.textContent = glyphs[i % glyphs.length];
-      el.style.left = `${(i * 7.3 + 4) % 96}%`;
-      el.style.setProperty('--dur', `${13 + (i % 6) * 2.4}s`);
-      el.style.setProperty('--delay', `${-(i * 1.7)}s`);
+      el.style.color = colors[i % colors.length];
+      el.style.left = `${(i * 6.5 + 3) % 96}%`;
+      el.style.setProperty('--dur', `${12 + (i % 6) * 2.3}s`);
+      el.style.setProperty('--delay', `${-(i * 1.6)}s`);
       el.style.setProperty('--drift', `${(i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 8)}px`);
-      el.style.fontSize = `${11 + (i % 3) * 3}px`;
+      el.style.fontSize = `${12 + (i % 3) * 3}px`;
       dom.ambientSparkles.appendChild(el);
     }
   }
@@ -784,8 +786,8 @@
       ? '~ tucked under your pink ribbon ~'
       : '~ inside my kitchen diary ~';
     dom.collectionTitle.textContent = isFavView
-      ? 'My Favourite Recipes ♡'
-      : 'My Recipe Scrapbook ♡';
+      ? 'Aachal’s Favourite Recipes ♡'
+      : 'Aachal’s Recipe Scrapbook ♡';
 
     const query = state.searchQuery.trim().toLowerCase();
 

@@ -1,4 +1,4 @@
-# The Little Recipe Book ♡
+# Aachal’s Recipe Book ♡
 
 A handmade, Pinterest-inspired digital recipe scrapbook and vintage cooking diary.
 

@@ -58,11 +58,11 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
-  /* Joyful pastel strawberry + buttercream gingham tablecloth backdrop */
+  /* Cute colourful pastel gingham tablecloth backdrop */
   background-color: var(--cream);
   background-image:
-    linear-gradient(90deg, rgba(244, 182, 194, 0.34) 50%, rgba(249, 231, 168, 0.14) 50%),
-    linear-gradient(rgba(244, 182, 194, 0.32) 50%, rgba(200, 227, 250, 0.12) 50%);
+    linear-gradient(90deg, rgba(244, 182, 194, 0.36) 50%, rgba(200, 227, 250, 0.18) 50%),
+    linear-gradient(rgba(249, 231, 168, 0.24) 50%, rgba(220, 204, 246, 0.16) 50%);
   background-size: 46px 46px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -180,7 +180,24 @@ img {
   z-index: 2;
 }
 
-/* Layered page edges peeking underneath */
+.journal-shell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 92px;
+  height: 5px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(
+    90deg,
+    var(--strawberry) 0 20%,
+    var(--butter) 20% 40%,
+    var(--mint) 40% 60%,
+    var(--sky) 60% 80%,
+    var(--lavender) 80% 100%
+  );
+  opacity: 0.9;
+}
 .page-edge {
   position: absolute;
   top: 12px;
@@ -640,14 +657,14 @@ img {
   font-family: var(--font-hand);
   font-size: 1.45rem;
   font-weight: 700;
-  box-shadow: 4px 4px 0 var(--peach);
+  box-shadow: 4px 4px 0 var(--butter);
   transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 220ms ease, background-color 180ms ease;
 }
 
 .cookbook-cta-btn:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--butter);
-  background: #F6C2CD;
+  box-shadow: 6px 6px 0 var(--mint);
+  background: var(--lavender);
 }
 
 .cookbook-cta-btn:hover .cta-arrow {
