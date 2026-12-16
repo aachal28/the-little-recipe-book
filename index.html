@@ -15,74 +15,93 @@
 <body>
   <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
 
-  <!-- Decorative Baking & Fruit Background Illustrations -->
-  <div class="bg-kitchen-doodles" aria-hidden="true">
-    <!-- Top Left: Strawberry -->
-    <svg class="bg-sticker st-1" viewBox="0 0 64 64" width="66" height="66" fill="none">
-      <path d="M32 16c-9 0-14.5 7-13 16 1.5 9 8.5 17 13 19 4.5-2 11.5-10 13-19 1.5-9-4-16-13-16Z" fill="#FFD1DF" stroke="#2D201B" stroke-width="2" />
-      <path d="M21.5 18c3-4.8 18-4.8 21 0-3.8 2-6.8 4-10.5 4s-6.7-2-10.5-4Z" fill="#6FCF97" stroke="#2D201B" stroke-width="1.8" stroke-linejoin="round" />
-      <circle cx="27" cy="28" r="1.4" fill="#2D201B" />
-      <circle cx="37" cy="28" r="1.4" fill="#2D201B" />
-      <circle cx="32" cy="34" r="1.4" fill="#2D201B" />
-      <circle cx="28" cy="40" r="1.4" fill="#2D201B" />
-      <circle cx="36" cy="40" r="1.4" fill="#2D201B" />
+  <!-- Illustrated Aesthetic Kitchen Backdrop (Green, White, Pink, Blue) -->
+  <div class="aesthetic-kitchen-bg" aria-hidden="true">
+    <!-- Subtle sunlit kitchen window glow & tiled backsplash handled in CSS -->
+
+    <!-- Left Kitchen Wall: Floating Shelf, Jars, Potted Herb & Hanging Utensils -->
+    <svg class="kitchen-vignette kv-left-top" viewBox="0 0 220 230" width="210" height="220" fill="none">
+      <!-- Shelf board + brackets -->
+      <rect x="14" y="96" width="186" height="11" rx="5" fill="#FFFFFF" stroke="#2D201B" stroke-width="2" />
+      <path d="M36 107v18l16-18M168 107v18l-16-18" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" fill="#C2E2FC" />
+      <!-- Sugar & Flour Jars -->
+      <rect x="26" y="42" width="38" height="54" rx="8" fill="#EAF5FF" stroke="#2D201B" stroke-width="2" />
+      <rect x="31" y="34" width="28" height="9" rx="4" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.8" />
+      <rect x="33" y="58" width="24" height="16" rx="4" fill="#FFFFFF" stroke="#2D201B" stroke-width="1.4" />
+      <rect x="74" y="54" width="34" height="42" rx="7" fill="#FFEBF1" stroke="#2D201B" stroke-width="2" />
+      <rect x="78" y="47" width="26" height="8" rx="3" fill="#6FCF97" stroke="#2D201B" stroke-width="1.8" />
+      <!-- Potted Mint Plant -->
+      <path d="M126 68h32l-4 28h-24l-4-28Z" fill="#C2E2FC" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
+      <path d="M142 68c-2-14-14-20-18-16-3 4 4 14 18 16ZM142 68c2-16 14-22 18-17 4 4-4 15-18 17ZM142 68c0-18-5-26 0-28 5-2 6 10 0 28Z" fill="#6FCF97" stroke="#2D201B" stroke-width="1.8" stroke-linejoin="round" />
+      <!-- Hanging Utensil Rail -->
+      <path d="M24 146h156" stroke="#2D201B" stroke-width="2.4" stroke-linecap="round" />
+      <!-- Hanging Whisk -->
+      <path d="M56 146v28" stroke="#2D201B" stroke-width="2.2" />
+      <ellipse cx="56" cy="188" rx="10" ry="15" fill="#FFFFFF" fill-opacity="0.85" stroke="#2D201B" stroke-width="1.8" />
+      <ellipse cx="56" cy="188" rx="5" ry="11" stroke="#7CC2F7" stroke-width="1.5" />
+      <!-- Hanging Pink Spatula -->
+      <path d="M104 146v30" stroke="#2D201B" stroke-width="2.2" />
+      <rect x="92" y="176" width="24" height="26" rx="6" fill="#FFD1DF" stroke="#2D201B" stroke-width="1.8" />
+      <!-- Hanging Oven Mitt -->
+      <path d="M148 146v12" stroke="#2D201B" stroke-width="2" />
+      <path d="M138 158h20v24c0 7-5 11-11 11s-11-4-11-11v-10c-5 0-7-5-4-9 2-3 6-5 6-5Z" fill="#BCE8CC" stroke="#2D201B" stroke-width="1.8" stroke-linejoin="round" />
     </svg>
 
-    <!-- Mid-Upper Left: Cupcake -->
-    <svg class="bg-sticker st-2" viewBox="0 0 64 64" width="68" height="68" fill="none">
-      <path d="M18 34h28l-4 18H22l-4-18Z" fill="#C2E2FC" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
-      <path d="M25 34l1.5 18M32 34v18M39 34l-1.5 18" stroke="#2D201B" stroke-width="1.5" />
-      <path d="M16 34c0-7 6-11 10-11 1-5 11-5 12 0 4 0 10 4 10 11H16Z" fill="#FFEBF1" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
-      <circle cx="32" cy="15" r="4" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.8" />
+    <!-- Left Kitchen Counter: Pink Stand Mixer & Strawberry Bowl -->
+    <svg class="kitchen-vignette kv-left-bottom" viewBox="0 0 230 180" width="220" height="172" fill="none">
+      <!-- Stand Mixer -->
+      <path d="M26 146h96v14H26v-14Z" fill="#FFD1DF" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
+      <path d="M36 146V76c0-18 14-30 32-30h52c10 0 18 7 18 16v12H78v72H36Z" fill="#FFEBF1" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
+      <circle cx="58" cy="64" r="6" fill="#7CC2F7" stroke="#2D201B" stroke-width="1.8" />
+      <!-- Mixing Bowl -->
+      <path d="M78 106h58c0 22-12 36-29 36s-29-14-29-36Z" fill="#FFFFFF" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
+      <path d="M107 74v32" stroke="#2D201B" stroke-width="2" />
+      <!-- Fruit Bowl with Strawberries & Blueberries -->
+      <path d="M148 124h64c-2 20-14 34-32 34s-30-14-32-34Z" fill="#C2E2FC" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
+      <circle cx="168" cy="118" r="9" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.8" />
+      <circle cx="188" cy="116" r="9" fill="#6FCF97" stroke="#2D201B" stroke-width="1.8" />
+      <circle cx="178" cy="110" r="7" fill="#7CC2F7" stroke="#2D201B" stroke-width="1.8" />
     </svg>
 
-    <!-- Lower Left: Blueberries & Mint Leaf -->
-    <svg class="bg-sticker st-3" viewBox="0 0 64 64" width="64" height="64" fill="none">
-      <path d="M36 16c6 0 13 3 14 11-8 1-14-4-14-11Z" fill="#BCE8CC" stroke="#2D201B" stroke-width="1.8" stroke-linejoin="round" />
-      <circle cx="25" cy="36" r="10" fill="#7CC2F7" stroke="#2D201B" stroke-width="2" />
-      <circle cx="40" cy="40" r="9" fill="#C2E2FC" stroke="#2D201B" stroke-width="2" />
-      <path d="M22 28l3 2 3-2M37 33l3 2 3-2" stroke="#2D201B" stroke-width="1.6" stroke-linecap="round" />
+    <!-- Right Kitchen Wall: Floating Shelf, Pastel Plates, Kettle & Mugs -->
+    <svg class="kitchen-vignette kv-right-top" viewBox="0 0 220 220" width="210" height="210" fill="none">
+      <!-- Shelf board -->
+      <rect x="16" y="100" width="188" height="11" rx="5" fill="#FFFFFF" stroke="#2D201B" stroke-width="2" />
+      <path d="M44 111v18l16-18M174 111v18l-16-18" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" fill="#FFD1DF" />
+      <!-- Stacked Pastel Plates -->
+      <ellipse cx="52" cy="94" rx="26" ry="6" fill="#C2E2FC" stroke="#2D201B" stroke-width="1.8" />
+      <ellipse cx="52" cy="87" rx="24" ry="5.5" fill="#FFFFFF" stroke="#2D201B" stroke-width="1.8" />
+      <ellipse cx="52" cy="80" rx="22" ry="5" fill="#FFD1DF" stroke="#2D201B" stroke-width="1.8" />
+      <!-- Green Teapot -->
+      <path d="M102 68c0-10 9-18 22-18s22 8 22 18v18c0 8-8 14-22 14s-22-6-22-14V68Z" fill="#BCE8CC" stroke="#2D201B" stroke-width="2" />
+      <path d="M146 66c10 0 14 14 2 20M102 74l-14-10v10l14 10" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" fill="#BCE8CC" />
+      <circle cx="124" cy="46" r="5" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.8" />
+      <!-- Cute Striped Mug -->
+      <rect x="162" y="68" width="28" height="32" rx="6" fill="#EAF5FF" stroke="#2D201B" stroke-width="2" />
+      <path d="M190 75c7 0 8 14 0 14" stroke="#2D201B" stroke-width="2" />
+      <path d="M162 82h28" stroke="#7CC2F7" stroke-width="4" />
+      <!-- Small Window Frame Accent -->
+      <rect x="34" y="138" width="144" height="62" rx="10" fill="#FFFFFF" fill-opacity="0.7" stroke="#2D201B" stroke-width="1.8" />
+      <path d="M106 138v62M34 169h144" stroke="#2D201B" stroke-width="1.4" stroke-opacity="0.35" />
     </svg>
 
-    <!-- Bottom Left: Whisk -->
-    <svg class="bg-sticker st-4" viewBox="0 0 64 64" width="66" height="66" fill="none">
-      <path d="M16 48l16-16" stroke="#2D201B" stroke-width="3" stroke-linecap="round" />
-      <ellipse cx="40" cy="24" rx="13" ry="7" transform="rotate(-45 40 24)" fill="#FFFFFF" fill-opacity="0.85" stroke="#2D201B" stroke-width="2" />
-      <ellipse cx="40" cy="24" rx="8" ry="4" transform="rotate(-45 40 24)" stroke="#6FCF97" stroke-width="1.8" />
+    <!-- Right Kitchen Counter: Pastel Blue Toaster, Pastry & Cupcake Stand -->
+    <svg class="kitchen-vignette kv-right-bottom" viewBox="0 0 230 180" width="220" height="172" fill="none">
+      <!-- Cake Stand with Cupcake -->
+      <path d="M26 124h70M61 124v26M42 150h38" stroke="#2D201B" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M45 104h32l-4 20H49l-4-20Z" fill="#C2E2FC" stroke="#2D201B" stroke-width="1.8" />
+      <path d="M43 104c0-8 7-12 18-12s18 4 18 12H43Z" fill="#FFD1DF" stroke="#2D201B" stroke-width="1.8" />
+      <circle cx="61" cy="87" r="4.5" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.6" />
+      <!-- Pastel Blue Toaster -->
+      <rect x="118" y="84" width="24" height="20" rx="4" fill="#FFFDFB" stroke="#2D201B" stroke-width="1.8" />
+      <rect x="148" y="84" width="24" height="20" rx="4" fill="#FFFDFB" stroke="#2D201B" stroke-width="1.8" />
+      <rect x="108" y="96" width="84" height="54" rx="14" fill="#C2E2FC" stroke="#2D201B" stroke-width="2" />
+      <circle cx="128" cy="122" r="6" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.8" />
+      <rect x="176" y="112" width="8" height="18" rx="3" fill="#FFFFFF" stroke="#2D201B" stroke-width="1.6" />
     </svg>
 
-    <!-- Top Right: Rolling Pin -->
-    <svg class="bg-sticker st-5" viewBox="0 0 72 48" width="76" height="52" fill="none">
-      <rect x="16" y="16" width="40" height="16" rx="5" fill="#FFFFFF" stroke="#2D201B" stroke-width="2" />
-      <path d="M8 24h8M56 24h8" stroke="#2D201B" stroke-width="2.4" stroke-linecap="round" />
-      <circle cx="8" cy="24" r="3.5" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.8" />
-      <circle cx="64" cy="24" r="3.5" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.8" />
-      <path d="M26 16v16M46 16v16" stroke="#7CC2F7" stroke-width="2" />
-    </svg>
-
-    <!-- Mid-Upper Right: Cherry Pair -->
-    <svg class="bg-sticker st-6" viewBox="0 0 64 64" width="64" height="64" fill="none">
-      <path d="M22 36c2-12 10-20 16-24M42 38c-2-10-4-18-4-26" stroke="#2D201B" stroke-width="2" stroke-linecap="round" />
-      <path d="M38 12c6 0 11 3 12 8-7 1-12-3-12-8Z" fill="#6FCF97" stroke="#2D201B" stroke-width="1.8" stroke-linejoin="round" />
-      <circle cx="21" cy="43" r="9" fill="#FF6B8B" stroke="#2D201B" stroke-width="2" />
-      <circle cx="43" cy="45" r="9" fill="#FFD1DF" stroke="#2D201B" stroke-width="2" />
-      <circle cx="18" cy="40" r="2" fill="#FFFFFF" />
-      <circle cx="40" cy="42" r="2" fill="#FFFFFF" />
-    </svg>
-
-    <!-- Lower Right: Mixing Bowl & Spoon -->
-    <svg class="bg-sticker st-7" viewBox="0 0 68 64" width="70" height="66" fill="none">
-      <path d="M44 12l-10 22" stroke="#2D201B" stroke-width="2.4" stroke-linecap="round" />
-      <path d="M12 30h44c0 13-9 22-22 22S12 43 12 30Z" fill="#EAF5FF" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
-      <path d="M12 30h44" stroke="#7CC2F7" stroke-width="4" stroke-linecap="round" />
-      <path d="M20 40c4 3 10 3 14 0" stroke="#2D201B" stroke-width="1.6" stroke-linecap="round" />
-    </svg>
-
-    <!-- Bottom Right: Croissant / Pastry -->
-    <svg class="bg-sticker st-8" viewBox="0 0 68 56" width="68" height="56" fill="none">
-      <path d="M14 34c2-10 10-16 20-16s18 6 20 16c-4 4-9 4-12 0-4 4-12 4-16 0-3 4-8 4-12 0Z" fill="#FFFFFF" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
-      <path d="M26 20l-2 14M42 20l2 14" stroke="#FF6B8B" stroke-width="1.8" stroke-linecap="round" />
-    </svg>
+    <!-- Bottom Kitchen Countertop Surface -->
+    <div class="kitchen-counter-ledge" aria-hidden="true"></div>
   </div>
 
   <div class="tabletop-stage">
@@ -106,7 +125,6 @@
       <nav class="site-nav" aria-label="Main navigation">
         <button type="button" class="nav-link is-active" data-nav="home">Home</button>
         <button type="button" class="nav-link" data-nav="recipes">My Recipes</button>
-        <button type="button" class="nav-link" data-nav="shorts">Shorts ▶</button>
         <button type="button" class="nav-link" data-nav="favourites">
           Favourites
           <span id="fav-count-pill" class="fav-count-pill" aria-label="Favourite count">0</span>
@@ -148,16 +166,13 @@
           </p>
 
           <p class="hero-subnote">
-            Never forget which Insta Reel or YouTube Short you watched — save the video link, creator, ingredients &amp; steps, and swipe through your saved recipes just like Shorts!
+            Never forget which Insta Reel or video you watched — save the video link, creator, ingredients &amp; steps, and keep every kitchen memory in one colourful place.
           </p>
 
           <div class="hero-cta-row">
             <button type="button" id="open-cookbook-btn" class="primary-cta-btn">
               <span>Open My Cookbook</span>
               <span class="cta-arrow" aria-hidden="true">→</span>
-            </button>
-            <button type="button" class="pill-btn pill-btn-sunny" data-nav="shorts">
-              <span>Watch Saved Shorts ▶</span>
             </button>
             <button type="button" id="home-add-btn" class="secondary-text-btn" data-nav="add">
               + save a video recipe
@@ -263,9 +278,6 @@
         </button>
 
         <div class="detail-top-actions">
-          <button type="button" id="detail-watch-short-btn" class="pill-btn pill-btn-sunny">
-            <span>View in Shorts ▶</span>
-          </button>
           <button type="button" id="detail-fav-btn" class="fav-pill-btn" aria-pressed="false">
             <span class="fav-heart-icon" aria-hidden="true">♡</span>
             <span id="detail-fav-label">Save to Favourites</span>
@@ -460,61 +472,7 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 5: SHORTS / REELS PLAYER ==================== -->
-    <section id="view-shorts" class="page-view" aria-labelledby="shorts-heading">
-      <div class="shorts-top-bar">
-        <div>
-          <span class="section-eyebrow">Saved Video &amp; Recipe Feed</span>
-          <h1 id="shorts-heading" class="section-heading">Recipe Shorts ▶</h1>
-        </div>
-        <div id="shorts-filter-pills" class="shorts-filter-pills" role="tablist" aria-label="Filter Shorts feed">
-          <button type="button" class="cat-tab is-active" data-shorts-filter="All" data-cat-hue="white">All Saved</button>
-          <button type="button" class="cat-tab" data-shorts-filter="Favourites" data-cat-hue="pink">Favourites</button>
-          <button type="button" class="cat-tab" data-shorts-filter="Italian (All Veg)" data-cat-hue="green">Italian (All Veg)</button>
-          <button type="button" class="cat-tab" data-shorts-filter="Indian Dishes" data-cat-hue="blue">Indian Dishes</button>
-          <button type="button" class="cat-tab" data-shorts-filter="Baked" data-cat-hue="pink">Baked</button>
-        </div>
-      </div>
-
-      <div class="shorts-stage">
-        <div class="shorts-phone-shell">
-          <!-- Vertical Scroll-Snap Reels Container -->
-          <div id="shorts-feed" class="shorts-feed" tabindex="0" aria-label="Scrollable recipe shorts feed"></div>
-
-          <!-- Slide-up In-Reel Recipe Drawer -->
-          <div id="shorts-recipe-drawer" class="shorts-drawer" hidden>
-            <div class="drawer-header">
-              <div>
-                <span id="drawer-cat" class="category-stamp">Baked</span>
-                <h2 id="drawer-title" class="drawer-title"></h2>
-              </div>
-              <button type="button" id="close-drawer-btn" class="drawer-close-btn" aria-label="Close recipe sheet">✕</button>
-            </div>
-            <div class="drawer-scroll-body">
-              <p id="drawer-note" class="drawer-note"></p>
-              <h3>Ingredients</h3>
-              <ul id="drawer-ingredients" class="drawer-list"></ul>
-              <h3>Quick Steps</h3>
-              <ol id="drawer-steps" class="drawer-steps"></ol>
-            </div>
-            <div class="drawer-footer">
-              <button type="button" id="drawer-open-full-btn" class="primary-cta-btn">Open Full Page →</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Side Navigation Controls beside the Reel -->
-        <div class="shorts-side-controls">
-          <span id="shorts-counter" class="shorts-counter">1 / 12</span>
-          <button type="button" id="shorts-prev-btn" class="shorts-nav-btn" aria-label="Previous recipe short" title="Previous (Up arrow)">↑</button>
-          <button type="button" id="shorts-next-btn" class="shorts-nav-btn" aria-label="Next recipe short" title="Next (Down arrow)">↓</button>
-          <button type="button" class="pill-btn pill-btn-coral" data-nav="add">+ Save Reel</button>
-          <p class="shorts-tip">Scroll, swipe, or use ↑ ↓ keys to flip through saved recipes like Insta Shorts.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 6: ABOUT ==================== -->
+    <!-- ==================== VIEW 5: ABOUT ==================== -->
     <section id="view-about" class="page-view" aria-labelledby="about-title">
       <div class="about-layout">
         <div class="about-copy">
