@@ -497,6 +497,8 @@
     previewTitleText: document.getElementById('preview-title-text'),
     previewNoteText: document.getElementById('preview-note-text'),
     formErrorMsg: document.getElementById('form-error-msg'),
+    kitchenLoader: document.getElementById('kitchen-loader'),
+    loaderStatusText: document.getElementById('loader-status-text'),
     burstLayer: document.getElementById('burst-layer'),
     toast: document.getElementById('journal-toast'),
   };
@@ -970,9 +972,47 @@
       pool = state.recipes.filter((r) => r.id !== state.currentRecipeId);
     }
     const chosen = pool[Math.floor(Math.random() * pool.length)];
-    spawnHeartBurst(triggerEl, 8);
-    showToast(`Opening a surprise: ${chosen.title}`);
-    openRecipe(chosen.id);
+    runBakingLoader('whipping up a surprise...', 480, () => {
+      spawnHeartBurst(triggerEl, 8);
+      showToast(`Opening a surprise: ${chosen.title}`);
+      openRecipe(chosen.id);
+    });
+  }
+
+  function runBakingLoader(message, durationMs, onDone) {
+    if (!dom.kitchenLoader) {
+      if (onDone) onDone();
+      return;
+    }
+    if (dom.loaderStatusText && message) {
+      dom.loaderStatusText.textContent = message;
+    }
+    dom.kitchenLoader.classList.remove('is-hidden');
+    setTimeout(() => {
+      dom.kitchenLoader.classList.add('is-hidden');
+      if (onDone) onDone();
+    }, durationMs);
+  }
+
+  function runInitialLoader() {
+    if (!dom.kitchenLoader) return;
+    const phrases = [
+      'preheating the oven...',
+      'whisking butter & sugar...',
+      'opening Aachal’s Recipe Book ♡',
+    ];
+    let idx = 0;
+    const phraseTimer = setInterval(() => {
+      idx += 1;
+      if (idx < phrases.length && dom.loaderStatusText) {
+        dom.loaderStatusText.textContent = phrases[idx];
+      }
+    }, 380);
+
+    setTimeout(() => {
+      clearInterval(phraseTimer);
+      dom.kitchenLoader.classList.add('is-hidden');
+    }, 1150);
   }
 
   // -------------------- ADD RECIPE & PHOTO UPLOAD --------------------
@@ -1113,11 +1153,13 @@
     }
 
     const submitBtn = dom.addForm.querySelector('button[type="submit"]');
-    spawnHeartBurst(submitBtn, 9);
-    bounceRibbon();
-    showToast(`Saved “${title}” to your cookbook ♡`);
-    resetAddForm();
-    openRecipe(newRecipe.id);
+    runBakingLoader('baking your recipe page...', 520, () => {
+      spawnHeartBurst(submitBtn, 9);
+      bounceRibbon();
+      showToast(`Saved “${title}” to your cookbook ♡`);
+      resetAddForm();
+      openRecipe(newRecipe.id);
+    });
   }
 
   function handleDeleteCurrentRecipe() {
@@ -1336,6 +1378,7 @@
     renderHomePeek();
     renderCategoryTabs();
     bindEvents();
+    runInitialLoader();
   }
 
   init();

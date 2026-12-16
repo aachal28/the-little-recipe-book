@@ -13,6 +13,32 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Cute Cooking & Baking Preloader -->
+  <div id="kitchen-loader" class="kitchen-loader" role="status" aria-live="polite" aria-label="Loading Aachal's Recipe Book">
+    <div class="loader-card">
+      <div class="loader-scene" aria-hidden="true">
+        <div class="loader-steam">
+          <span class="steam-puff sp-1"></span>
+          <span class="steam-puff sp-2"></span>
+          <span class="steam-puff sp-3"></span>
+        </div>
+        <div class="loader-whisk">
+          <span class="lw-handle"></span>
+          <span class="lw-head"></span>
+        </div>
+        <div class="loader-batter-dot bd-1"></div>
+        <div class="loader-batter-dot bd-2"></div>
+        <div class="loader-bowl">
+          <span class="loader-bowl-stripe"></span>
+        </div>
+      </div>
+      <p id="loader-status-text" class="loader-status-text">whisking butter &amp; sugar...</p>
+      <div class="loader-track" aria-hidden="true">
+        <div class="loader-fill"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
 
   <div class="tabletop-stage">
