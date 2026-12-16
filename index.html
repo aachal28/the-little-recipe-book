@@ -15,93 +15,128 @@
 <body>
   <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
 
-  <!-- Illustrated Aesthetic Kitchen Backdrop (Green, White, Pink, Blue) -->
-  <div class="aesthetic-kitchen-bg" aria-hidden="true">
-    <!-- Subtle sunlit kitchen window glow & tiled backsplash handled in CSS -->
+  <!-- Pure CSS Art Cute Aesthetic Kitchen Background (Green, White, Pink, Blue) -->
+  <div class="css-kitchen-bg" aria-hidden="true">
+    <!-- Left Floating Shelf & Jars & Plant -->
+    <div class="css-shelf css-shelf-left">
+      <div class="shelf-items">
+        <div class="css-jar jar-blue">
+          <span class="jar-lid lid-pink"></span>
+          <span class="jar-label"></span>
+        </div>
+        <div class="css-jar jar-pink">
+          <span class="jar-lid lid-green"></span>
+          <span class="jar-label"></span>
+        </div>
+        <div class="css-plant">
+          <div class="plant-leaves">
+            <span class="leaf l-1"></span>
+            <span class="leaf l-2"></span>
+            <span class="leaf l-3"></span>
+          </div>
+          <div class="plant-pot"></div>
+        </div>
+      </div>
+      <div class="shelf-plank"></div>
+      <div class="shelf-brackets"><span></span><span></span></div>
 
-    <!-- Left Kitchen Wall: Floating Shelf, Jars, Potted Herb & Hanging Utensils -->
-    <svg class="kitchen-vignette kv-left-top" viewBox="0 0 220 230" width="210" height="220" fill="none">
-      <!-- Shelf board + brackets -->
-      <rect x="14" y="96" width="186" height="11" rx="5" fill="#FFFFFF" stroke="#2D201B" stroke-width="2" />
-      <path d="M36 107v18l16-18M168 107v18l-16-18" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" fill="#C2E2FC" />
-      <!-- Sugar & Flour Jars -->
-      <rect x="26" y="42" width="38" height="54" rx="8" fill="#EAF5FF" stroke="#2D201B" stroke-width="2" />
-      <rect x="31" y="34" width="28" height="9" rx="4" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.8" />
-      <rect x="33" y="58" width="24" height="16" rx="4" fill="#FFFFFF" stroke="#2D201B" stroke-width="1.4" />
-      <rect x="74" y="54" width="34" height="42" rx="7" fill="#FFEBF1" stroke="#2D201B" stroke-width="2" />
-      <rect x="78" y="47" width="26" height="8" rx="3" fill="#6FCF97" stroke="#2D201B" stroke-width="1.8" />
-      <!-- Potted Mint Plant -->
-      <path d="M126 68h32l-4 28h-24l-4-28Z" fill="#C2E2FC" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
-      <path d="M142 68c-2-14-14-20-18-16-3 4 4 14 18 16ZM142 68c2-16 14-22 18-17 4 4-4 15-18 17ZM142 68c0-18-5-26 0-28 5-2 6 10 0 28Z" fill="#6FCF97" stroke="#2D201B" stroke-width="1.8" stroke-linejoin="round" />
       <!-- Hanging Utensil Rail -->
-      <path d="M24 146h156" stroke="#2D201B" stroke-width="2.4" stroke-linecap="round" />
-      <!-- Hanging Whisk -->
-      <path d="M56 146v28" stroke="#2D201B" stroke-width="2.2" />
-      <ellipse cx="56" cy="188" rx="10" ry="15" fill="#FFFFFF" fill-opacity="0.85" stroke="#2D201B" stroke-width="1.8" />
-      <ellipse cx="56" cy="188" rx="5" ry="11" stroke="#7CC2F7" stroke-width="1.5" />
-      <!-- Hanging Pink Spatula -->
-      <path d="M104 146v30" stroke="#2D201B" stroke-width="2.2" />
-      <rect x="92" y="176" width="24" height="26" rx="6" fill="#FFD1DF" stroke="#2D201B" stroke-width="1.8" />
-      <!-- Hanging Oven Mitt -->
-      <path d="M148 146v12" stroke="#2D201B" stroke-width="2" />
-      <path d="M138 158h20v24c0 7-5 11-11 11s-11-4-11-11v-10c-5 0-7-5-4-9 2-3 6-5 6-5Z" fill="#BCE8CC" stroke="#2D201B" stroke-width="1.8" stroke-linejoin="round" />
-    </svg>
+      <div class="utensil-rail">
+        <div class="css-whisk">
+          <span class="whisk-handle"></span>
+          <span class="whisk-loop"></span>
+        </div>
+        <div class="css-spatula">
+          <span class="spatula-handle"></span>
+          <span class="spatula-head"></span>
+        </div>
+        <div class="css-mitt"></div>
+      </div>
+    </div>
 
-    <!-- Left Kitchen Counter: Pink Stand Mixer & Strawberry Bowl -->
-    <svg class="kitchen-vignette kv-left-bottom" viewBox="0 0 230 180" width="220" height="172" fill="none">
-      <!-- Stand Mixer -->
-      <path d="M26 146h96v14H26v-14Z" fill="#FFD1DF" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
-      <path d="M36 146V76c0-18 14-30 32-30h52c10 0 18 7 18 16v12H78v72H36Z" fill="#FFEBF1" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
-      <circle cx="58" cy="64" r="6" fill="#7CC2F7" stroke="#2D201B" stroke-width="1.8" />
-      <!-- Mixing Bowl -->
-      <path d="M78 106h58c0 22-12 36-29 36s-29-14-29-36Z" fill="#FFFFFF" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
-      <path d="M107 74v32" stroke="#2D201B" stroke-width="2" />
-      <!-- Fruit Bowl with Strawberries & Blueberries -->
-      <path d="M148 124h64c-2 20-14 34-32 34s-30-14-32-34Z" fill="#C2E2FC" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" />
-      <circle cx="168" cy="118" r="9" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.8" />
-      <circle cx="188" cy="116" r="9" fill="#6FCF97" stroke="#2D201B" stroke-width="1.8" />
-      <circle cx="178" cy="110" r="7" fill="#7CC2F7" stroke="#2D201B" stroke-width="1.8" />
-    </svg>
+    <!-- Right Arched Sunlit Kitchen Window & Shelf -->
+    <div class="css-window-right">
+      <div class="window-sky">
+        <span class="sky-cloud c-1"></span>
+        <span class="sky-cloud c-2"></span>
+      </div>
+      <div class="window-curtain curtain-l"></div>
+      <div class="window-curtain curtain-r"></div>
+      <div class="window-mullion-v"></div>
+      <div class="window-mullion-h"></div>
+      <div class="window-sill"></div>
+    </div>
 
-    <!-- Right Kitchen Wall: Floating Shelf, Pastel Plates, Kettle & Mugs -->
-    <svg class="kitchen-vignette kv-right-top" viewBox="0 0 220 220" width="210" height="210" fill="none">
-      <!-- Shelf board -->
-      <rect x="16" y="100" width="188" height="11" rx="5" fill="#FFFFFF" stroke="#2D201B" stroke-width="2" />
-      <path d="M44 111v18l16-18M174 111v18l-16-18" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" fill="#FFD1DF" />
-      <!-- Stacked Pastel Plates -->
-      <ellipse cx="52" cy="94" rx="26" ry="6" fill="#C2E2FC" stroke="#2D201B" stroke-width="1.8" />
-      <ellipse cx="52" cy="87" rx="24" ry="5.5" fill="#FFFFFF" stroke="#2D201B" stroke-width="1.8" />
-      <ellipse cx="52" cy="80" rx="22" ry="5" fill="#FFD1DF" stroke="#2D201B" stroke-width="1.8" />
-      <!-- Green Teapot -->
-      <path d="M102 68c0-10 9-18 22-18s22 8 22 18v18c0 8-8 14-22 14s-22-6-22-14V68Z" fill="#BCE8CC" stroke="#2D201B" stroke-width="2" />
-      <path d="M146 66c10 0 14 14 2 20M102 74l-14-10v10l14 10" stroke="#2D201B" stroke-width="2" stroke-linejoin="round" fill="#BCE8CC" />
-      <circle cx="124" cy="46" r="5" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.8" />
-      <!-- Cute Striped Mug -->
-      <rect x="162" y="68" width="28" height="32" rx="6" fill="#EAF5FF" stroke="#2D201B" stroke-width="2" />
-      <path d="M190 75c7 0 8 14 0 14" stroke="#2D201B" stroke-width="2" />
-      <path d="M162 82h28" stroke="#7CC2F7" stroke-width="4" />
-      <!-- Small Window Frame Accent -->
-      <rect x="34" y="138" width="144" height="62" rx="10" fill="#FFFFFF" fill-opacity="0.7" stroke="#2D201B" stroke-width="1.8" />
-      <path d="M106 138v62M34 169h144" stroke="#2D201B" stroke-width="1.4" stroke-opacity="0.35" />
-    </svg>
+    <div class="css-shelf css-shelf-right">
+      <div class="shelf-items">
+        <div class="css-plates-stack">
+          <span class="plate p-pink"></span>
+          <span class="plate p-white"></span>
+          <span class="plate p-blue"></span>
+        </div>
+        <div class="css-kettle">
+          <span class="kettle-knob"></span>
+          <span class="kettle-handle"></span>
+          <span class="kettle-spout"></span>
+        </div>
+        <div class="css-mug">
+          <span class="mug-handle"></span>
+        </div>
+      </div>
+      <div class="shelf-plank"></div>
+      <div class="shelf-brackets"><span></span><span></span></div>
+    </div>
 
-    <!-- Right Kitchen Counter: Pastel Blue Toaster, Pastry & Cupcake Stand -->
-    <svg class="kitchen-vignette kv-right-bottom" viewBox="0 0 230 180" width="220" height="172" fill="none">
-      <!-- Cake Stand with Cupcake -->
-      <path d="M26 124h70M61 124v26M42 150h38" stroke="#2D201B" stroke-width="2.2" stroke-linecap="round" />
-      <path d="M45 104h32l-4 20H49l-4-20Z" fill="#C2E2FC" stroke="#2D201B" stroke-width="1.8" />
-      <path d="M43 104c0-8 7-12 18-12s18 4 18 12H43Z" fill="#FFD1DF" stroke="#2D201B" stroke-width="1.8" />
-      <circle cx="61" cy="87" r="4.5" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.6" />
-      <!-- Pastel Blue Toaster -->
-      <rect x="118" y="84" width="24" height="20" rx="4" fill="#FFFDFB" stroke="#2D201B" stroke-width="1.8" />
-      <rect x="148" y="84" width="24" height="20" rx="4" fill="#FFFDFB" stroke="#2D201B" stroke-width="1.8" />
-      <rect x="108" y="96" width="84" height="54" rx="14" fill="#C2E2FC" stroke="#2D201B" stroke-width="2" />
-      <circle cx="128" cy="122" r="6" fill="#FF6B8B" stroke="#2D201B" stroke-width="1.8" />
-      <rect x="176" y="112" width="8" height="18" rx="3" fill="#FFFFFF" stroke="#2D201B" stroke-width="1.6" />
-    </svg>
+    <!-- Left Counter: Pastel Pink Stand Mixer & Fruit Bowl -->
+    <div class="css-counter-left">
+      <div class="css-mixer">
+        <div class="mixer-head">
+          <span class="mixer-dial"></span>
+        </div>
+        <div class="mixer-neck"></div>
+        <div class="mixer-bowl"></div>
+        <div class="mixer-base"></div>
+      </div>
+      <div class="css-fruit-bowl">
+        <span class="fruit f-berry-1"></span>
+        <span class="fruit f-berry-2"></span>
+        <span class="fruit f-blue-1"></span>
+        <div class="bowl-body"></div>
+      </div>
+    </div>
 
-    <!-- Bottom Kitchen Countertop Surface -->
-    <div class="kitchen-counter-ledge" aria-hidden="true"></div>
+    <!-- Right Counter: Pastel Blue Toaster & Cupcake Stand -->
+    <div class="css-counter-right">
+      <div class="css-cake-stand">
+        <div class="css-cupcake">
+          <span class="cupcake-cherry"></span>
+          <span class="cupcake-icing"></span>
+          <span class="cupcake-base"></span>
+        </div>
+        <span class="stand-plate"></span>
+        <span class="stand-stem"></span>
+        <span class="stand-foot"></span>
+      </div>
+      <div class="css-toaster">
+        <span class="toast-slice ts-1"></span>
+        <span class="toast-slice ts-2"></span>
+        <div class="toaster-body">
+          <span class="toaster-knob"></span>
+          <span class="toaster-lever"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lower Marble Countertop & Pastel Cabinets -->
+    <div class="css-countertop">
+      <div class="counter-surface"></div>
+      <div class="counter-cabinets">
+        <span class="cab cab-green"></span>
+        <span class="cab cab-blue"></span>
+        <span class="cab cab-pink"></span>
+        <span class="cab cab-green"></span>
+      </div>
+    </div>
   </div>
 
   <div class="tabletop-stage">
