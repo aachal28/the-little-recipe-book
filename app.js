@@ -135,6 +135,7 @@
     photoUrlInput: document.getElementById('recipe-photo-url'),
     uploadThumbsStrip: document.getElementById('upload-thumbs-strip'),
     wallCaptionInput: document.getElementById('wall-caption-input'),
+    wallRecipeSelect: document.getElementById('wall-recipe-select'),
     wallPhotoInput: document.getElementById('wall-photo-input'),
     galleryFilterTabs: document.getElementById('gallery-filter-tabs'),
     photoWallGrid: document.getElementById('photo-wall-grid'),
@@ -939,19 +940,35 @@
   }
 
   // -------------------- PHOTO WALL & LIGHTBOX --------------------
+  function populateWallRecipeSelect() {
+    if (!dom.wallRecipeSelect) return;
+    const currentVal = dom.wallRecipeSelect.value;
+    dom.wallRecipeSelect.innerHTML =
+      '<option value="">No recipe link (photo only)</option>' +
+      state.recipes
+        .map((r) => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.title)}</option>`)
+        .join('');
+    if (currentVal && state.recipes.some((r) => r.id === currentVal)) {
+      dom.wallRecipeSelect.value = currentVal;
+    }
+  }
+
   function renderPhotoWall() {
+    populateWallRecipeSelect();
     dom.galleryFilterTabs.querySelectorAll('[data-gallery-filter]').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.galleryFilter === state.galleryFilter);
     });
 
-    const wallItems = state.wallPhotos.map((item) => ({
-      id: item.id,
-      src: item.src,
-      caption: item.caption || 'made in Aachal’s kitchen ♡',
-      tag: 'Wall Photo',
-      isWall: true,
-      recipeId: null,
-    }));
+    const wallItems = state.wallPhotos.map((item) => {
+      const linked = item.recipeId ? state.recipes.find((r) => r.id === item.recipeId) : null;
+      return {
+        id: item.id,
+        src: item.src,
+        caption: item.caption || (linked ? linked.title : 'made in Aachal’s kitchen ♡'),
+        isWall: true,
+        recipeId: linked ? linked.id : null,
+      };
+    });
 
     const recipeItems = [];
     state.recipes.forEach((r) => {
@@ -960,7 +977,6 @@
           id: `${r.id}-${idx}`,
           src,
           caption: r.title,
-          tag: r.category,
           isWall: false,
           recipeId: r.id,
         });
@@ -980,15 +996,17 @@
 
     dom.galleryEmpty.hidden = true;
     dom.photoWallGrid.innerHTML = items
-      .map(
-        (item, idx) => `
-        <figure class="wall-polaroid" data-wall-idx="${idx}" tabindex="0" role="button" aria-label="View ${escapeHtml(item.caption)}">
-          <img src="${escapeHtml(safeImageSrc(item.src))}" alt="${escapeHtml(item.caption)}" loading="lazy" />
-          <figcaption class="wall-polaroid-cap">${escapeHtml(item.caption)}</figcaption>
-          <span class="wall-polaroid-tag">${escapeHtml(item.tag)}</span>
-        </figure>
-      `
-      )
+      .map((item, idx) => {
+        const footerHtml = item.recipeId
+          ? `<button type="button" class="wall-recipe-link-btn" data-open-recipe="${escapeHtml(item.recipeId)}">${escapeHtml(item.caption)} →</button>`
+          : `<figcaption class="wall-polaroid-cap">${escapeHtml(item.caption)}</figcaption>`;
+        return `
+          <figure class="wall-polaroid" data-wall-idx="${idx}" tabindex="0" role="button" aria-label="View ${escapeHtml(item.caption)}">
+            <img src="${escapeHtml(safeImageSrc(item.src))}" alt="${escapeHtml(item.caption)}" loading="lazy" />
+            ${footerHtml}
+          </figure>
+        `;
+      })
       .join('');
 
     state.renderedWallItems = items;
@@ -998,6 +1016,11 @@
     const files = [...(fileList || [])].filter((f) => f && f.type.startsWith('image/'));
     if (!files.length) return;
     const caption = dom.wallCaptionInput.value.trim();
+    const linkedRecipeId = dom.wallRecipeSelect ? dom.wallRecipeSelect.value : '';
+    const linkedRecipe = linkedRecipeId
+      ? state.recipes.find((r) => r.id === linkedRecipeId)
+      : null;
+
     const newItems = [];
     for (const file of files.slice(0, 10)) {
       try {
@@ -1005,7 +1028,12 @@
         newItems.push({
           id: `wall-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           src,
-          caption: caption || file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '),
+          caption:
+            caption ||
+            (linkedRecipe
+              ? linkedRecipe.title
+              : file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ')),
+          recipeId: linkedRecipe ? linkedRecipe.id : null,
         });
       } catch (_) {
         // skip
@@ -1022,6 +1050,7 @@
       return;
     }
     dom.wallCaptionInput.value = '';
+    if (dom.wallRecipeSelect) dom.wallRecipeSelect.value = '';
     dom.wallPhotoInput.value = '';
     spawnHeartBurst(dom.photoWallGrid, 7);
     showToast(`Added ${newItems.length} photo${newItems.length > 1 ? 's' : ''} to your Photo Wall ♡`);
@@ -1343,6 +1372,7 @@
     });
 
     dom.photoWallGrid.addEventListener('click', (e) => {
+      if (e.target.closest('[data-open-recipe]')) return;
       const card = e.target.closest('[data-wall-idx]');
       if (!card || !state.renderedWallItems) return;
       const item = state.renderedWallItems[Number(card.dataset.wallIdx)];
